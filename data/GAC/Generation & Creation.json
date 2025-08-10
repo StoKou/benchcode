@@ -1,0 +1,437 @@
+[
+  {
+    "id": "Generation & Creation_0",
+    "question": "Generate all possible combinations of the list [1, 2, 3], then sanitize the string \"Hello, World!\", and finally add 1 to each number in the generated combinations.",
+    "ground_truth": [
+      "generate_subsets(nums=[1, 2, 3])",
+      "sanitize(string='Hello, World!')",
+      "add_1(numbers=[[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      [],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "Generation & Creation_1",
+    "question": "Generate a method name from the input parameters ['param1', 'param2', 'param3']. Then, escape any reserved Python keywords in the generated method name.",
+    "ground_truth": [
+      "generate_method_name(params=['param1', 'param2', 'param3'])",
+      "escape_reserved_keywords(string='param1_param2_param3')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "param1_param2_param3"
+  },
+  {
+    "id": "Generation & Creation_2",
+    "question": "Generate a random index from the list [1, 2, 3, 4, 5] and then calculate the sum of an arithmetic series with the first term as the generated index, common difference as 2, and 5 terms.",
+    "ground_truth": [
+      "generate_random_index(input_list=[1, 2, 3, 4, 5])",
+      "sum_of_arithmetic_series(first_term=1, common_difference=2, num_terms=5)"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": 25
+  },
+  {
+    "id": "Generation & Creation_3",
+    "question": "I want to generate a document ID for a user with ID 123 and file name 'report.pdf'. Then, I want to concatenate the document ID with the string 'Final Report' and a space in between.",
+    "ground_truth": [
+      "generate_doc_id(user_id=123, file_name='report.pdf')",
+      "concatenate_with_space(x='123-report.pdf', y='Final Report')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "123-report.pdf Final Report"
+  },
+  {
+    "id": "Generation & Creation_4",
+    "question": "I have a DNA sequence \"ATCG\". I want to find its complement. Then, I want to generate a pair of numbers x and y that are uniformly random and are in the range of [0, 1000000000].",
+    "ground_truth": [
+      "complement_dna_sequence(dna_sequence='ATCG')",
+      "generate_pair_of_numbers(random_seed='TAGC')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      23563029,
+      767294934
+    ]
+  },
+  {
+    "id": "Generation & Creation_5",
+    "question": "Generate a random verbal phrase. Then, replace all occurrences of the word \"is\" with \"isn't\" in the generated phrase.",
+    "ground_truth": [
+      "generate_random_phrase()",
+      "replace_is_with_isnt(string='She jumped quickly the big bird.')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "She jumped quickly the big bird."
+  },
+  {
+    "id": "Generation & Creation_6",
+    "question": "Generate a CSS color string from the hex color string 'ff0000'. Then create a list of duplicates of this color string 5 times.",
+    "ground_truth": [
+      "generate_css_color(hex_color='ff0000')",
+      "create_list_of_duplicates(item='rgb(255,0,0)', n=5)"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      "rgb(255,0,0)",
+      "rgb(255,0,0)",
+      "rgb(255,0,0)",
+      "rgb(255,0,0)",
+      "rgb(255,0,0)"
+    ]
+  },
+  {
+    "id": "Generation & Creation_7",
+    "question": "I have a list of strings ['abc', '', 'def', 'ghi', '']. I want to count the number of empty strings in this list. Then, generate a random integer between 0 and the count of empty strings. Finally, I have a list of integers [1, 2, 3, 4, 5] and I want to calculate the sum of all elements that are strictly less than the random integer generated.",
+    "ground_truth": [
+      "count_empty_strings(strings=['abc', '', 'def', 'ghi', ''])",
+      "generate_random_integer(upper_bound=2)",
+      "sum_less_than_n(n=1, nums=[1, 2, 3, 4, 5])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": -1
+  },
+  {
+    "id": "Generation & Creation_8",
+    "question": "Generate a UUID with the namespace 'example' and name 'test', then tokenize the UUID on whitespace and return a list of tokens.",
+    "ground_truth": [
+      "generate_ns_uuid(namespace='example', name='test')",
+      "tokenize_line(line='example:test')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      "example:test"
+    ]
+  },
+  {
+    "id": "Generation & Creation_9",
+    "question": "Generate a random captcha, then replace the prefix of the captcha string with 'new_prefix'.",
+    "ground_truth": [
+      "generate_captcha()",
+      "replace_prefix(string='OhbV', old_prefix='', new_prefix='new_prefix')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "OhbV"
+  },
+  {
+    "id": "Generation & Creation_10",
+    "question": "Extract the components of the step name from the string \"user.stepname.parameter\" and then generate random feature values for the extracted features.",
+    "ground_truth": [
+      "extract_step_components(input_string='user.stepname.parameter')",
+      "generate_random_features(features={'user': 'u', 'step': 's', 'parameter': 'm'})"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": {
+      "user": "u",
+      "step": "s",
+      "parameter": "m"
+    }
+  },
+  {
+    "id": "Generation & Creation_11",
+    "question": "Generate a personalized greeting in English for Alice, then swap the first and last characters of the greeting.",
+    "ground_truth": [
+      "generate_greeting(language='en', name='Alice')",
+      "swap_first_last_characters(string='Hello, Alice!')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "!ello, AliceH"
+  },
+  {
+    "id": "Generation & Creation_12",
+    "question": "Generate the first 10 Fibonacci numbers and convert them into a comma-separated string.",
+    "ground_truth": [
+      "generate_fibonacci_numbers(n=10)",
+      "convert_list_to_string(numbers=[0, 1, 1, 2, 3, 5, 8, 13, 21, 34])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "0,1,1,2,3,5,8,13,21,34"
+  },
+  {
+    "id": "Generation & Creation_13",
+    "question": "Enclose the string \"hello world\" in quotes, then generate the SHA-256 hash of the enclosed string, and finally extract the environment name from the hashed string.",
+    "ground_truth": [
+      "enclose(input_string='hello world')",
+      "generate_sha256_hash(string_to_hash='\"hello world\"')",
+      "extract_environment(string='9ddefe4435b21d901439e546d54a14a175a3493b9fd8fbf38d9ea6d3cbf70826')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "9ddefe4435b21d901439e546d54a14a175a3493b9fd8fbf38d9ea6d3cbf70826"
+  },
+  {
+    "id": "Generation & Creation_14",
+    "question": "Generate a list of 10 RGB colors and then combine them into a single string, separated by commas and with each color surrounded by double quotes.",
+    "ground_truth": [
+      "generate_colors(n=10)",
+      "combine_and_format_string_list(str_list=[1, 1, 65536, 65792, 257, 1, 0, 65792, 256, 65793])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "\"1\",\"1\",\"65536\",\"65792\",\"257\",\"1\",\"0\",\"65792\",\"256\",\"65793\""
+  },
+  {
+    "id": "Generation & Creation_15",
+    "question": "I want to generate a hyperlink with the title 'Google' and the URL 'www.google.com'. Then, I want to remove the trailing slash from the URL.",
+    "ground_truth": [
+      "generate_hyperlink(title='Google', url='www.google.com')",
+      "remove_trailing_slash(url='<a href=\"www.google.com\">Google</a>')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "<a href=\"www.google.com\">Google</a>"
+  },
+  {
+    "id": "Generation & Creation_16",
+    "question": "Reverse the vowels in the string \"Hello, World!\" and then calculate the MD5 hash of the reversed string.",
+    "ground_truth": [
+      "reverse_vowels(string='Hello, World!')",
+      "create_md5_hash(obj='Hollo, Werld!')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "e36bc5c21bed131588b612426185ef0f"
+  },
+  {
+    "id": "Generation & Creation_17",
+    "question": "Given a string path \"My Path/To/Somewhere\", convert it to a URL-safe path and then split the resulting string into subarrays of size 3.",
+    "ground_truth": [
+      "convert_to_url_path(path='My Path/To/Somewhere')",
+      "make_lists(numbers='my_pathtosomewhere', size=3)"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      "my_",
+      "pat",
+      "hto",
+      "som",
+      "ewh",
+      "ere"
+    ]
+  },
+  {
+    "id": "Generation & Creation_18",
+    "question": "Generate all possible bit patterns of length 3. Then, concatenate the bit patterns one by one using a for loop.",
+    "ground_truth": [
+      "generate_bit_patterns(n=3)",
+      "concatenate_one_by_one(string=['000', '001', '010', '011', '100', '101', '110', '111'])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "000001010011100101110111"
+  },
+  {
+    "id": "Generation & Creation_19",
+    "question": "Given a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9], generate a frequency table and find the top three highest values.",
+    "ground_truth": [
+      "generate_frequency_table(nums=[1, 2, 3, 4, 5, 6, 7, 8, 9])",
+      "top_three(numbers={'1': 1, '2': 1, '3': 1, '4': 1, '5': 1, '6': 1, '7': 1, '8': 1, '9': 1})"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      9,
+      8,
+      7
+    ]
+  },
+  {
+    "id": "Generation & Creation_20",
+    "question": "Generate 10 random passwords with 8 characters each, then collapse any consecutive duplicate characters in each password.",
+    "ground_truth": [
+      "generate_passwords(num_characters=8, num_passwords=10)",
+      "collapse_duplicate_characters(string=['NbrnTP3f', 'AbnFbmOH', 'nKYaXRvj', '7uff0LYT', 'H8xIZM1J', 'Rcoreogr', 'Nwwmq6OL', 'kTkx9NIQ', '0Wobtqn6', '2tOy4Cqp'])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "NbrnTP3fAbnFbmOHnKYaXRvj7uff0LYTH8xIZM1JRcoreogrNwwmq6OLkTkx9NIQ0Wobtqn62tOy4Cqp"
+  },
+  {
+    "id": "Generation & Creation_21",
+    "question": "I have a list of citation counts [10, 20, 30, 40, 50]. Calculate the citation impact factor. Then, generate a list of powers of two up to the impact factor.",
+    "ground_truth": [
+      "calculate_impact_factor(citations=[10, 20, 30, 40, 50])",
+      "generate_powers_of_two(maximum=30)"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  {
+    "id": "Generation & Creation_22",
+    "question": "Create a 3x3 identity matrix, then find the maximum value for each row in the matrix.",
+    "ground_truth": [
+      "create_identity_matrix(size=3)",
+      "find_max_for_each_row(A=[[1, 0, 0], [0, 1, 0], [0, 0, 1]])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "Generation & Creation_23",
+    "question": "Generate a random 6-digit ID number, then replace all instances of the substring 'dog' with 'cat' in the ID number.",
+    "ground_truth": [
+      "generate_six_digit_id()",
+      "replace_dog_with_cat(string='81-14-3')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "81-14-3"
+  },
+  {
+    "id": "Generation & Creation_24",
+    "question": "I want to generate a list of binary numbers with a size of 5 and a padding length of 8, then search for the name 'John' in a list of names ['John', 'Jane', 'Doe'], and finally sleep for 2 seconds before returning the list.",
+    "ground_truth": [
+      "generate_bin_nums(size=5, padding=8)",
+      "search_name(names=['John', 'Jane', 'Doe'], name_to_search='John')",
+      "sleep_and_return(items=['00000001', '00000010', '00000011', '00000100', '00000101'], sleep_duration=2)"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      "00000001",
+      "00000010",
+      "00000011",
+      "00000100",
+      "00000101"
+    ]
+  },
+  {
+    "id": "Generation & Creation_25",
+    "question": "I have a string \"Hello World!\". I want to create a database key from it and then find all non-whitespace substrings from the original string.",
+    "ground_truth": [
+      "create_database_key(input_string='Hello World!')",
+      "non_whitespace_substrings(input_str='key_ -!-H-W-d-e-l-l-l-o-o-r')"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      "key_",
+      "-!-H-W-d-e-l-l-l-o-o-r"
+    ]
+  },
+  {
+    "id": "Generation & Creation_26",
+    "question": "I want to generate a list of 5 unique names with the prefix 'name_' and then remove duplicates from the list.",
+    "ground_truth": [
+      "generate_names(prefix='name_', count=5)",
+      "remove_dups(input_list=['name_0', 'name_1', 'name_2', 'name_3', 'name_4'])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      "name_0",
+      "name_1",
+      "name_2",
+      "name_3",
+      "name_4"
+    ]
+  },
+  {
+    "id": "Generation & Creation_27",
+    "question": "I have a dictionary with the following key-value pairs: {'name': 'John', 'age': 30, 'city': 'New York'}. I want to convert this dictionary into a list of dictionaries, where each dictionary contains a single key-value pair from the input dictionary. Then, I want to generate a Slack message for each item in the list of dictionaries.",
+    "ground_truth": [
+      "dict_to_list_of_dicts(input_dict={'name': 'John', 'age': 30, 'city': 'New York'})",
+      "generate_slack_message(events=[{'name': 'John'}, {'age': 30}, {'city': 'New York'}])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": [
+      ": \n\n[Click here]()",
+      ": \n\n[Click here]()",
+      ": \n\n[Click here]()"
+    ]
+  },
+  {
+    "id": "Generation & Creation_28",
+    "question": "Given a list of numbers [1, 2, 3, 4, 5], calculate the number of items, sum, mean, and standard deviation. Then, generate a label string based on the given label format string \"Number of items: {0}, Sum: {1}, Mean: {2}, Standard Deviation: {3}\" and the calculated statistics.",
+    "ground_truth": [
+      "stat(numbers=[1, 2, 3, 4, 5])",
+      "generate_label(label_format_str='Number of items: {0}, Sum: {1}, Mean: {2}, Standard Deviation: {3}', label=[5, 15, 3.0, 1.5811388300841898])"
+    ],
+    "involved_classes": [
+      "Generation & Creation"
+    ],
+    "result": "Number of items: {0}, Sum: {1}, Mean: {2}, Standard Deviation: {3}"
+  }
+]

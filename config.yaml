@@ -1,0 +1,24 @@
+# Runner配置文件
+runner:
+  # 输入文件路径
+  input_path: "/home/sk/code02/data/data01"
+  
+  # 模型配置
+  model_name: "Qwen/Qwen2.5-7B-Instruct"
+  is_local: True # 是否使用本地模型，True表示使用本地模型，False表示调用api
+  # model_name: "deepseek-chat"
+  # is_local: False
+  # 任务配置
+  parallel_num: 2 # 并行任务数
+  is_cross: true # 是否多任务交叉
+  max_interact_epoch: 15
+  task_nums: -1  # -1表示运行全部任务
+  max_workers: 4 # 最大线程数
+  
+  # 时间配置
+  min_time: 0
+  max_time: 0
+
+  # 结果保存路径
+  save_path_dir: "/home/sk/code02/results/0810result"
+

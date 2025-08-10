@@ -1,0 +1,62 @@
+[
+  {
+    "success": false,
+    "index": 4,
+    "error": "can only concatenate str (not \"NoneType\") to str",
+    "thread_id": 123903949301312,
+    "original_data": {
+      "id": "TwitterAPI_33",
+      "question": [
+        {
+          "role": "user",
+          "content": "To share the experience with my buddies, I'd like to craft a tweet about my recent travel escapades and tag the airline for extra visibility. Let's throw in some hashtags #TravelSuccess #RivermistJourney. Here's my information, username is 'john' and password 'john1234'. The message to send is 'Just booked a flight to LA!' "
+        }
+      ],
+      "initial_config": {
+        "TwitterAPI": {
+          "username": "john",
+          "password": "john1234",
+          "tweets": {
+            "0": {
+              "id": 0,
+              "username": "john",
+              "content": "Just booked a flight to LA! #TravelSuccess #RivermistJourney",
+              "tags": [
+                "#TravelSuccess",
+                "#RivermistJourney"
+              ],
+              "mentions": []
+            },
+            "1": {
+              "id": 1,
+              "username": "john",
+              "content": "Exploring new destinations! #AdventureAwaits",
+              "tags": [
+                "#AdventureAwaits"
+              ],
+              "mentions": []
+            },
+            "2": {
+              "id": 2,
+              "username": "john",
+              "content": "Can't wait for my trip to Los Angeles! #Excited",
+              "tags": [
+                "#Excited"
+              ],
+              "mentions": []
+            }
+          },
+          "following_list": [
+            "alice",
+            "bob"
+          ],
+          "tweet_counter": 10
+        }
+      },
+      "ground_truth": [
+        "authenticate_twitter(username='john', password='john1234')",
+        "post_tweet(content='Just booked a flight to LA!', tags=['#TravelSuccess', '#RivermistJourney'])"
+      ]
+    }
+  }
+]

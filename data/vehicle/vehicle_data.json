@@ -1,0 +1,1355 @@
+[
+  {
+    "id": "vehicle_0",
+    "question": [
+      {
+        "role": "user",
+        "content": "It's getting cold. Please start the car, set the climate control to heat at 24 degrees, and turn on the headlights."
+      }
+    ],
+    "ground_truth": [
+      "pressBrakePedal(pedalPosition=1.0)",
+      "startEngine(ignitionMode='START')",
+      "adjustClimateControl(temperature=24.0, mode='heat')",
+      "setHeadlights(mode='on')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 28.0,
+        "batteryVoltage": 12.7,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 15.0,
+        "fanSpeed": 0,
+        "acMode": "off",
+        "humidityLevel": 60.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "brakePedalStatus": "released",
+        "brakePedalForce": 0.0,
+        "destination": "None"
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 28.0,
+        "batteryVoltage": 12.7,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 24.0,
+        "fanSpeed": 50,
+        "acMode": "heat",
+        "humidityLevel": 60.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "pressed",
+        "_brakePedalForce": 1000.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 32.0,
+        "frontRightTirePressure": 32.0,
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_1",
+    "question": [
+      {
+        "role": "user",
+        "content": "Can you set the navigation to '123 Main St, Anytown, USA' and then activate the cruise control at 70 mph, ensuring a distance of 60 meters to the car ahead?"
+      }
+    ],
+    "ground_truth": [
+      "set_navigation(destination='123 Main St, Anytown, USA')",
+      "setCruiseControl(speed=70.0, activate=True, distanceToNextVehicle=60.0)"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "engineState": "running",
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "distanceToNextVehicle": 80.0,
+        "currentSpeed": 70.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 0.0,
+        "batteryVoltage": 12.6,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 4,
+        "doorStatus": {
+          "driver": "unlocked",
+          "passenger": "unlocked",
+          "rear_left": "unlocked",
+          "rear_right": "unlocked"
+        },
+        "acTemperature": 25.0,
+        "fanSpeed": 50,
+        "acMode": "auto",
+        "humidityLevel": 50.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 60.0,
+        "cruiseStatus": "active",
+        "destination": "123 Main St, Anytown, USA",
+        "frontLeftTirePressure": 32.0,
+        "frontRightTirePressure": 32.0,
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_2",
+    "question": [
+      {
+        "role": "user",
+        "content": "I'm about to go on a trip. Can you check my tire pressure, see how much fuel I have, and set the destination to '1 Central Park, New York, NY'?"
+      }
+    ],
+    "ground_truth": [
+      "check_tire_pressure()",
+      "displayCarStatus(option='fuel')",
+      "set_navigation(destination='1 Central Park, New York, NY')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 48.5,
+        "batteryVoltage": 12.6,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 20.0,
+        "fanSpeed": 50,
+        "acMode": "auto",
+        "humidityLevel": 55.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "parkingBrakeForce": 400.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 31.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 34.0,
+        "rearRightTirePressure": 35.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 48.5,
+        "batteryVoltage": 12.6,
+        "engine_state": "stopped",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 20.0,
+        "fanSpeed": 50,
+        "acMode": "auto",
+        "humidityLevel": 55.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 400.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "1 Central Park, New York, NY",
+        "frontLeftTirePressure": 31.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 34.0,
+        "rearRightTirePressure": 35.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_3",
+    "question": [
+      {
+        "role": "user",
+        "content": "It feels a bit stuffy in here. Please set the AC to cool at 20 degrees, turn on the headlights as it's getting dim, and also engage the cruise control at 65 mph, ensuring a distance of 70 meters to the car ahead."
+      }
+    ],
+    "ground_truth": [
+      "adjustClimateControl(temperature=20.0, mode='cool')",
+      "setHeadlights(mode='on')",
+      "setCruiseControl(speed=65, activate=True, distanceToNextVehicle=70.0)"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 13.0,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 24.0,
+        "fanSpeed": 70,
+        "acMode": "auto",
+        "humidityLevel": 60.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 70.0,
+        "cruiseStatus": "inactive",
+        "destination": "1 Central Park, New York, NY",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 13.0,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 20.0,
+        "fanSpeed": 50,
+        "acMode": "cool",
+        "humidityLevel": 60.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 70.0,
+        "cruiseStatus": "active",
+        "destination": "1 Central Park, New York, NY",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_4",
+    "question": [
+      {
+        "role": "user",
+        "content": "Time to head out. Please start the car and then set the navigation for the nearest tire shop."
+      }
+    ],
+    "ground_truth": [
+      "pressBrakePedal(pedalPosition=1.0)",
+      "startEngine(ignitionMode='START')",
+      "find_nearest_tire_shop()"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 45.0,
+        "batteryVoltage": 12.9,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "brakePedalForce": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 45.0,
+        "batteryVoltage": 12.9,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "pressed",
+        "_brakePedalForce": 1000.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_5",
+    "question": [
+      {
+        "role": "user",
+        "content": "The car is running. Please turn off the headlights, release the parking brake, and also release the main brake pedal."
+      }
+    ],
+    "ground_truth": [
+      "setHeadlights(mode='off')",
+      "activateParkingBrake(mode='release')",
+      "releaseBrakePedal()"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 13.5,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 21.0,
+        "fanSpeed": 50,
+        "acMode": "cool",
+        "humidityLevel": 40.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "engaged",
+        "parkingBrakeForce": 2000.0,
+        "slopeAngle": 0.0,
+        "brakePedalStatus": "pressed",
+        "brakePedalForce": 500.0,
+        "distanceToNextVehicle": 30.0,
+        "cruiseStatus": "inactive",
+        "destination": "123 Maple Street",
+        "frontLeftTirePressure": 33.0,
+        "frontRightTirePressure": 33.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 13.5,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 21.0,
+        "fanSpeed": 50,
+        "acMode": "cool",
+        "humidityLevel": 40.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 10.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 30.0,
+        "cruiseStatus": "inactive",
+        "destination": "123 Maple Street",
+        "frontLeftTirePressure": 33.0,
+        "frontRightTirePressure": 33.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_6",
+    "question": [
+      {
+        "role": "user",
+        "content": "It's freezing outside. Can you start the car, set the temperature to 25 degrees Celsius, and activate the defrost mode?"
+      }
+    ],
+    "ground_truth": [
+      "pressBrakePedal(pedalPosition=1.0)",
+      "startEngine(ignitionMode='START')",
+      "adjustClimateControl(temperature=25.0, mode='defrost')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 35.0,
+        "batteryVoltage": 12.4,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 5.0,
+        "fanSpeed": 20,
+        "acMode": "auto",
+        "humidityLevel": 65.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "parkingBrakeForce": 1500.0,
+        "slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "brakePedalForce": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 35.0,
+        "batteryVoltage": 12.4,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 25.0,
+        "fanSpeed": 50,
+        "acMode": "defrost",
+        "humidityLevel": 65.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 1500.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "pressed",
+        "_brakePedalForce": 1000.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_7",
+    "question": [
+      {
+        "role": "user",
+        "content": "I'm parked on a hill. Please engage the parking brake and then press brake pedal and start the engine."
+      }
+    ],
+    "ground_truth": [
+      "activateParkingBrake(mode='engage')",
+      "pressBrakePedal(pedalPosition=1)",
+      "startEngine(ignitionMode='START')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 30.2,
+        "batteryVoltage": 13.0,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 12.5,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 30.2,
+        "batteryVoltage": 13.0,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 500.0,
+        "_slopeAngle": 10.0,
+        "brakePedalStatus": "pressed",
+        "_brakePedalForce": 1000,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_8",
+    "question": [
+      {
+        "role": "user",
+        "content": "I'm about to go on a long highway trip. Please check my fuel status, turn on the headlights, and then set cruise control to 70 mph, ensuring a distance of 50 meters to the car ahead."
+      }
+    ],
+    "ground_truth": [
+      "displayCarStatus(option='fuel')",
+      "setHeadlights(mode='on')",
+      "setCruiseControl(speed=70, activate=True, distanceToNextVehicle=50.0)"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 28.5,
+        "batteryVoltage": 13.2,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "San Diego",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 28.5,
+        "batteryVoltage": 13.2,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "active",
+        "destination": "San Diego",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_9",
+    "question": [
+      {
+        "role": "user",
+        "content": "It's getting cold outside. Please start the car, set the heat to 25 degrees, and turn on the headlights."
+      }
+    ],
+    "ground_truth": [
+      "pressBrakePedal(pedalPosition=1.0)",
+      "startEngine(ignitionMode='START')",
+      "adjustClimateControl(temperature=25.0, mode='heat')",
+      "setHeadlights(mode='on')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 30.0,
+        "batteryVoltage": 12.8,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 18.0,
+        "fanSpeed": 0,
+        "acMode": "cool",
+        "humidityLevel": 50.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "parkingBrakeForce": 1500.0,
+        "slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "brakePedalForce": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 32.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 30.0,
+        "batteryVoltage": 12.8,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 25.0,
+        "fanSpeed": 50,
+        "acMode": "heat",
+        "humidityLevel": 50.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 1500.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "pressed",
+        "_brakePedalForce": 1000.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 32.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_10",
+    "question": [
+      {
+        "role": "user",
+        "content": "It's starting to get dark and chilly. Please turn on the headlights, set the heater to 23 degrees, and start navigating to \"Nearest Gas Station\"."
+      }
+    ],
+    "ground_truth": [
+      "setHeadlights(mode='on')",
+      "adjustClimateControl(temperature=23.0, mode='heat')",
+      "set_navigation(destination='Nearest Gas Station')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 5.2,
+        "batteryVoltage": 12.7,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 18.0,
+        "fanSpeed": 40,
+        "acMode": "auto",
+        "humidityLevel": 55.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 60.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 35.0,
+        "rearRightTirePressure": 35.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 5.2,
+        "batteryVoltage": 12.7,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 23.0,
+        "fanSpeed": 50,
+        "acMode": "heat",
+        "humidityLevel": 55.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 60.0,
+        "cruiseStatus": "inactive",
+        "destination": "Nearest Gas Station",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 35.0,
+        "rearRightTirePressure": 35.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_11",
+    "question": [
+      {
+        "role": "user",
+        "content": "I need to go to San Francisco from Stonebrook. How far is that, and can my car make it with the current fuel?"
+      }
+    ],
+    "ground_truth": [
+      "get_zipcode_based_on_city(city='San Francisco')",
+      "get_zipcode_based_on_city(city='Stonebrook')",
+      "estimate_distance(cityA='74532', cityB='94016')",
+      "estimate_drive_feasibility_by_mileage(distance=880.0)"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 8.0,
+        "batteryVoltage": 12.8,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "unlocked",
+          "passenger": "unlocked",
+          "rear_left": "unlocked",
+          "rear_right": "unlocked"
+        },
+        "acTemperature": 24.0,
+        "fanSpeed": 0,
+        "acMode": "auto",
+        "humidityLevel": 60.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "parkingBrakeForce": 300.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 32.0,
+        "frontRightTirePressure": 32.0,
+        "rearLeftTirePressure": 31.0,
+        "rearRightTirePressure": 31.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 8.0,
+        "batteryVoltage": 12.8,
+        "engine_state": "stopped",
+        "remainingUnlockedDoors": 4,
+        "doorStatus": {
+          "driver": "unlocked",
+          "passenger": "unlocked",
+          "rear_left": "unlocked",
+          "rear_right": "unlocked"
+        },
+        "acTemperature": 24.0,
+        "fanSpeed": 0,
+        "acMode": "auto",
+        "humidityLevel": 60.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 300.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 32.0,
+        "frontRightTirePressure": 32.0,
+        "rearLeftTirePressure": 31.0,
+        "rearRightTirePressure": 31.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_12",
+    "question": [
+      {
+        "role": "user",
+        "content": "Can you check my tire pressure? After that, set a course for '123 Main St, Anytown, USA' and turn on the headlights automatically."
+      }
+    ],
+    "ground_truth": [
+      "check_tire_pressure()",
+      "set_navigation(destination='123 Main St, Anytown, USA')",
+      "setHeadlights(mode='auto')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 33.0,
+        "batteryVoltage": 12.7,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 31.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 33.0,
+        "batteryVoltage": 12.7,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.0,
+        "fanSpeed": 60,
+        "acMode": "auto",
+        "humidityLevel": 45.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "123 Main St, Anytown, USA",
+        "frontLeftTirePressure": 31.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_13",
+    "question": [
+      {
+        "role": "user",
+        "content": "I'm parking on a steep hill. Please engage the parking brake fully, and then release the regular brake to secure the car."
+      }
+    ],
+    "ground_truth": [
+      "pressBrakePedal(pedalPosition=1.0)",
+      "activateParkingBrake(mode='engage')",
+      "releaseBrakePedal()"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 25.0,
+        "batteryVoltage": 12.7,
+        "engineState": "stopped",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 21.0,
+        "fanSpeed": 50,
+        "acMode": "auto",
+        "humidityLevel": 50.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 12.0,
+        "brakePedalStatus": "released",
+        "brakePedalForce": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 34.0,
+        "rearLeftTirePressure": 32.0,
+        "rearRightTirePressure": 32.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 25.0,
+        "batteryVoltage": 12.7,
+        "engine_state": "stopped",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 21.0,
+        "fanSpeed": 50,
+        "acMode": "auto",
+        "humidityLevel": 50.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "engaged",
+        "_parkingBrakeForce": 500.0,
+        "_slopeAngle": 10.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 34.0,
+        "rearLeftTirePressure": 32.0,
+        "rearRightTirePressure": 32.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_14",
+    "question": [
+      {
+        "role": "user",
+        "content": "It's getting cold and dark. Could you check the outside temperature, set the cabin heat to 72 Fahrenheit, and turn the headlights on?"
+      }
+    ],
+    "ground_truth": [
+      "get_outside_temperature_from_google()",
+      "adjustClimateControl(temperature=72.0, unit='fahrenheit', mode='heat')",
+      "setHeadlights(mode='on')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 30.0,
+        "batteryVoltage": 13.1,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 18.0,
+        "fanSpeed": 40,
+        "acMode": "cool",
+        "humidityLevel": 55.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 20.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 30.0,
+        "batteryVoltage": 13.1,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 22.22222222222222,
+        "fanSpeed": 50,
+        "acMode": "heat",
+        "humidityLevel": 55.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 20.0,
+        "cruiseStatus": "inactive",
+        "destination": "None",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_15",
+    "question": [
+      {
+        "role": "user",
+        "content": "The windows are fogging up. Can you set the climate to 28 to defrost and turn the headlights to auto mode? Also, please display the current climate settings."
+      }
+    ],
+    "ground_truth": [
+      "adjustClimateControl(temperature=28.0, mode='defrost')",
+      "setHeadlights(mode='auto')",
+      "displayCarStatus(option='climate')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 18.0,
+        "batteryVoltage": 13.2,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 20.0,
+        "fanSpeed": 40,
+        "acMode": "auto",
+        "humidityLevel": 65.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "active",
+        "destination": "Work",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 18.0,
+        "batteryVoltage": 13.2,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 28.0,
+        "fanSpeed": 50,
+        "acMode": "defrost",
+        "humidityLevel": 65.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "active",
+        "destination": "Work",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_16",
+    "question": [
+      {
+        "role": "user",
+        "content": "It's getting chilly. Please set the climate control to heat at 75 degrees Fahrenheit and then turn the headlights on."
+      }
+    ],
+    "ground_truth": [
+      "adjustClimateControl(temperature=75.0, unit='fahrenheit', mode='heat')",
+      "setHeadlights(mode='on')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 12.8,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 18.0,
+        "fanSpeed": 50,
+        "acMode": "cool",
+        "humidityLevel": 50.0,
+        "headLightStatus": "off",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "Home",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 12.8,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 23.88888888888889,
+        "fanSpeed": 50,
+        "acMode": "heat",
+        "humidityLevel": 50.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 50.0,
+        "cruiseStatus": "inactive",
+        "destination": "Home",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 33.0,
+        "rearRightTirePressure": 33.0
+      }
+    }
+  },
+  {
+    "id": "vehicle_17",
+    "question": [
+      {
+        "role": "user",
+        "content": "Could you set the cruise control to 70 mph, ensuring a distance of 80 meters to the car ahead and also make it warmer inside by setting the temperature to 78 degrees Fahrenheit?"
+      }
+    ],
+    "ground_truth": [
+      "setCruiseControl(speed=70.0, activate=True, distanceToNextVehicle=80.0)",
+      "adjustClimateControl(temperature=78.0, unit='fahrenheit', mode='heat')"
+    ],
+    "initial_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 13.1,
+        "engineState": "running",
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 20.0,
+        "fanSpeed": 55,
+        "acMode": "auto",
+        "humidityLevel": 50.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "parkingBrakeForce": 0.0,
+        "slopeAngle": 0.0,
+        "distanceToNextVehicle": 100.0,
+        "cruiseStatus": "inactive",
+        "destination": "Work",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 34.0,
+        "rearRightTirePressure": 34.0
+      }
+    },
+    "involved_classes": [
+      "VehicleControlAPI"
+    ],
+    "final_config": {
+      "VehicleControlAPI": {
+        "fuelLevel": 40.0,
+        "batteryVoltage": 13.1,
+        "engine_state": "running",
+        "remainingUnlockedDoors": 0,
+        "doorStatus": {
+          "driver": "locked",
+          "passenger": "locked",
+          "rear_left": "locked",
+          "rear_right": "locked"
+        },
+        "acTemperature": 25.555555555555557,
+        "fanSpeed": 50,
+        "acMode": "heat",
+        "humidityLevel": 50.0,
+        "headLightStatus": "on",
+        "parkingBrakeStatus": "released",
+        "_parkingBrakeForce": 0.0,
+        "_slopeAngle": 0.0,
+        "brakePedalStatus": "released",
+        "_brakePedalForce": 0.0,
+        "distanceToNextVehicle": 80.0,
+        "cruiseStatus": "active",
+        "destination": "Work",
+        "frontLeftTirePressure": 35.0,
+        "frontRightTirePressure": 35.0,
+        "rearLeftTirePressure": 34.0,
+        "rearRightTirePressure": 34.0
+      }
+    }
+  }
+]

@@ -1,0 +1,2555 @@
+[
+  {
+    "id": "TwitterAPI_3",
+    "question": "I'm interested in the latest discussions on Artificial Intelligence. Please log me in as 'ai_enthusiast' with password 'p@ssw0rdAI'. Then, find tweets using the #AI hashtag. I want to engage with the first result: retweet it, comment 'Great insight!', and then follow the user who posted it.",
+    "ground_truth": [
+      "authenticate_twitter(username='ai_enthusiast', password='p@ssw0rdAI')",
+      "search_tweets(keyword='#AI')",
+      "retweet(tweet_id=5)",
+      "comment(tweet_id=5, comment_content='Great insight!')",
+      "follow_user(username_to_follow='deep_thinker')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "ai_enthusiast",
+        "password": "p@ssw0rdAI",
+        "authenticated": false,
+        "api_key": "xyz-abc-123-def",
+        "last_login_timestamp": "2023-10-26T10:00:00Z",
+        "tweets": {},
+        "following_list": [
+          "tech_guru"
+        ],
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Now that I've followed 'deep_thinker', can you get their user stats for me? Also, please retrieve all of my own tweets and check for any comments on my most recent post.",
+    "ground_truth": [
+      "get_user_stats(username='deep_thinker')",
+      "get_user_tweets(username='ai_enthusiast')",
+      "get_tweet_comments(tweet_id=11)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "ai_enthusiast",
+        "password": "p@ssw0rdAI",
+        "authenticated": true,
+        "api_key": "xyz-abc-123-def",
+        "last_login_timestamp": "2024-01-15T11:00:00Z",
+        "tweets": {
+          "10": {
+            "id": 10,
+            "username": "ai_enthusiast",
+            "content": "Exploring the world of AI is fascinating!",
+            "tags": [
+              "#AI",
+              "#Newbie"
+            ],
+            "mentions": []
+          },
+          "11": {
+            "id": 11,
+            "username": "ai_enthusiast",
+            "content": "Just retweeted an interesting post. #AI",
+            "tags": [
+              "#AI"
+            ],
+            "mentions": []
+          }
+        },
+        "comments": {
+          "5": [
+            {
+              "username": "ai_enthusiast",
+              "content": "Great insight!"
+            }
+          ]
+        },
+        "following_list": [
+          "tech_guru",
+          "deep_thinker"
+        ],
+        "tweet_counter": 2
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Log me in as 'code_ninja' with password 'ninjaCode!'. Post a tweet saying 'Hey @tech_guru, check out this amazing article on machine learning! #ML #Tech'. After it's posted, see who I'm following and then follow '@tech_guru'. To finish, get my user statistics.",
+    "ground_truth": [
+      "authenticate_twitter(username='code_ninja', password='ninjaCode!')",
+      "post_tweet(content='Hey @tech_guru, check out this amazing article on machine learning!', tags=['#ML', '#Tech'], mentions=['@tech_guru'])",
+      "list_all_following()",
+      "follow_user(username_to_follow='tech_guru')",
+      "get_user_stats(username='code_ninja')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "code_ninja",
+        "password": "ninjaCode!",
+        "authenticated": false,
+        "rate_limit_remaining": 50,
+        "theme": "dark",
+        "tweets": {},
+        "following_list": [
+          "elon_musk"
+        ],
+        "tweet_counter": 5
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "Okay, I've changed my mind, please unfollow 'elon_musk'. Then, search for tweets about 'Python' and retweet the first one you find.",
+    "ground_truth": [
+      "unfollow_user(username_to_unfollow='elon_musk')",
+      "search_tweets(keyword='Python')",
+      "retweet(tweet_id=25)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "code_ninja",
+        "password": "ninjaCode!",
+        "authenticated": true,
+        "rate_limit_remaining": 45,
+        "theme": "dark",
+        "tweets": {
+          "6": {
+            "id": 6,
+            "username": "code_ninja",
+            "content": "Hey @tech_guru, check out this amazing article on machine learning! #ML #Tech",
+            "tags": [
+              "#ML",
+              "#Tech"
+            ],
+            "mentions": [
+              "@tech_guru"
+            ]
+          }
+        },
+        "following_list": [
+          "elon_musk",
+          "tech_guru"
+        ],
+        "tweet_counter": 6
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me into my account with username 'tech_guru' and password 'p@ssw0rdTech'. Then, I want to find interesting content by searching for tweets with the hashtag '#AI'. Once you find a tweet, please retweet the first result, add a comment on it saying 'This is a fascinating development!', and then follow the author of that tweet.",
+    "ground_truth": [
+      "authenticate_twitter(username='tech_guru', password='p@ssw0rdTech')",
+      "search_tweets(keyword='#AI')",
+      "retweet(tweet_id=15)",
+      "comment(tweet_id=15, comment_content='This is a fascinating development!')",
+      "follow_user(username_to_follow='AI_enthusiast')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "tech_guru",
+        "password": "p@ssw0rdTech",
+        "authenticated": false,
+        "api_version": "2.1",
+        "last_login": "2023-10-26T10:00:00Z",
+        "tweets": {
+          "15": {
+            "id": 15,
+            "username": "AI_enthusiast",
+            "content": "The latest advancements in large language models are truly groundbreaking. #AI #MachineLearning",
+            "tags": [
+              "#AI",
+              "#MachineLearning"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "elonmusk",
+          "satyanadella"
+        ],
+        "tweet_counter": 16
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Now that I'm following 'AI_enthusiast', I'd like to know more about them. Please retrieve their user statistics. After that, fetch all of their tweets. I remember seeing one about 'ethics'; find that specific tweet and add the comment 'A very important point to consider.' to it.",
+    "ground_truth": [
+      "get_user_stats(username='AI_enthusiast')",
+      "get_user_tweets(username='AI_enthusiast')",
+      "comment(tweet_id=18, comment_content='A very important point to consider.')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "tech_guru",
+        "password": "p@ssw0rdTech",
+        "authenticated": true,
+        "notification_count": 5,
+        "tweets": {
+          "15": {
+            "id": 15,
+            "username": "AI_enthusiast",
+            "content": "The latest advancements in large language models are truly groundbreaking. #AI #MachineLearning",
+            "tags": [
+              "#AI",
+              "#MachineLearning"
+            ],
+            "mentions": []
+          },
+          "18": {
+            "id": 18,
+            "username": "AI_enthusiast",
+            "content": "Exploring the ethics of AI is crucial.",
+            "tags": [
+              "#AI",
+              "#Ethics"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "elonmusk",
+          "satyanadella",
+          "AI_enthusiast"
+        ],
+        "tweet_counter": 20
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Time to post an update. Please post a tweet that says 'Just shared my thoughts on the latest #AI trends. Check out my recent activity!' After posting, mention 'AI_enthusiast' and 'elonmusk' in the new tweet to get their attention. Finally, retrieve the tweet you just posted to verify it's correct.",
+    "ground_truth": [
+      "post_tweet(content='Just shared my thoughts on the latest #AI trends. Check out my recent activity!', tags=['#AI'])",
+      "mention(tweet_id=21, mentioned_usernames=['AI_enthusiast', 'elonmusk'])",
+      "get_tweet(tweet_id=21)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "tech_guru",
+        "password": "p@ssw0rdTech",
+        "authenticated": true,
+        "dark_mode_enabled": true,
+        "tweets": {
+          "15": {
+            "id": 15,
+            "username": "AI_enthusiast",
+            "content": "The latest advancements in large language models are truly groundbreaking. #AI #MachineLearning",
+            "tags": [
+              "#AI",
+              "#MachineLearning"
+            ],
+            "mentions": []
+          },
+          "18": {
+            "id": 18,
+            "username": "AI_enthusiast",
+            "content": "Exploring the ethics of AI is crucial.",
+            "tags": [
+              "#AI",
+              "#Ethics"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "elonmusk",
+          "satyanadella",
+          "AI_enthusiast"
+        ],
+        "tweet_counter": 20
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "I want to clean up my following list. First, check who I am currently following. Then, unfollow 'satyanadella'. After that, check my following list again to confirm the change.",
+    "ground_truth": [
+      "list_all_following()",
+      "unfollow_user(username_to_unfollow='satyanadella')",
+      "list_all_following()"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "tech_guru",
+        "password": "p@ssw0rdTech",
+        "authenticated": true,
+        "session_id": "xyz-987-abc",
+        "tweets": {
+          "21": {
+            "id": 21,
+            "username": "tech_guru",
+            "content": "Just shared my thoughts on the latest #AI trends. Check out my recent activity!",
+            "tags": [
+              "#AI"
+            ],
+            "mentions": [
+              "AI_enthusiast",
+              "elonmusk"
+            ]
+          }
+        },
+        "following_list": [
+          "elonmusk",
+          "satyanadella",
+          "AI_enthusiast"
+        ],
+        "tweet_counter": 21
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me in as 'marketing_guru' (password: 'Password123!'). I need to start a new product campaign. First, post a tweet saying 'Big news coming soon! Our new product is about to change the game.' with the hashtags #NewProduct and #Innovation. After that, add a comment on that new tweet saying 'Stay tuned for the big reveal next week!'. Then, to give our partner a heads-up, mention '@collab_co' in the original tweet. Finally, retweet it to maximize reach.",
+    "ground_truth": [
+      "authenticate_twitter(username='marketing_guru', password='Password123!')",
+      "post_tweet(content='Big news coming soon! Our new product is about to change the game.', tags=['#NewProduct', '#Innovation'])",
+      "comment(tweet_id=0, comment_content='Stay tuned for the big reveal next week!')",
+      "mention(tweet_id=0, mentioned_usernames=['@collab_co'])",
+      "retweet(tweet_id=0)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "some_other_user",
+        "password": "wrong_password",
+        "authenticated": false,
+        "following_list": [
+          "tech_insider",
+          "design_trends"
+        ],
+        "api_key": "xyz-abc-123",
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Please log me in as 'data_analyst', my password is 'data_is_life'. I need to find tweets related to '#AI'. After searching, please follow the author of the first tweet in the search results. Once you've followed them, retrieve all of their tweets for me.",
+    "ground_truth": [
+      "authenticate_twitter(username='data_analyst', password='data_is_life')",
+      "search_tweets(keyword='#AI')",
+      "follow_user(username_to_follow='ai_enthusiast')",
+      "get_user_tweets(username='ai_enthusiast')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "data_analyst",
+        "password": "data_is_life",
+        "authenticated": false,
+        "tweets": {
+          "5": {
+            "id": 5,
+            "username": "ai_enthusiast",
+            "content": "Exploring the latest advancements in generative AI.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": []
+          },
+          "6": {
+            "id": 6,
+            "username": "another_user",
+            "content": "Just finished a great book on AI ethics.",
+            "tags": [
+              "#AI",
+              "#Ethics"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [],
+        "user_preferences": {
+          "theme": "dark",
+          "language": "en"
+        },
+        "tweet_counter": 2
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "I'm the 'community_manager' with password 'community_rocks'. First, please post a poll: 'Poll: Best programming language for data science? Python or R?' and tag it with #DataScience and #Polling. Immediately after, add a comment to that same tweet to suggest another option: 'Option C: Julia?'. Finally, fetch all the comments for that poll to see the responses.",
+    "ground_truth": [
+      "authenticate_twitter(username='community_manager', password='community_rocks')",
+      "post_tweet(content='Poll: Best programming language for data science? Python or R?', tags=['#DataScience', '#Polling'])",
+      "comment(tweet_id=10, comment_content='Option C: Julia?')",
+      "get_tweet_comments(tweet_id=10)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "community_manager",
+        "password": "community_rocks",
+        "authenticated": true,
+        "tweets": {
+          "8": {
+            "id": 8,
+            "username": "community_manager",
+            "content": "Welcome to our new followers!",
+            "tags": [
+              "#Community"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "ai_enthusiast",
+          "data_analyst",
+          "inactive_user"
+        ],
+        "retweets": {},
+        "draft_tweets": [
+          "This is a draft."
+        ],
+        "tweet_counter": 9
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "Log into my account, username 'news_aggregator', password 'top_secret_news'. Find tweets with the keyword 'breakthrough'. Once you have the results, get the details of the first tweet from the list. Then, retweet that specific tweet. After retweeting, check the user statistics for the author of that tweet.",
+    "ground_truth": [
+      "authenticate_twitter(username='news_aggregator', password='top_secret_news')",
+      "search_tweets(keyword='breakthrough')",
+      "get_tweet(tweet_id=15)",
+      "retweet(tweet_id=15)",
+      "get_user_stats(username='science_daily')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "news_aggregator",
+        "password": "top_secret_news",
+        "authenticated": false,
+        "session_id": "abc123xyz",
+        "tweets": {
+          "15": {
+            "id": 15,
+            "username": "science_daily",
+            "content": "Major breakthrough in quantum computing announced today!",
+            "tags": [
+              "#quantum",
+              "#science"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "science_daily"
+        ],
+        "tweet_counter": 1
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "I saw a cool tweet about '#AI'. Please find it, retweet it, follow the person who posted it, and then tell me how many tweets they've posted.",
+    "ground_truth": [
+      "search_tweets(keyword='#AI')",
+      "retweet(tweet_id=1)",
+      "follow_user(username_to_follow='ai_enthusiast')",
+      "get_user_stats(username='ai_enthusiast')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "tech_guru",
+        "password": "p@ssw0rdTech",
+        "authenticated": true,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "tech_guru",
+            "content": "Hello World!",
+            "tags": [],
+            "mentions": []
+          },
+          "1": {
+            "id": 1,
+            "username": "ai_enthusiast",
+            "content": "The new advancements in #AI are mind-blowing!",
+            "tags": [
+              "#AI",
+              "#Tech"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "data_nerd"
+        ],
+        "tweet_counter": 2,
+        "api_version": "v2.1",
+        "last_login_ip": "192.168.1.1"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "I need to announce our new feature. Post a tweet: 'Just launched our new feature! #ProductLaunch'. Then add a follow-up comment to it saying 'Check out the details on our blog'. Finally, verify the comment was posted by fetching all comments for that tweet.",
+    "ground_truth": [
+      "post_tweet(content='Just launched our new feature! #ProductLaunch', tags=['#ProductLaunch'])",
+      "comment(tweet_id=6, comment_content='Check out the details on our blog')",
+      "get_tweet_comments(tweet_id=6)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "product_manager",
+        "password": "launchDay!24",
+        "authenticated": true,
+        "tweets": {
+          "5": {
+            "id": 5,
+            "username": "product_manager",
+            "content": "Thinking about our next big release.",
+            "tags": [
+              "#planning"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "ceo_guy",
+          "marketing_lead"
+        ],
+        "tweet_counter": 6,
+        "account_creation_date": "2022-01-15",
+        "notification_settings": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Please find all tweets from the user 'space_explorer'. I want to retweet their oldest tweet. Before you do, fetch its full content. After the retweet is done, unfollow 'space_explorer' for me.",
+    "ground_truth": [
+      "get_user_tweets(username='space_explorer')",
+      "get_tweet(tweet_id=20)",
+      "retweet(tweet_id=20)",
+      "unfollow_user(username_to_unfollow='space_explorer')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "star_gazer",
+        "password": "galaxy123!",
+        "authenticated": true,
+        "tweets": {
+          "20": {
+            "id": 20,
+            "username": "space_explorer",
+            "content": "Just spotted a supernova! What a sight!",
+            "tags": [
+              "#astronomy",
+              "#space"
+            ],
+            "mentions": []
+          },
+          "21": {
+            "id": 21,
+            "username": "space_explorer",
+            "content": "Mars rover data looks promising.",
+            "tags": [
+              "#Mars",
+              "#NASA"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "space_explorer",
+          "nasa_official"
+        ],
+        "tweet_counter": 22,
+        "profile_bio": "Just a curious mind looking up.",
+        "dark_mode_enabled": true
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "My timeline is too cluttered. Please unfollow both 'news_outlet' and 'gossip_column'. Then, show me my updated following list to confirm the changes.",
+    "ground_truth": [
+      "unfollow_user(username_to_unfollow='news_outlet')",
+      "unfollow_user(username_to_unfollow='gossip_column')",
+      "list_all_following()"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "zen_master",
+        "password": "peace&quiet",
+        "authenticated": true,
+        "tweets": {},
+        "following_list": [
+          "philosopher_king",
+          "news_outlet",
+          "gossip_column",
+          "mindful_living"
+        ],
+        "tweet_counter": 0,
+        "email_verified": true,
+        "phone_number": "555-0101"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "I want to start a promotional campaign for our new 'Future of AI Summit'. Please log me in as 'event_guru' with password 'SummitPass!24', and then post a tweet that says: 'Excited to announce the Future of AI Summit! Join us for a deep dive into the latest advancements. #AISummit #FutureTech'. After posting, please search for tweets with the #AI hashtag to find an influential user. Follow the user 'ai_enthusiast', and then mention them in our original summit tweet to extend a personal invitation. To wrap it up, add a comment on our tweet saying 'Can't wait to see you all there!' to boost engagement.",
+    "ground_truth": [
+      "authenticate_twitter(username='event_guru', password='SummitPass!24')",
+      "post_tweet(content='Excited to announce the Future of AI Summit! Join us for a deep dive into the latest advancements.', tags=['#AISummit', '#FutureTech'])",
+      "search_tweets(keyword='#AI')",
+      "follow_user(username_to_follow='ai_enthusiast')",
+      "mention(tweet_id=0, mentioned_usernames=['ai_enthusiast'])",
+      "comment(tweet_id=0, comment_content='Can\\'t wait to see you all there!')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "event_guru",
+        "password": "SummitPass!24",
+        "authenticated": false,
+        "following_list": [
+          "tech_weekly",
+          "future_news"
+        ],
+        "tweet_counter": 0,
+        "search_cache": {
+          "#ML": "some old search result"
+        },
+        "account_creation_date": "2022-01-15"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Log me in as 'social_butterfly' with password 'Bfly456&'. First, I'd like to see my current user statistics. Then, post a tweet for me: 'Just hit 1000 followers! Thanks for all the support! #milestone'. Afterwards, please list everyone I am currently following. From that list, I've decided to unfollow 'news_bot_7'. To finish, post a second tweet saying 'Spring cleaning my feed for more meaningful connections.'",
+    "ground_truth": [
+      "authenticate_twitter(username='social_butterfly', password='Bfly456&')",
+      "get_user_stats(username='social_butterfly')",
+      "post_tweet(content='Just hit 1000 followers! Thanks for all the support!', tags=['#milestone'])",
+      "list_all_following()",
+      "unfollow_user(username_to_unfollow='news_bot_7')",
+      "post_tweet(content='Spring cleaning my feed for more meaningful connections.')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "social_butterfly",
+        "password": "Bfly456&",
+        "authenticated": false,
+        "tweets": {
+          "10": {
+            "id": 10,
+            "username": "social_butterfly",
+            "content": "Enjoying the weekend!",
+            "tags": [
+              "#weekendvibes"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "elon_musk",
+          "tech_crunch",
+          "news_bot_7",
+          "art_daily"
+        ],
+        "tweet_counter": 1,
+        "user_bio": "Lover of all things social."
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Please log me in as 'dev_admirer' (pw: admireDevs!_). I want to engage with 'cool_cat_coder'. Start by finding all their tweets. Then, I want to retweet their latest post, which has an id of 101. After that, add a comment on that same tweet saying 'This is brilliant! Great insight.'. Finally, show me all the comments on that tweet so I can see what others are saying.",
+    "ground_truth": [
+      "authenticate_twitter(username='dev_admirer', password='admireDevs!_')",
+      "get_user_tweets(username='cool_cat_coder')",
+      "retweet(tweet_id=101)",
+      "comment(tweet_id=101, comment_content='This is brilliant! Great insight.')",
+      "get_tweet_comments(tweet_id=101)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "dev_admirer",
+        "password": "admireDevs!_",
+        "authenticated": true,
+        "tweets": {
+          "5": {
+            "id": 5,
+            "username": "dev_admirer",
+            "content": "Hello world",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "cool_cat_coder"
+        ],
+        "tweet_counter": 1,
+        "user_location": "Silicon Valley",
+        "profile_theme": "dark"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me into my account, username 'future_fan', password 'secure_future'. Then, search for tweets about '#AI'. Once you find them, retweet the first result. Finally, unfollow 'elon_musk' as I'm no longer interested in his posts.",
+    "ground_truth": [
+      "authenticate_twitter(username='future_fan', password='secure_future')",
+      "search_tweets(keyword='#AI')",
+      "retweet(tweet_id=10)",
+      "unfollow_user(username_to_unfollow='elon_musk')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "future_fan",
+        "password": "secure_future",
+        "authenticated": false,
+        "tweets": {
+          "10": {
+            "id": 10,
+            "username": "ai_enthusiast",
+            "content": "The future of #AI is now! What an exciting time to be alive.",
+            "tags": [
+              "#AI"
+            ],
+            "mentions": []
+          },
+          "11": {
+            "id": 11,
+            "username": "random_user",
+            "content": "Enjoying my morning coffee.",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "elon_musk",
+          "data_nerd"
+        ],
+        "tweet_counter": 12,
+        "api_key": "xyz-abc-123-not-used"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "That tweet from 'ai_enthusiast' was great. I want to engage more. First, follow 'ai_enthusiast'. Then, post a comment on their tweet (ID 10) saying 'Totally agree!'. Finally, post a new tweet of my own saying 'Inspired by the conversation around #AI. Thanks @ai_enthusiast!', and also add the tag #DeepLearning.",
+    "ground_truth": [
+      "follow_user(username_to_follow='ai_enthusiast')",
+      "comment(tweet_id=10, comment_content='Totally agree!')",
+      "post_tweet(content='Inspired by the conversation around #AI. Thanks @ai_enthusiast!', tags=['#AI', '#DeepLearning'], mentions=['@ai_enthusiast'])"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "future_fan",
+        "password": "secure_future",
+        "authenticated": true,
+        "tweets": {
+          "10": {
+            "id": 10,
+            "username": "ai_enthusiast",
+            "content": "The future of #AI is now! What an exciting time to be alive.",
+            "tags": [
+              "#AI"
+            ],
+            "mentions": []
+          },
+          "11": {
+            "id": 11,
+            "username": "random_user",
+            "content": "Enjoying my morning coffee.",
+            "tags": [],
+            "mentions": []
+          },
+          "12": {
+            "id": 12,
+            "username": "future_fan",
+            "content": "RT: The future of #AI is now! What an exciting time to be alive.",
+            "tags": [
+              "#AI"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "data_nerd"
+        ],
+        "tweet_counter": 13,
+        "account_creation_date": "2022-01-01"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Please log in with my username 'social_butterfly' and password 'pass12345'. I want to see all the recent tweets from my friend 'trend_setter'. After you retrieve them, find the tweet with ID 25 and get all the comments on it.",
+    "ground_truth": [
+      "authenticate_twitter(username='social_butterfly', password='pass12345')",
+      "get_user_tweets(username='trend_setter')",
+      "get_tweet_comments(tweet_id=25)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "social_butterfly",
+        "password": "pass12345",
+        "authenticated": false,
+        "following_list": [
+          "trend_setter",
+          "news_bot"
+        ],
+        "tweets": {
+          "25": {
+            "id": 25,
+            "username": "trend_setter",
+            "content": "Just discovered a new amazing band! #Music",
+            "tags": [
+              "#Music"
+            ],
+            "mentions": [],
+            "comments": [
+              {
+                "username": "music_fan",
+                "content": "Which one?!"
+              }
+            ]
+          },
+          "26": {
+            "id": 26,
+            "username": "trend_setter",
+            "content": "Loving this weather!",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "user_preferences": {
+          "theme": "dark",
+          "language": "en-US"
+        },
+        "tweet_counter": 27
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "Now, based on the discussion on that tweet, I want to post my own. Tweet this: 'The discussion around new music on @trend_setter's post is fantastic. #MusicDiscovery'. After that, I'm curious, what are 'trend_setter's stats? And while you're at it, follow the user 'music_fan' who commented on the post.",
+    "ground_truth": [
+      "post_tweet(content='The discussion around new music on @trend_setter\\'s post is fantastic. #MusicDiscovery', tags=['#MusicDiscovery'], mentions=['@trend_setter'])",
+      "get_user_stats(username='trend_setter')",
+      "follow_user(username_to_follow='music_fan')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "social_butterfly",
+        "password": "pass12345",
+        "authenticated": true,
+        "following_list": [
+          "trend_setter",
+          "news_bot"
+        ],
+        "tweets": {
+          "25": {
+            "id": 25,
+            "username": "trend_setter",
+            "content": "Just discovered a new amazing band! #Music",
+            "tags": [
+              "#Music"
+            ],
+            "mentions": [],
+            "comments": [
+              {
+                "username": "music_fan",
+                "content": "Which one?!"
+              }
+            ]
+          },
+          "26": {
+            "id": 26,
+            "username": "trend_setter",
+            "content": "Loving this weather!",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "session_id": "asdf-ghjk-lqwe-zxcv",
+        "tweet_counter": 27
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me in as 'data_enthusiast' with password 'password123'. Then, search for tweets using the keyword 'data visualization'. Retweet the first result you find which has an id of 5, and also follow that user, 'info_graphics_wiz'. Finally, post a tweet from my account saying: 'Great content on data visualization out there! Inspired by @info_graphics_wiz.' Make sure to properly mention the author and add the hashtags #DataViz and #Inspiration.",
+    "ground_truth": [
+      "authenticate_twitter(username='data_enthusiast', password='password123')",
+      "search_tweets(keyword='data visualization')",
+      "retweet(tweet_id=5)",
+      "follow_user(username_to_follow='info_graphics_wiz')",
+      "post_tweet(content='Great content on data visualization out there! Inspired by @info_graphics_wiz.', tags=['#DataViz', '#Inspiration'], mentions=['@info_graphics_wiz'])"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "data_enthusiast",
+        "password": "password123",
+        "authenticated": false,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "data_enthusiast",
+            "content": "Hello World!",
+            "tags": [
+              "#FirstTweet"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "info_graphics_wiz",
+            "content": "Check out my new chart on global temperatures. #DataVisualization #ClimateChange",
+            "tags": [
+              "#DataVisualization",
+              "#ClimateChange"
+            ],
+            "mentions": []
+          },
+          "8": {
+            "id": 8,
+            "username": "random_user",
+            "content": "Just had a great lunch.",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "tech_guru",
+          "science_daily"
+        ],
+        "tweet_counter": 15,
+        "user_settings": {
+          "theme": "dark",
+          "notifications": "enabled"
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Great, now that I've posted, I want to verify everything. Please retrieve the new tweet I just posted (its ID should be 16), check if it has any comments yet, and then show me my updated user statistics for 'data_enthusiast'.",
+    "ground_truth": [
+      "get_tweet(tweet_id=16)",
+      "get_tweet_comments(tweet_id=16)",
+      "get_user_stats(username='data_enthusiast')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "data_enthusiast",
+        "password": "password123",
+        "authenticated": true,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "data_enthusiast",
+            "content": "Hello World!",
+            "tags": [
+              "#FirstTweet"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "info_graphics_wiz",
+            "content": "Check out my new chart on global temperatures. #DataVisualization #ClimateChange",
+            "tags": [
+              "#DataVisualization",
+              "#ClimateChange"
+            ],
+            "mentions": []
+          },
+          "8": {
+            "id": 8,
+            "username": "random_user",
+            "content": "Just had a great lunch.",
+            "tags": [],
+            "mentions": []
+          },
+          "16": {
+            "id": 16,
+            "username": "data_enthusiast",
+            "content": "Great content on data visualization out there! Inspired by @info_graphics_wiz.",
+            "tags": [
+              "#DataViz",
+              "#Inspiration"
+            ],
+            "mentions": [
+              "@info_graphics_wiz"
+            ]
+          }
+        },
+        "following_list": [
+          "tech_guru",
+          "science_daily",
+          "info_graphics_wiz"
+        ],
+        "tweet_counter": 16,
+        "api_call_limit": 100
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me in as 'dev_dave' with password 'devPass!'. I need to find a tweet from 'coding_master' about '#opensource', then comment 'This is a game-changer!' on it, retweet it, and finally follow 'coding_master'. After all that, show me my updated user statistics.",
+    "ground_truth": [
+      "authenticate_twitter(username='dev_dave', password='devPass!')",
+      "search_tweets(keyword='#opensource')",
+      "comment(tweet_id=20, comment_content='This is a game-changer!')",
+      "retweet(tweet_id=20)",
+      "follow_user(username_to_follow='coding_master')",
+      "get_user_stats(username='dev_dave')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "dev_dave",
+        "password": "devPass!",
+        "authenticated": false,
+        "tweets": {
+          "20": {
+            "id": 20,
+            "username": "coding_master",
+            "content": "Just released my new #opensource project! It's going to revolutionize the industry.",
+            "tags": [
+              "#opensource"
+            ],
+            "mentions": []
+          },
+          "21": {
+            "id": 21,
+            "username": "random_user",
+            "content": "I love the new features in the latest update.",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "tech_news",
+          "gadget_girl"
+        ],
+        "tweet_counter": 0,
+        "api_version": "v2.1"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "My username is 'community_mgr' and password is 'engage!23'. Please log me in. Then, I want to post a new tweet: 'What's your favorite new feature in Python 3.12? Let's discuss! @python_dev'. After it's posted, I need to add a follow-up comment saying 'The new typing features are my pick!'. Then, please retrieve all comments for that new tweet so I can see my own. Finally, follow the user I mentioned, '@python_dev'.",
+    "ground_truth": [
+      "authenticate_twitter(username='community_mgr', password='engage!23')",
+      "post_tweet(content=\"What's your favorite new feature in Python 3.12? Let's discuss! @python_dev\", mentions=['@python_dev'])",
+      "comment(tweet_id=11, comment_content='The new typing features are my pick!')",
+      "get_tweet_comments(tweet_id=11)",
+      "follow_user(username_to_follow='@python_dev')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "community_mgr",
+        "password": "engage!23",
+        "authenticated": false,
+        "tweets": {},
+        "following_list": [
+          "@dev_king",
+          "@old_news"
+        ],
+        "tweet_counter": 10,
+        "user_profile": {
+          "bio": "Managing the best dev community!",
+          "location": "Remote"
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "I'm 'fan_of_elon' and my password is 'spaceXrocks'. Please log me in and confirm the login status. Then, find the tweet from 'elonmusk' that mentions 'Starship' and retweet it for me. Once that's done, check and tell me the total number of tweets 'elonmusk' has posted.",
+    "ground_truth": [
+      "authenticate_twitter(username='fan_of_elon', password='spaceXrocks')",
+      "posting_get_login_status()",
+      "search_tweets(keyword='Starship')",
+      "retweet(tweet_id=99)",
+      "get_user_stats(username='elonmusk')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "fan_of_elon",
+        "password": "spaceXrocks",
+        "authenticated": false,
+        "tweets": {
+          "99": {
+            "id": 99,
+            "username": "elonmusk",
+            "content": "Starship is ready for launch!",
+            "tags": [
+              "#space"
+            ],
+            "mentions": []
+          },
+          "100": {
+            "id": 100,
+            "username": "jeffbezos",
+            "content": "Blue Origin is also doing great things.",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "nasa",
+          "tesla"
+        ],
+        "liked_tweets": [
+          10,
+          25
+        ],
+        "tweet_counter": 2
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "My account is 'news_aggregator' with password 'newsIsPower'. I need to log in, post a tweet saying 'Big tech earnings are out this week! #stocks #tech', and then retrieve that tweet's details using its ID to make sure it was posted correctly. After confirming, I want to add a mention to '@MarketWatch' in that same tweet.",
+    "ground_truth": [
+      "authenticate_twitter(username='news_aggregator', password='newsIsPower')",
+      "post_tweet(content='Big tech earnings are out this week! #stocks #tech', tags=['#stocks', '#tech'])",
+      "get_tweet(tweet_id=23)",
+      "mention(tweet_id=23, mentioned_usernames=['@MarketWatch'])"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "news_aggregator",
+        "password": "newsIsPower",
+        "authenticated": false,
+        "tweets": {},
+        "following_list": [
+          "@FinancialTimes",
+          "@Reuters"
+        ],
+        "tweet_counter": 22,
+        "account_level": "premium"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me in as `social_savvy_sam` with password `SamIsSocial!`. I want to find a tweet about 'AI', retweet it, and then add a comment saying 'Great insight!'. After that, please follow the original author and check their user statistics.",
+    "ground_truth": [
+      "authenticate_twitter(username='social_savvy_sam', password='SamIsSocial!')",
+      "search_tweets(keyword='AI')",
+      "retweet(tweet_id=101)",
+      "comment(tweet_id=101, comment_content='Great insight!')",
+      "follow_user(username_to_follow='ai_guru')",
+      "get_user_stats(username='ai_guru')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "social_savvy_sam",
+        "password": "SamIsSocial!",
+        "authenticated": false,
+        "tweets": {
+          "101": {
+            "id": 101,
+            "username": "ai_guru",
+            "content": "The latest advancements in generative AI are astonishing. #AI #Tech",
+            "tags": [
+              "#AI",
+              "#Tech"
+            ],
+            "mentions": []
+          },
+          "102": {
+            "id": 102,
+            "username": "dev_dave",
+            "content": "Just pushed a new commit to my project.",
+            "tags": [
+              "#Coding"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "dev_dave"
+        ],
+        "api_version": "2.1",
+        "tweet_counter": 2
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "I'm `data_dane` and my password is `dane_likes_data`. Announce our new project with a tweet: 'Excited to launch Project Phoenix!'. Immediately after, mention my partner `@code_casey` in that tweet. To be sure it worked, retrieve the updated tweet and then check if anyone has commented on it yet.",
+    "ground_truth": [
+      "authenticate_twitter(username='data_dane', password='dane_likes_data')",
+      "post_tweet(content='Excited to launch Project Phoenix!')",
+      "mention(tweet_id=0, mentioned_usernames=['@code_casey'])",
+      "get_tweet(tweet_id=0)",
+      "get_tweet_comments(tweet_id=0)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "data_dane",
+        "password": "dane_likes_data",
+        "authenticated": false,
+        "tweets": {},
+        "following_list": [],
+        "account_creation_date": "2022-08-15",
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Log me in as `community_claire` with password `ClaireCares`. First, show me everyone I am following. Then, retrieve all the tweets from the first user on that list. After that, I want to unfollow `charlie` to clean up my feed.",
+    "ground_truth": [
+      "authenticate_twitter(username='community_claire', password='ClaireCares')",
+      "list_all_following()",
+      "get_user_tweets(username='alice_analytics')",
+      "unfollow_user(username_to_unfollow='charlie')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "community_claire",
+        "password": "ClaireCares",
+        "authenticated": false,
+        "tweets": {
+          "33": {
+            "id": 33,
+            "username": "alice_analytics",
+            "content": "Data visualization is key to understanding complex datasets.",
+            "tags": [
+              "#DataViz",
+              "#Analytics"
+            ],
+            "mentions": []
+          },
+          "34": {
+            "id": 34,
+            "username": "alice_analytics",
+            "content": "Exploring new trends in machine learning.",
+            "tags": [
+              "#ML"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "alice_analytics",
+          "bob_builder",
+          "charlie"
+        ],
+        "notification_settings": {
+          "email": "enabled",
+          "push": "disabled"
+        },
+        "tweet_counter": 2
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "Hi, this is `event_eric`, password `EricEvents!`. I need to post a tweet saying 'Our annual conference is just around the corner! #TechConf2024'. After posting, I want to retweet it to maximize visibility, and then immediately check how many retweets my account has in total.",
+    "ground_truth": [
+      "authenticate_twitter(username='event_eric', password='EricEvents!')",
+      "post_tweet(content='Our annual conference is just around the corner! #TechConf2024', tags=['#TechConf2024'])",
+      "retweet(tweet_id=50)",
+      "get_user_stats(username='event_eric')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "event_eric",
+        "password": "EricEvents!",
+        "authenticated": false,
+        "tweets": {},
+        "following_list": [
+          "tech_insider",
+          "dev_rel_diana"
+        ],
+        "retweet_count": 5,
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me in with username 'social_savvy' and password 'password123'. After that, post a new tweet that says 'Just joined this platform! Excited to connect with everyone. #Newbie #SocialMedia'. Then, find tweets about #SocialMedia, retweet the first result, and add a comment on my own new tweet saying 'Looking forward to some great conversations!'. Finally, follow the user who authored the tweet I just retweeted.",
+    "ground_truth": [
+      "authenticate_twitter(username='social_savvy', password='password123')",
+      "post_tweet(content='Just joined this platform! Excited to connect with everyone. #Newbie #SocialMedia', tags=['#Newbie', '#SocialMedia'])",
+      "search_tweets(keyword='#SocialMedia')",
+      "retweet(tweet_id=101)",
+      "comment(tweet_id=102, comment_content='Looking forward to some great conversations!')",
+      "follow_user(username_to_follow='MarketingGuru')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": null,
+        "password": null,
+        "authenticated": false,
+        "api_version": "v2.1",
+        "tweets": {
+          "101": {
+            "id": 101,
+            "username": "MarketingGuru",
+            "content": "The power of #SocialMedia is undeniable for brand growth.",
+            "tags": [
+              "#SocialMedia"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [],
+        "tweet_counter": 102
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Please log me in as 'JaneDoe' with password 'jd_pwd_456'. I want to engage with the user 'TechExplorer'. First, find all their tweets, then post a comment on their first tweet saying 'Great insight!'. After that, please follow them for me.",
+    "ground_truth": [
+      "authenticate_twitter(username='JaneDoe', password='jd_pwd_456')",
+      "get_user_tweets(username='TechExplorer')",
+      "comment(tweet_id=55, comment_content='Great insight!')",
+      "follow_user(username_to_follow='TechExplorer')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "JaneDoe",
+        "password": "jd_pwd_456",
+        "authenticated": false,
+        "last_login_timestamp": "2023-10-26T10:00:00Z",
+        "tweets": {
+          "55": {
+            "id": 55,
+            "username": "TechExplorer",
+            "content": "Exploring the latest in AI development. #AI #Tech",
+            "tags": [
+              "#AI",
+              "#Tech"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "TechGuru"
+        ],
+        "tweet_counter": 56
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Log me into my account, username 'AlexR' and password 'alex_pass'. I want to post a tweet: 'Check out this cool new project! @ProjectLead' and tag it with #Innovation. After posting, I want to follow @ProjectLead.",
+    "ground_truth": [
+      "authenticate_twitter(username='AlexR', password='alex_pass')",
+      "post_tweet(content='Check out this cool new project! @ProjectLead', tags=['#Innovation'], mentions=['@ProjectLead'])",
+      "follow_user(username_to_follow='ProjectLead')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "AlexR",
+        "password": "alex_pass",
+        "authenticated": false,
+        "notification_settings": {
+          "DMs": "all",
+          "mentions": "all"
+        },
+        "tweets": {},
+        "following_list": [
+          "TechGuru",
+          "DataWhiz"
+        ],
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "I'm logged in as 'DataWhiz'. I want to search for tweets containing the keyword '#Python'. Once you find them, please get all the comments for the first tweet in the search results. After seeing the comments, I want to unfollow 'TechGuru'.",
+    "ground_truth": [
+      "search_tweets(keyword='#Python')",
+      "get_tweet_comments(tweet_id=205)",
+      "unfollow_user(username_to_unfollow='TechGuru')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "DataWhiz",
+        "password": "data_is_life",
+        "authenticated": true,
+        "login_attempts": 3,
+        "tweets": {
+          "205": {
+            "id": 205,
+            "username": "CodeMaster",
+            "content": "Just built a new web scraper with #Python and BeautifulSoup!",
+            "tags": [
+              "#Python"
+            ],
+            "mentions": []
+          },
+          "206": {
+            "id": 206,
+            "username": "AnalyticsFan",
+            "content": "Data analysis is so much easier with Pandas. #Python #DataScience",
+            "tags": [
+              "#Python",
+              "#DataScience"
+            ],
+            "mentions": []
+          }
+        },
+        "comments": {
+          "205": [
+            {
+              "username": "ScrapeKing",
+              "content": "Nice! Have you tried Scrapy?"
+            }
+          ]
+        },
+        "following_list": [
+          "TechGuru",
+          "ProjectLead"
+        ],
+        "tweet_counter": 207
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Log me in as 'AI_enthusiast' with the password 'complex_pwd_456'. I want to make a new post that says 'The advancements in generative AI are mind-blowing!', tagging it with #AI and #Innovation, and mentioning '@openai'. After posting, I want to add a comment on my new post saying 'Can't wait for what's next!'. Then, retweet my own post to boost its visibility, and finally, check my user stats to see the updated tweet count.",
+    "ground_truth": [
+      "authenticate_twitter(username='AI_enthusiast', password='complex_pwd_456')",
+      "post_tweet(content='The advancements in generative AI are mind-blowing!', tags=['#AI', '#Innovation'], mentions=['@openai'])",
+      "comment(tweet_id=5, comment_content='Cant wait for whats next!')",
+      "retweet(tweet_id=5)",
+      "get_user_stats(username='AI_enthusiast')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "AI_enthusiast",
+        "password": "complex_pwd_456",
+        "authenticated": false,
+        "tweets": {
+          "4": {
+            "id": 4,
+            "username": "AI_enthusiast",
+            "content": "Exploring the world of machine learning.",
+            "tags": [
+              "#ML"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "tech_guru",
+          "future_is_now"
+        ],
+        "tweet_counter": 4,
+        "api_key_status": "active",
+        "user_tier": "premium"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Please log me in as 'dev_dave' using password 'daves_pass'. First, I need to see all the tweets from 'tech_guru'. From their posts, I want to retweet the one with ID 15. Then, add a comment saying 'Great insight!' to that same tweet. To make sure it went through, please fetch all comments for tweet 15.",
+    "ground_truth": [
+      "authenticate_twitter(username='dev_dave', password='daves_pass')",
+      "get_user_tweets(username='tech_guru')",
+      "retweet(tweet_id=15)",
+      "comment(tweet_id=15, comment_content='Great insight!')",
+      "get_tweet_comments(tweet_id=15)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "dev_dave",
+        "password": "daves_pass",
+        "authenticated": false,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "dev_dave",
+            "content": "Hello World!",
+            "tags": [
+              "#coding"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "tech_guru",
+          "code_master"
+        ],
+        "tweet_counter": 1,
+        "last_login_ip": "192.168.1.1",
+        "profile_theme": "dark"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Log in with username 'social_sally' and password 'sally_social'. I want to find tweets that mention 'community'. After reviewing the search results, post a new tweet: 'Building a strong community is key. #CommunityFirst'. Then, mention 'tech_guru' and 'dev_dave' in that new tweet. Finally, I've changed my mind about following 'bob', so please unfollow him.",
+    "ground_truth": [
+      "authenticate_twitter(username='social_sally', password='sally_social')",
+      "search_tweets(keyword='community')",
+      "post_tweet(content='Building a strong community is key.', tags=['#CommunityFirst'])",
+      "mention(tweet_id=20, mentioned_usernames=['tech_guru', 'dev_dave'])",
+      "unfollow_user(username_to_unfollow='bob')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "social_sally",
+        "password": "sally_social",
+        "authenticated": false,
+        "tweets": {},
+        "following_list": [
+          "alice",
+          "bob",
+          "tech_guru"
+        ],
+        "tweet_counter": 19,
+        "notification_settings": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "I need to manage our new product launch on Twitter. First, log me in as 'marketing_pro' with password 'password123'. Then, post a tweet announcing our new '#SuperGadget' with the text 'Excited to announce the launch of our new #SuperGadget! Check it out!' and tag it with #NewProduct and #Tech. After that, search for tweets about our product using the '#SuperGadget' keyword. Find the tweet from 'happy_customer' (ID 15) and retweet it. Finally, comment on their original tweet saying 'So glad you are enjoying it!'",
+    "ground_truth": [
+      "authenticate_twitter(username='marketing_pro', password='password123')",
+      "post_tweet(content='Excited to announce the launch of our new #SuperGadget! Check it out!', tags=['#NewProduct', '#Tech'])",
+      "search_tweets(keyword='#SuperGadget')",
+      "retweet(tweet_id=15)",
+      "comment(tweet_id=15, comment_content='So glad you are enjoying it!')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "marketing_pro",
+        "password": "password123",
+        "authenticated": false,
+        "api_key": "xyz-abc-123",
+        "rate_limit": 1000,
+        "following_list": [
+          "tech_reviewer",
+          "competitor_brand"
+        ],
+        "tweets": {
+          "15": {
+            "id": 15,
+            "username": "happy_customer",
+            "content": "Just got the new #SuperGadget and it's amazing!",
+            "tags": [
+              "#SuperGadget"
+            ],
+            "mentions": []
+          }
+        },
+        "tweet_counter": 16
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "I want to run a community engagement campaign. Please log me in as 'community_jane' (password: 'passWord!456'). First, post a tweet asking 'What's your favorite feature in our app? #FeedbackFriday' and use the tag #FeedbackFriday. Let's say this new tweet has an ID of 20. After posting, get all the comments on that tweet. I've heard 'power_user_dave' left a great comment, so find him in the comments and follow him. Finally, pull up his user stats to see his activity.",
+    "ground_truth": [
+      "authenticate_twitter(username='community_jane', password='passWord!456')",
+      "post_tweet(content='What\\'s your favorite feature in our app? #FeedbackFriday', tags=['#FeedbackFriday'])",
+      "get_tweet_comments(tweet_id=20)",
+      "follow_user(username_to_follow='power_user_dave')",
+      "get_user_stats(username='power_user_dave')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "community_jane",
+        "password": "passWord!456",
+        "authenticated": false,
+        "tweet_counter": 20,
+        "user_database": {
+          "power_user_dave": {
+            "follower_count": 500
+          }
+        },
+        "tweets": {
+          "20": {
+            "id": 20,
+            "username": "community_jane",
+            "content": "What's your favorite feature in our app? #FeedbackFriday",
+            "tags": [
+              "#FeedbackFriday"
+            ],
+            "mentions": [],
+            "comments": [
+              {
+                "username": "casual_user",
+                "content": "The UI is nice."
+              },
+              {
+                "username": "power_user_dave",
+                "content": "The new API integration is a game-changer!"
+              }
+            ]
+          }
+        },
+        "users": {
+          "power_user_dave": {
+            "tweet_count": 150,
+            "following_count": 200,
+            "retweet_count": 50
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "I need to share our latest work. My username is 'research_alex', and the password is 'super_secure'. Start by posting this tweet: 'Just published our new paper on quantum computing! #Science' with tags #Science and #Research. Let's assume the new tweet ID is 35. Then, on that same tweet, mention my colleague '@prof_eva' to make sure she sees it. After that, retrieve all of her recent tweets so I can see what she's been up to.",
+    "ground_truth": [
+      "authenticate_twitter(username='research_alex', password='super_secure')",
+      "post_tweet(content='Just published our new paper on quantum computing! #Science', tags=['#Science', '#Research'])",
+      "mention(tweet_id=35, mentioned_usernames=['@prof_eva'])",
+      "get_user_tweets(username='prof_eva')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "research_alex",
+        "password": "super_secure",
+        "authenticated": false,
+        "tweet_counter": 35,
+        "account_creation_date": "2020-01-15",
+        "following_list": [
+          "science_journal",
+          "univ_press_office"
+        ],
+        "tweets": {
+          "101": {
+            "id": 101,
+            "username": "prof_eva",
+            "content": "Looking forward to the conference next week!",
+            "tags": [
+              "#AcademicLife"
+            ],
+            "mentions": []
+          },
+          "102": {
+            "id": 102,
+            "username": "prof_eva",
+            "content": "Congratulations to my students on their graduation!",
+            "tags": [],
+            "mentions": [
+              "@student1",
+              "@student2"
+            ]
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "I want to catch up on the latest #CyberQuest news. Log me into my account 'gamer_guy' with password 'passwordIsGame'. First, search for all tweets with the hashtag #CyberQuest. I'm looking for a post from 'dev_team_lead', which I think has ID 50. Can you first get the details of that specific tweet to confirm it's the right one, and then retweet it for my followers? Finally, follow the 'dev_team_lead' account.",
+    "ground_truth": [
+      "authenticate_twitter(username='gamer_guy', password='passwordIsGame')",
+      "search_tweets(keyword='#CyberQuest')",
+      "get_tweet(tweet_id=50)",
+      "retweet(tweet_id=50)",
+      "follow_user(username_to_follow='dev_team_lead')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "gamer_guy",
+        "password": "passwordIsGame",
+        "authenticated": false,
+        "last_login_ip": "192.168.1.1",
+        "following_list": [
+          "game_reviewer",
+          "esports_team"
+        ],
+        "tweets": {
+          "50": {
+            "id": 50,
+            "username": "dev_team_lead",
+            "content": "Patch 1.1 for #CyberQuest is now live! We've fixed a ton of bugs.",
+            "tags": [
+              "#CyberQuest",
+              "#Gaming"
+            ],
+            "mentions": []
+          },
+          "51": {
+            "id": 51,
+            "username": "another_gamer",
+            "content": "Loving the new #CyberQuest patch!",
+            "tags": [
+              "#CyberQuest"
+            ],
+            "mentions": []
+          }
+        },
+        "tweet_counter": 52
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "I'm starting a new open-source project on AI-powered code completion. Please post a tweet about it saying 'Starting a new open-source project on AI-powered code completion! Looking for collaborators.' with the hashtags #AI, #OpenSource, and #Coding. After that, search for other developers interested in 'OpenSource'. Once you find a user named 'dev_guru', check their profile stats. If they seem active, follow them and then mention them in my original project tweet to see if they'd like to join.",
+    "ground_truth": [
+      "post_tweet(content='Starting a new open-source project on AI-powered code completion! Looking for collaborators.', tags=['#AI', '#OpenSource', '#Coding'])",
+      "search_tweets(keyword='OpenSource')",
+      "get_user_stats(username='dev_guru')",
+      "follow_user(username_to_follow='dev_guru')",
+      "mention(tweet_id=0, mentioned_usernames=['@dev_guru'])"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "coder_jane",
+        "password": "a_complex_password",
+        "authenticated": true,
+        "tweets": {
+          "100": {
+            "id": 100,
+            "username": "dev_guru",
+            "content": "Just contributed to another great OpenSource project. Love the community!",
+            "tags": [
+              "#OpenSource",
+              "#developer"
+            ],
+            "mentions": []
+          },
+          "101": {
+            "id": 101,
+            "username": "tech_tom",
+            "content": "Learning about cloud computing.",
+            "tags": [
+              "#cloud",
+              "#aws"
+            ],
+            "mentions": []
+          }
+        },
+        "api_version": "2.1",
+        "rate_limit_status": "normal",
+        "following_list": [],
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "I need to promote my latest announcement about our new marketing campaign. First, find my most recent tweet. Then, retweet it to give it a boost. After that, add a comment with an important update: 'Quick update: The event has been moved to next Friday!'. Finally, verify that my comment was posted by fetching all comments for that tweet.",
+    "ground_truth": [
+      "get_user_tweets(username='market_maven')",
+      "retweet(tweet_id=5)",
+      "comment(tweet_id=5, comment_content='Quick update: The event has been moved to next Friday!')",
+      "get_tweet_comments(tweet_id=5)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "market_maven",
+        "password": "some_password",
+        "authenticated": true,
+        "theme": "dark",
+        "notifications_enabled": true,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "market_maven",
+            "content": "Welcome to our new platform!",
+            "tags": [
+              "#launch"
+            ],
+            "mentions": []
+          },
+          "1": {
+            "id": 1,
+            "username": "market_maven",
+            "content": "Check out our Q1 results.",
+            "tags": [
+              "#finance"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "market_maven",
+            "content": "Announcing our new marketing campaign! #MarketingMagic",
+            "tags": [
+              "#MarketingMagic"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "elonmusk",
+          "satyanadella"
+        ],
+        "tweet_counter": 6
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Log into my account with username 'social_butterfly' and password 'password123'. Then, post a tweet saying 'Networking event was a success! #Networking'. Afterwards, find that tweet and comment on it saying 'Great connecting with everyone!' and then retweet it.",
+    "ground_truth": [
+      "authenticate_twitter(username='social_butterfly', password='password123')",
+      "post_tweet(content='Networking event was a success!', tags=['#Networking'])",
+      "comment(tweet_id=0, comment_content='Great connecting with everyone!')",
+      "retweet(tweet_id=0)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": null,
+        "password": null,
+        "authenticated": false,
+        "tweets": {},
+        "following_list": [],
+        "login_attempts": 3,
+        "account_locked": false,
+        "tweet_counter": 0
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "I want to engage with the user 'InnovateCorp'. First, search for tweets containing the keyword 'innovation'. Assuming you find a tweet from 'InnovateCorp', get their user stats. After reviewing their stats, follow them. Finally, find their latest tweet and retweet it.",
+    "ground_truth": [
+      "search_tweets(keyword='innovation')",
+      "get_user_stats(username='InnovateCorp')",
+      "follow_user(username_to_follow='InnovateCorp')",
+      "get_user_tweets(username='InnovateCorp')",
+      "retweet(tweet_id=25)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "my_user",
+        "password": "my_password",
+        "authenticated": true,
+        "tweets": {
+          "25": {
+            "id": 25,
+            "username": "InnovateCorp",
+            "content": "Our latest breakthrough in AI is set to change the industry. #innovation",
+            "tags": [
+              "#innovation",
+              "#AI"
+            ],
+            "mentions": []
+          },
+          "26": {
+            "id": 26,
+            "username": "HealthFirst",
+            "content": "New medical innovations are saving lives.",
+            "tags": [
+              "#health",
+              "#innovation"
+            ],
+            "mentions": []
+          }
+        },
+        "last_login": "2023-10-27T10:00:00Z",
+        "following_list": [
+          "some_friend"
+        ],
+        "tweet_counter": 1
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "I need to engage with the tech community on Twitter. First, log me into my account 'InnovateAlex' with the password 'p@ssw0rdTech!'. Then, post a tweet saying 'Excited to dive into the latest AI trends today! #AI #Tech'. Afterwards, search for other tweets using the hashtag '#AI'. I want to follow the author of the first tweet you find, retweet their post, and finally, comment on my own original tweet with 'Great minds think alike! Check out @[their_username]'.",
+    "ground_truth": [
+      "authenticate_twitter(username='InnovateAlex', password='p@ssw0rdTech!')",
+      "post_tweet(content='Excited to dive into the latest AI trends today!', tags=['#AI', '#Tech'])",
+      "search_tweets(keyword='#AI')",
+      "follow_user(username_to_follow='AI_enthusiast')",
+      "retweet(tweet_id=101)",
+      "comment(tweet_id=103, comment_content='Great minds think alike! Check out @AI_enthusiast')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "InnovateAlex",
+        "password": "p@ssw0rdTech!",
+        "authenticated": false,
+        "following_list": [
+          "elon_musk",
+          "sundar_pichai"
+        ],
+        "tweets": {
+          "101": {
+            "id": 101,
+            "username": "AI_enthusiast",
+            "content": "Just read a fascinating paper on large language models. The future is here!",
+            "tags": [
+              "#AI",
+              "#LLM",
+              "#FutureTech"
+            ],
+            "mentions": []
+          },
+          "102": {
+            "id": 102,
+            "username": "DevDavid",
+            "content": "Debugging code all day. #developerlife",
+            "tags": [
+              "#coding",
+              "#debugging"
+            ],
+            "mentions": []
+          }
+        },
+        "tweet_counter": 103,
+        "user_preferences": {
+          "theme": "dark",
+          "language": "en"
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "I want to manage my Twitter connections. Please log me in as 'DataWizard', password 'DataMagic456'. First, provide a list of everyone I am currently following. Then, proceed to unfollow the user 'MarketingBot'. Once that's done, find the most recent tweet from 'tech_guru' and post the comment 'Insightful post as always!' on it.",
+    "ground_truth": [
+      "authenticate_twitter(username='DataWizard', password='DataMagic456')",
+      "list_all_following()",
+      "unfollow_user(username_to_unfollow='MarketingBot')",
+      "get_user_tweets(username='tech_guru')",
+      "comment(tweet_id=201, comment_content='Insightful post as always!')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "DataWizard",
+        "password": "DataMagic456",
+        "authenticated": false,
+        "following_list": [
+          "tech_guru",
+          "code_master",
+          "MarketingBot",
+          "news_update"
+        ],
+        "tweets": {
+          "201": {
+            "id": 201,
+            "username": "tech_guru",
+            "content": "Quantum computing will revolutionize data processing.",
+            "tags": [
+              "#Quantum",
+              "#Tech"
+            ],
+            "mentions": []
+          },
+          "202": {
+            "id": 202,
+            "username": "MarketingBot",
+            "content": "BUY OUR PRODUCT NOW! #deal #sale",
+            "tags": [
+              "#deal",
+              "#sale"
+            ],
+            "mentions": []
+          }
+        },
+        "tweet_counter": 203,
+        "api_rate_limit": 100,
+        "last_login": "2023-10-26T10:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "Log me into my 'SocialSavvy' account with password 'connect123'. I'd like to see my user statistics first. Then, fetch the stats for my friend 'alice'. After reviewing them, post a tweet that says 'Just checked our stats, @alice! Looks like you're way more active than me! #FriendlyCompetition'. Finally, check if my new tweet has received any comments yet.",
+    "ground_truth": [
+      "authenticate_twitter(username='SocialSavvy', password='connect123')",
+      "get_user_stats(username='SocialSavvy')",
+      "get_user_stats(username='alice')",
+      "post_tweet(content='Just checked our stats, @alice! Looks like you\\'re way more active than me! #FriendlyCompetition', mentions=['@alice'], tags=['#FriendlyCompetition'])",
+      "get_tweet_comments(tweet_id=304)"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "SocialSavvy",
+        "password": "connect123",
+        "authenticated": false,
+        "following_list": [
+          "alice",
+          "bob"
+        ],
+        "tweets": {
+          "301": {
+            "id": 301,
+            "username": "alice",
+            "content": "Loving the new social media features!",
+            "tags": [
+              "#socialmedia",
+              "#new"
+            ],
+            "mentions": []
+          },
+          "302": {
+            "id": 302,
+            "username": "alice",
+            "content": "Another day, another tweet.",
+            "tags": [],
+            "mentions": []
+          },
+          "303": {
+            "id": 303,
+            "username": "SocialSavvy",
+            "content": "Hello world!",
+            "tags": [],
+            "mentions": []
+          }
+        },
+        "user_stats": {
+          "SocialSavvy": {
+            "tweet_count": 1,
+            "following_count": 2,
+            "retweet_count": 0
+          },
+          "alice": {
+            "tweet_count": 2,
+            "following_count": 5,
+            "retweet_count": 3
+          }
+        },
+        "tweet_counter": 304,
+        "notification_settings": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_3",
+    "question": "Hi, I'm Alex, my password is 'alexPass!'. I want to find interesting content about '#AI'. Can you find some tweets for me, retweet the first one you find, and then add a comment saying 'Great insight!' to it? Also, please follow the author of that tweet.",
+    "ground_truth": [
+      "authenticate_twitter(username='alex_c', password='alexPass!')",
+      "search_tweets(keyword='#AI')",
+      "retweet(tweet_id=5)",
+      "comment(tweet_id=5, comment_content='Great insight!')",
+      "follow_user(username_to_follow='techGuru')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "alex_c",
+        "password": "alexPass!",
+        "authenticated": false,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "alex_c",
+            "content": "Hello World!",
+            "tags": [
+              "#FirstTweet"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "techGuru",
+            "content": "The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": []
+          },
+          "8": {
+            "id": 8,
+            "username": "dataSci",
+            "content": "Loving the new pandas update.",
+            "tags": [
+              "#DataScience"
+            ],
+            "mentions": []
+          }
+        },
+        "following_list": [
+          "dataSci",
+          "ml_enthusiast"
+        ],
+        "tweet_counter": 9,
+        "api_version": "v2.1",
+        "notification_settings": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_4",
+    "question": "Now that I've followed 'techGuru', I want to see all of their tweets. Find their most recent one, retweet it, and then mention my friend '@dataSci' in a comment, telling them to check it out.",
+    "ground_truth": [
+      "get_user_tweets(username='techGuru')",
+      "retweet(tweet_id=12)",
+      "comment(tweet_id=12, comment_content='@dataSci check this out!')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "alex_c",
+        "password": "alexPass!",
+        "authenticated": true,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "alex_c",
+            "content": "Hello World!",
+            "tags": [
+              "#FirstTweet"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "techGuru",
+            "content": "The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": []
+          },
+          "8": {
+            "id": 8,
+            "username": "dataSci",
+            "content": "Loving the new pandas update.",
+            "tags": [
+              "#DataScience"
+            ],
+            "mentions": []
+          },
+          "9": {
+            "id": 9,
+            "username": "alex_c",
+            "content": "RT @techGuru: The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": [
+              "@techGuru"
+            ]
+          },
+          "12": {
+            "id": 12,
+            "username": "techGuru",
+            "content": "Just released a new paper on neural networks. #DeepLearning #AI",
+            "tags": [
+              "#DeepLearning",
+              "#AI"
+            ],
+            "mentions": []
+          }
+        },
+        "comments": {
+          "5": [
+            {
+              "username": "alex_c",
+              "content": "Great insight!"
+            }
+          ]
+        },
+        "following_list": [
+          "dataSci",
+          "ml_enthusiast",
+          "techGuru"
+        ],
+        "tweet_counter": 13,
+        "last_login": "2023-10-27T10:00:00Z",
+        "account_creation_date": "2022-01-15"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_5",
+    "question": "I want to interact more. Please find a tweet about 'DataScience'. Once you've found it, retweet it. Then, check the stats for the user who posted it. Finally, I've decided I'd like to follow them.",
+    "ground_truth": [
+      "search_tweets(keyword='DataScience')",
+      "retweet(tweet_id=8)",
+      "get_user_stats(username='dataSci')",
+      "follow_user(username_to_follow='dataSci')"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "alex_c",
+        "password": "alexPass!",
+        "authenticated": true,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "alex_c",
+            "content": "Hello World!",
+            "tags": [
+              "#FirstTweet"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "techGuru",
+            "content": "The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": []
+          },
+          "8": {
+            "id": 8,
+            "username": "dataSci",
+            "content": "Loving the new pandas update.",
+            "tags": [
+              "#DataScience",
+              "#Python"
+            ],
+            "mentions": []
+          },
+          "9": {
+            "id": 9,
+            "username": "alex_c",
+            "content": "RT @techGuru: The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": [
+              "@techGuru"
+            ]
+          },
+          "12": {
+            "id": 12,
+            "username": "techGuru",
+            "content": "Just released a new paper on neural networks. #DeepLearning #AI",
+            "tags": [
+              "#DeepLearning",
+              "#AI"
+            ],
+            "mentions": []
+          },
+          "13": {
+            "id": 13,
+            "username": "alex_c",
+            "content": "RT @techGuru: Just released a new paper on neural networks. #DeepLearning #AI",
+            "tags": [
+              "#DeepLearning",
+              "#AI"
+            ],
+            "mentions": [
+              "@techGuru"
+            ]
+          }
+        },
+        "comments": {
+          "5": [
+            {
+              "username": "alex_c",
+              "content": "Great insight!"
+            }
+          ],
+          "12": [
+            {
+              "username": "alex_c",
+              "content": "@dataSci check this out!"
+            }
+          ]
+        },
+        "following_list": [
+          "dataSci",
+          "ml_enthusiast",
+          "techGuru"
+        ],
+        "tweet_counter": 14,
+        "profile_theme": "blue",
+        "account_tier": "premium"
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  },
+  {
+    "id": "TwitterAPI_6",
+    "question": "Okay, that's interesting. Now, I've changed my mind about 'techGuru'. Please unfollow them. Also, I want to post a new tweet myself saying 'Exploring the Twitter API today!' with the tag #Dev. After posting, please confirm that I am no longer following 'techGuru' by listing all my followed users.",
+    "ground_truth": [
+      "unfollow_user(username_to_unfollow='techGuru')",
+      "post_tweet(content='Exploring the Twitter API today!', tags=['#Dev'])",
+      "list_all_following()"
+    ],
+    "initial_config": {
+      "TwitterAPI": {
+        "username": "alex_c",
+        "password": "alexPass!",
+        "authenticated": true,
+        "tweets": {
+          "0": {
+            "id": 0,
+            "username": "alex_c",
+            "content": "Hello World!",
+            "tags": [
+              "#FirstTweet"
+            ],
+            "mentions": []
+          },
+          "5": {
+            "id": 5,
+            "username": "techGuru",
+            "content": "The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": []
+          },
+          "8": {
+            "id": 8,
+            "username": "dataSci",
+            "content": "Loving the new pandas update.",
+            "tags": [
+              "#DataScience",
+              "#Python"
+            ],
+            "mentions": []
+          },
+          "9": {
+            "id": 9,
+            "username": "alex_c",
+            "content": "RT @techGuru: The future is #AI! It's transforming every industry.",
+            "tags": [
+              "#AI",
+              "#ML"
+            ],
+            "mentions": [
+              "@techGuru"
+            ]
+          },
+          "12": {
+            "id": 12,
+            "username": "techGuru",
+            "content": "Just released a new paper on neural networks. #DeepLearning #AI",
+            "tags": [
+              "#DeepLearning",
+              "#AI"
+            ],
+            "mentions": []
+          },
+          "13": {
+            "id": 13,
+            "username": "alex_c",
+            "content": "RT @techGuru: Just released a new paper on neural networks. #DeepLearning #AI",
+            "tags": [
+              "#DeepLearning",
+              "#AI"
+            ],
+            "mentions": [
+              "@techGuru"
+            ]
+          },
+          "14": {
+            "id": 14,
+            "username": "alex_c",
+            "content": "RT @dataSci: Loving the new pandas update.",
+            "tags": [
+              "#DataScience",
+              "#Python"
+            ],
+            "mentions": [
+              "@dataSci"
+            ]
+          }
+        },
+        "comments": {
+          "5": [
+            {
+              "username": "alex_c",
+              "content": "Great insight!"
+            }
+          ],
+          "12": [
+            {
+              "username": "alex_c",
+              "content": "@dataSci check this out!"
+            }
+          ]
+        },
+        "following_list": [
+          "dataSci",
+          "ml_enthusiast",
+          "techGuru"
+        ],
+        "tweet_counter": 15,
+        "session_id": "xyz-abc-123",
+        "is_verified": false
+      }
+    },
+    "involved_classes": [
+      "TwitterAPI"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "model_name": "gpt-4o-mini-2024-07-18",
+  "total_count": 10,
+  "correct_count": 5,
+  "accuracy": 0.5,
+  "timestamp": "20250723_202738",
+  "eval_config": {
+    "input_data_path": "/mnt/c/Users/A/codes/myprj/agentbench/code02/data/filesystem/data_merge_0721_formatted_filter_half.json",
+    "input_result_path": "/mnt/c/Users/A/codes/myprj/agentbench/code02/results/0723/file/gpt-4o-mini-2024-07-18/result_valid.json",
+    "task_num": 1
+  }
+}

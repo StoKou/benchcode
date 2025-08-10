@@ -1,0 +1,4942 @@
+[
+  {
+    "id": "async_126",
+    "question": "I'm in the 'production' directory. I need to clean up the 'logs' folder. Please navigate into the 'logs' directory, create a new folder named 'old_logs', then move both '2024-01-01.log' and '2024-01-02.log' into it. Finally, list the contents of the 'logs' directory so I can verify the move.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "mkdir(dir_name='old_logs')",
+      "mv(source='2024-01-01.log', destination='old_logs')",
+      "mv(source='2024-01-02.log', destination='old_logs')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "production": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "2024-01-01.log": {
+                    "type": "file",
+                    "content": "Log entry for day 1"
+                  },
+                  "2024-01-02.log": {
+                    "type": "file",
+                    "content": "Log entry for day 2"
+                  },
+                  "current_report.pdf": {
+                    "type": "file",
+                    "content": "PDF content"
+                  },
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Some notes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I'm located in the 'configs' directory. First, compare the two files 'config_v1.ini' and 'config_v2.ini'. After seeing the difference, I want to mark the first version as outdated. To do this, please add a new line containing exactly '# DEPRECATED' to the very end of the 'config_v1.ini' file.",
+    "ground_truth": [
+      "diff(file_name1='config_v1.ini', file_name2='config_v2.ini')",
+      "cat(file_name='config_v1.ini')",
+      "echo(content='[database]\\nhost=localhost\\nuser=admin\\n# DEPRECATED', file_name='config_v1.ini')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "configs": {
+            "type": "directory",
+            "contents": {
+              "config_v1.ini": {
+                "type": "file",
+                "content": "[database]\\nhost=localhost\\nuser=admin"
+              },
+              "config_v2.ini": {
+                "type": "file",
+                "content": "[database]\\nhost=prod_db\\nuser=admin"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm currently in the `/root/analytics` directory. I need to get the character count of the `system.log` file located in the `logs` subdirectory. After getting the count, please navigate back to the `analytics` directory and write the count into a new file called `log_char_count.txt`.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "wc(file_name='system.log', mode='c')",
+      "cd(folder='..')",
+      "echo(content='106', file_name='log_char_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "INFO: System startup complete. DEBUG: User 'admin' logged in. WARNING: Disk space is running low."
+                  }
+                }
+              },
+              "reports": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I'm in `/root/project_alpha`. I need to find all files named `config.json` within this project. For the one located in `src/database`, please view its content and then update it to say `{\"status\": \"updated\"}`.",
+    "ground_truth": [
+      "find(name='config.json')",
+      "cd(folder='src')",
+      "cd(folder='database')",
+      "cat(file_name='config.json')",
+      "echo(content='{\"status\": \"updated\"}', file_name='config.json')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "src": {
+                "type": "directory",
+                "contents": {
+                  "main.py": {
+                    "type": "file",
+                    "content": "import db"
+                  },
+                  "database": {
+                    "type": "directory",
+                    "contents": {
+                      "config.json": {
+                        "type": "file",
+                        "content": "{\"status\": \"initial\"}"
+                      }
+                    }
+                  }
+                }
+              },
+              "docs": {
+                "type": "directory",
+                "contents": {
+                  "guide.md": {
+                    "type": "file",
+                    "content": "Project guide"
+                  }
+                }
+              },
+              "tests": {
+                "type": "directory",
+                "contents": {
+                  "config.json": {
+                    "type": "file",
+                    "content": "{\"test_db\": \"local\"}"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the 'alpha' project folder. I need to create a new directory called 'archive'. Then, copy the 'project_plan_v1.txt' file into this new 'archive' directory. After copying, please go into the 'archive' directory and rename the copied file to 'project_plan_final.txt'.",
+    "ground_truth": [
+      "mkdir(dir_name='archive')",
+      "cp(source='project_plan_v1.txt', destination='archive')",
+      "cd(folder='archive')",
+      "mv(source='project_plan_v1.txt', destination='project_plan_final.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "projects": {
+            "type": "directory",
+            "contents": {
+              "alpha": {
+                "type": "directory",
+                "contents": {
+                  "project_plan_v1.txt": {
+                    "type": "file",
+                    "content": "Initial project plan details."
+                  }
+                }
+              },
+              "beta": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        },
+        "current_path": "root/projects/alpha"
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Navigate into the 'deployment' folder, then into the 'production' folder. Inside, check if the file 'settings.conf' contains the text 'environment=production'. If it does, navigate back to the 'deployment' folder and delete the file 'temp_data.csv'.",
+    "ground_truth": [
+      "cd(folder='deployment')",
+      "cd(folder='production')",
+      "grep(file_name='settings.conf', pattern='environment=production')",
+      "cd(folder='..')",
+      "rm(file_name='temp_data.csv')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "deployment": {
+            "type": "directory",
+            "contents": {
+              "production": {
+                "type": "directory",
+                "contents": {
+                  "settings.conf": {
+                    "type": "file",
+                    "content": "user=admin\nenvironment=production\nversion=1.2"
+                  }
+                }
+              },
+              "temp_data.csv": {
+                "type": "file",
+                "content": "col1,col2\ndata1,data2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I'm in the 'src' directory. Please compare the files 'main_v1.py' and 'main_v2.py'. Then, create a new file named 'changes.diff' and save the differences you found into it.",
+    "ground_truth": [
+      "diff(file_name1='main_v1.py', file_name2='main_v2.py')",
+      "echo(content='--- main_v1.py\\n+++ main_v2.py\\n- print(\"Hello, World!\")\\n- # Old version\\n+ print(\"Hello, Gorilla!\")\\n+ # New version', file_name='changes.diff')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "src": {
+            "type": "directory",
+            "contents": {
+              "main_v1.py": {
+                "type": "file",
+                "content": "print(\"Hello, World!\")\n# Old version"
+              },
+              "main_v2.py": {
+                "type": "file",
+                "content": "print(\"Hello, Gorilla!\")\n# New version"
+              }
+            }
+          }
+        },
+        "current_path": "root/src"
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_129",
+    "question": "I need to know the total disk space used by the 'assets' directory. Please get this information in a human-readable format and then save it into a new file named 'disk_usage_report.txt' in my current directory.",
+    "ground_truth": [
+      "cd(folder='assets')",
+      "du(human_readable=True)",
+      "cd(folder='..')",
+      "echo(content='50.0KB', file_name='disk_usage_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "assets": {
+            "type": "directory",
+            "contents": {
+              "images": {
+                "type": "directory",
+                "contents": {
+                  "pic1.jpg": {
+                    "type": "file",
+                    "content": "some_image_data_here_20kb"
+                  },
+                  "pic2.png": {
+                    "type": "file",
+                    "content": "some_image_data_here_15kb"
+                  }
+                }
+              },
+              "docs": {
+                "type": "directory",
+                "contents": {
+                  "manual.pdf": {
+                    "type": "file",
+                    "content": "some_pdf_data_15kb"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Go into the 'logs' folder. I need to merge two files, 'api_access.log' and 'db_queries.log', into a single file named 'full_system.log'. First, get the content of 'api_access.log', then get the content of 'db_queries.log'. Finally, create 'full_system.log' with the combined content of both, with the api log first. After it's created, tell me how many words are in the new file.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "cat(file_name='api_access.log')",
+      "cat(file_name='db_queries.log')",
+      "echo(content='INFO: User 1 accessed /data\\nWARN: User 2 access denied\\nSELECT * FROM users;\\nUPDATE products SET price = 50;', file_name='full_system.log')",
+      "wc(file_name='full_system.log', mode='w')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "api_access.log": {
+                "type": "file",
+                "content": "INFO: User 1 accessed /data\nWARN: User 2 access denied"
+              },
+              "db_queries.log": {
+                "type": "file",
+                "content": "SELECT * FROM users;\nUPDATE products SET price = 50;"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Navigate into the 'tmp' directory. Inside, you'll find a manifest file called 'files_to_delete.txt'. Read the contents of this file, which lists other files that need to be removed. Please delete all the files listed in the manifest. Once all those files are gone, remove the manifest file itself.",
+    "ground_truth": [
+      "cd(folder='tmp')",
+      "cat(file_name='files_to_delete.txt')",
+      "rm(file_name='stale_data.csv')",
+      "rm(file_name='old_log.txt')",
+      "rm(file_name='files_to_delete.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "tmp": {
+            "type": "directory",
+            "contents": {
+              "files_to_delete.txt": {
+                "type": "file",
+                "content": "stale_data.csv\nold_log.txt"
+              },
+              "stale_data.csv": {
+                "type": "file",
+                "content": "a,b,c"
+              },
+              "old_log.txt": {
+                "type": "file",
+                "content": "some old log data"
+              },
+              "important_config.json": {
+                "type": "file",
+                "content": "{\"key\": \"value\"}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to analyze user feedback. First, navigate into the 'development/data/raw' directory. Once there, count how many lines in 'user_feedback.csv' mention the word 'bug'. Then, go back to the 'development/docs' directory and create a new file named 'bug_report_summary.txt' containing only the number of bugs you found.",
+    "ground_truth": [
+      "cd(folder='development')",
+      "cd(folder='data')",
+      "cd(folder='raw')",
+      "grep(file_name='user_feedback.csv', pattern='bug')",
+      "cd(folder='..')",
+      "cd(folder='..')",
+      "cd(folder='docs')",
+      "echo(content='2', file_name='bug_report_summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "development": {
+            "type": "directory",
+            "contents": {
+              "source_code": {
+                "type": "directory",
+                "contents": {
+                  "main.py": {
+                    "type": "file",
+                    "content": "import sys"
+                  }
+                }
+              },
+              "docs": {
+                "type": "directory",
+                "contents": {}
+              },
+              "data": {
+                "type": "directory",
+                "contents": {
+                  "raw": {
+                    "type": "directory",
+                    "contents": {
+                      "user_feedback.csv": {
+                        "type": "file",
+                        "content": "id,comment\n1,Great app!\n2,Found a bug when clicking save.\n3,UI is confusing.\n4,Another bug, the app crashes on start.\n5,Love the new feature!"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to prepare 'project_alpha' for backup. Please go into the 'project_alpha' directory, delete the 'temp.tmp' file, and also remove the empty 'logs' directory. After cleaning up, navigate back to the 'work' directory and copy the entire 'project_alpha' folder into the 'backups' directory.",
+    "ground_truth": [
+      "cd(folder='work')",
+      "cd(folder='project_alpha')",
+      "rm(file_name='temp.tmp')",
+      "rmdir(dir_name='logs')",
+      "cd(folder='..')",
+      "cp(source='project_alpha', destination='backups')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "work": {
+            "type": "directory",
+            "contents": {
+              "project_alpha": {
+                "type": "directory",
+                "contents": {
+                  "main.go": {
+                    "type": "file",
+                    "content": "package main\n\nfunc main() {}"
+                  },
+                  "data.json": {
+                    "type": "file",
+                    "content": "{}"
+                  },
+                  "temp.tmp": {
+                    "type": "file",
+                    "content": "temporary data"
+                  },
+                  "logs": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              },
+              "backups": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "Please go into the 'server_setup' directory. Find the line containing 'host' in the 'config.txt' file. Then, navigate into the 'deployment_notes' directory and create a new file named 'hostname.txt', putting the full line you found from the config file into it.",
+    "ground_truth": [
+      "cd(folder='server_setup')",
+      "grep(file_name='config.txt', pattern='host')",
+      "cd(folder='deployment_notes')",
+      "echo(content='host=app.gorilla.com', file_name='hostname.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "server_setup": {
+            "type": "directory",
+            "contents": {
+              "config.txt": {
+                "type": "file",
+                "content": "host=app.gorilla.com\nport=8080\nuser=api_user"
+              },
+              "deployment_notes": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to find a log file named 'system_events.log' which should be somewhere under the '/service/logs' directory. Once you locate it, please navigate to that file's directory, find all the lines that contain the word 'FAILURE', and then create a new file called 'failures.txt' that contains just the count of how many failure lines were found.",
+    "ground_truth": [
+      "find(path='service/logs', name='system_events.log')",
+      "cd(folder='service')",
+      "cd(folder='logs')",
+      "cd(folder='daily_run')",
+      "grep(file_name='system_events.log', pattern='FAILURE')",
+      "echo(content='3', file_name='failures.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "service": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "daily_run": {
+                    "type": "directory",
+                    "contents": {
+                      "system_events.log": {
+                        "type": "file",
+                        "content": "INFO: Service started successfully.\nWARNING: Disk space is running low.\nFAILURE: Database connection timed out.\nINFO: User 'admin' logged in.\nFAILURE: Authentication service returned error code 500.\nFAILURE: Critical component 'x' failed to initialize."
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please navigate to the 'pending_reports' directory inside the 'financial_data' folder. In there, you will find a file named 'quarterly_data.csv'. Rename this file to 'q2_final_data.csv'. Afterwards, sort the contents of the renamed file and overwrite it with the sorted data. Finally, display the last 3 lines of the newly sorted file for verification.",
+    "ground_truth": [
+      "cd(folder='financial_data')",
+      "cd(folder='pending_reports')",
+      "mv(source='quarterly_data.csv', destination='q2_final_data.csv')",
+      "sort(file_name='q2_final_data.csv')",
+      "echo(content='10500\\n22000\\n35000\\n41000\\n58000', file_name='q2_final_data.csv')",
+      "tail(file_name='q2_final_data.csv', lines=3)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "financial_data": {
+            "type": "directory",
+            "contents": {
+              "pending_reports": {
+                "type": "directory",
+                "contents": {
+                  "quarterly_data.csv": {
+                    "type": "file",
+                    "content": "35000\n10500\n58000\n22000\n41000"
+                  }
+                }
+              },
+              "archived_reports": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate into the `configs` directory. I need you to compare `config_v1.json` with `config_v2.json`, save the differences into a new file called `changes.log`, and then archive the old `config_v1.json` file by moving it into the `archive` subdirectory.",
+    "ground_truth": [
+      "cd(folder='configs')",
+      "diff(file_name1='config_v1.json', file_name2='config_v2.json')",
+      "echo(content='--- config_v1.json\\n+++ config_v2.json\\n@@ -1 +1 @@\\n-{\\\"theme\\\": \\\"dark\\\", \\\"version\\\": 1}\\n+{\\\"theme\\\": \\\"light\\\", \\\"version\\\": 2}', file_name='changes.log')",
+      "mv(source='config_v1.json', destination='archive')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "configs": {
+            "type": "directory",
+            "contents": {
+              "config_v1.json": {
+                "type": "file",
+                "content": "{\"theme\": \"dark\", \"version\": 1}"
+              },
+              "config_v2.json": {
+                "type": "file",
+                "content": "{\"theme\": \"light\", \"version\": 2}"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Navigate to the `projects` directory. From there, go into `proj_A`, delete the `build` directory entirely. Then, return to the `projects` directory and create a file named `cleanup_report.txt` containing a list of the items that are still inside `proj_A`.",
+    "ground_truth": [
+      "cd(folder='projects')",
+      "cd(folder='proj_A')",
+      "rm(file_name='build')",
+      "ls()",
+      "cd(folder='..')",
+      "echo(content='src\\nREADME.md', file_name='cleanup_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "projects": {
+            "type": "directory",
+            "contents": {
+              "proj_A": {
+                "type": "directory",
+                "contents": {
+                  "src": {
+                    "type": "directory",
+                    "contents": {
+                      "main.py": {
+                        "type": "file",
+                        "content": "# python code"
+                      }
+                    }
+                  },
+                  "build": {
+                    "type": "directory",
+                    "contents": {
+                      "app.exe": {
+                        "type": "file",
+                        "content": "binary"
+                      }
+                    }
+                  },
+                  "README.md": {
+                    "type": "file",
+                    "content": "Project A"
+                  }
+                }
+              },
+              "proj_B": {
+                "type": "directory",
+                "contents": {
+                  "README.md": {
+                    "type": "file",
+                    "content": "Project B"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I'm in the root directory. Navigate to `var/logs`. I need you to find all lines containing 'ERROR' in `system.log`, create a new file named `error_log.txt` with just those error lines, and finally, tell me the total word count of this new error log file.",
+    "ground_truth": [
+      "cd(folder='var')",
+      "cd(folder='logs')",
+      "grep(file_name='system.log', pattern='ERROR')",
+      "echo(content='ERROR: Database connection failed.\\nERROR: Authentication failed.\\nERROR: Service unavailable.', file_name='error_log.txt')",
+      "wc(file_name='error_log.txt', mode='w')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "var": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "INFO: System startup.\nWARN: Low disk space.\nERROR: Database connection failed.\nINFO: Retrying connection.\nERROR: Authentication failed.\nERROR: Service unavailable.\nINFO: Shutdown sequence initiated."
+                  },
+                  "app.log": {
+                    "type": "file",
+                    "content": "User login successful."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate into 'project_alpha/source_code'. I need the line count of 'main.py'. Then, go back to the 'project_alpha' directory and save this count in a new file called 'code_stats.txt'. The content should be 'Line count: X', where X is the number you found.",
+    "ground_truth": [
+      "cd(folder='project_alpha')",
+      "cd(folder='source_code')",
+      "wc(file_name='main.py', mode='l')",
+      "cd(folder='..')",
+      "echo(content='Line count: 5', file_name='code_stats.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "docs": {
+                "type": "directory",
+                "contents": {}
+              },
+              "source_code": {
+                "type": "directory",
+                "contents": {
+                  "main.py": {
+                    "type": "file",
+                    "content": "import os\ndef main():\n  print('Hello')\nif __name__ == '__main__':\n  main()"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please move the 'secret_formula.txt' file from the 'research/lab_notes' directory to the 'research/vault' directory. After the move is complete, confirm the 'vault' contains the file by listing its contents.",
+    "ground_truth": [
+      "cd(folder='research')",
+      "cd(folder='lab_notes')",
+      "cat(file_name='secret_formula.txt')",
+      "cd(folder='..')",
+      "cd(folder='vault')",
+      "echo(content='Mix A and B. Heat gently.', file_name='secret_formula.txt')",
+      "cd(folder='..')",
+      "cd(folder='lab_notes')",
+      "rm(file_name='secret_formula.txt')",
+      "cd(folder='..')",
+      "cd(folder='vault')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "research": {
+            "type": "directory",
+            "contents": {
+              "lab_notes": {
+                "type": "directory",
+                "contents": {
+                  "secret_formula.txt": {
+                    "type": "file",
+                    "content": "Mix A and B. Heat gently."
+                  }
+                }
+              },
+              "vault": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "Go into the 'financials' directory. I have two files, 'quarter1_report.txt' and 'quarter2_report.txt'. I suspect they are identical. Can you compare them, and if they are the same, delete the second one ('quarter2_report.txt')?",
+    "ground_truth": [
+      "cd(folder='financials')",
+      "diff(file_name1='quarter1_report.txt', file_name2='quarter2_report.txt')",
+      "rm(file_name='quarter2_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "financials": {
+            "type": "directory",
+            "contents": {
+              "quarter1_report.txt": {
+                "type": "file",
+                "content": "Q1 Revenue: $1000\nQ1 Profit: $200"
+              },
+              "quarter2_report.txt": {
+                "type": "file",
+                "content": "Q1 Revenue: $1000\nQ1 Profit: $200"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in a directory named `user_data`, which contains `development` and `testing` subdirectories. Inside `development`, there's a file called `plan.txt`. Please copy this file to the `testing` directory and then rename the original file in `development` to `plan_archived.txt`.",
+    "ground_truth": [
+      "cd(folder='user_data')",
+      "cp(source='development/plan.txt', destination='testing')",
+      "cd(folder='development')",
+      "mv(source='plan.txt', destination='plan_archived.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "user_data": {
+            "type": "directory",
+            "contents": {
+              "development": {
+                "type": "directory",
+                "contents": {
+                  "plan.txt": {
+                    "type": "file",
+                    "content": "Phase 1: Initial setup. Phase 2: Core feature development. Phase 3: Beta testing."
+                  }
+                }
+              },
+              "testing": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to do some cleanup in the 'server' directory. Please navigate into the 'logs' subdirectory, delete the 'access.log' file, then move back to the 'server' directory and remove the now-empty 'logs' folder.",
+    "ground_truth": [
+      "cd(folder='server')",
+      "cd(folder='logs')",
+      "rm(file_name='access.log')",
+      "cd(folder='..')",
+      "rmdir(dir_name='logs')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "server": {
+            "type": "directory",
+            "contents": {
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.json": {
+                    "type": "file",
+                    "content": "{'port': 8080}"
+                  }
+                }
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "access.log": {
+                    "type": "file",
+                    "content": "127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I need to get the content from two separate files and combine them. First, go to the `project_alpha/config` directory and read the `settings.txt` file. Then, go to the `project_beta/config` directory and read its `settings.txt` file. Finally, create a new file named `combined_settings.txt` in the root directory that contains the content of alpha's settings followed by beta's settings.",
+    "ground_truth": [
+      "cd(folder='project_alpha')",
+      "cd(folder='config')",
+      "cat(file_name='settings.txt')",
+      "cd(folder='..')",
+      "cd(folder='..')",
+      "cd(folder='project_beta')",
+      "cd(folder='config')",
+      "cat(file_name='settings.txt')",
+      "cd(folder='..')",
+      "cd(folder='..')",
+      "echo(content='Setting A: Active\nSetting B: Inactive', file_name='combined_settings.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.txt": {
+                    "type": "file",
+                    "content": "Setting A: Active"
+                  }
+                }
+              },
+              "main.py": {
+                "type": "file",
+                "content": "print('alpha')"
+              }
+            }
+          },
+          "project_beta": {
+            "type": "directory",
+            "contents": {
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.txt": {
+                    "type": "file",
+                    "content": "Setting B: Inactive"
+                  }
+                }
+              },
+              "main.py": {
+                "type": "file",
+                "content": "print('beta')"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_129",
+    "question": "I need to organize my documents. Inside the 'Documents' folder, there are two files: 'report.docx' and 'notes.txt'. I want you to create a new directory called 'Archive' inside 'Documents'. Then, move the 'notes.txt' file into this new 'Archive' directory.",
+    "ground_truth": [
+      "cd(folder='Documents')",
+      "mkdir(dir_name='Archive')",
+      "mv(source='notes.txt', destination='Archive')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Documents": {
+            "type": "directory",
+            "contents": {
+              "report.docx": {
+                "type": "file",
+                "content": "This is the final report."
+              },
+              "notes.txt": {
+                "type": "file",
+                "content": "Initial meeting notes."
+              }
+            }
+          },
+          "Downloads": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Go into the 'project_alpha' folder, get the line count of 'main.py', and save this count into a new file named 'line_count.txt' in the same directory.",
+    "ground_truth": [
+      "cd(folder='project_alpha')",
+      "wc(file_name='main.py', mode='l')",
+      "echo(content='6', file_name='line_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "main.py": {
+                "type": "file",
+                "content": "import os\n\ndef main():\n  print('Hello, World!')\n\nif __name__ == '__main__':\n  main()"
+              },
+              "README.md": {
+                "type": "file",
+                "content": "This is project alpha."
+              }
+            }
+          },
+          "docs": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to clean up the 'data' directory. Please navigate into it, move all files with the '.tmp' extension into the 'archive' sub-directory, and then list the contents of the 'archive' directory to verify the move.",
+    "ground_truth": [
+      "cd(folder='data')",
+      "mv(source='file1.tmp', destination='archive')",
+      "mv(source='file3.tmp', destination='archive')",
+      "cd(folder='archive')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data": {
+            "type": "directory",
+            "contents": {
+              "file1.tmp": {
+                "type": "file",
+                "content": "temporary data one"
+              },
+              "records.dat": {
+                "type": "file",
+                "content": "permanent data"
+              },
+              "file3.tmp": {
+                "type": "file",
+                "content": "temporary data three"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "In the `code_versions` directory, there are two config files, `config_v1.txt` and `config_v2.txt`. Please find the differences between them and write the output to a new file called `config.diff`.",
+    "ground_truth": [
+      "cd(folder='code_versions')",
+      "diff(file_name1='config_v1.txt', file_name2='config_v2.txt')",
+      "echo(content='- production_mode = false\\n+ production_mode = true', file_name='config.diff')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "code_versions": {
+            "type": "directory",
+            "contents": {
+              "config_v1.txt": {
+                "type": "file",
+                "content": "production_mode = false"
+              },
+              "config_v2.txt": {
+                "type": "file",
+                "content": "production_mode = true"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to clean up my 'downloads' folder. First, please go into the 'downloads' folder. Inside, create a new directory called 'images'. Then, move the file 'cat_photo.jpg' into this new 'images' directory. Finally, list the contents of the 'downloads' folder to confirm the move.",
+    "ground_truth": [
+      "cd(folder='downloads')",
+      "mkdir(dir_name='images')",
+      "mv(source='cat_photo.jpg', destination='images')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "downloads": {
+            "type": "directory",
+            "contents": {
+              "cat_photo.jpg": {
+                "type": "file",
+                "content": "pretend_this_is_image_data"
+              },
+              "document.pdf": {
+                "type": "file",
+                "content": "some_pdf_content"
+              }
+            }
+          },
+          "documents": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to confirm I'm in the 'project_data' directory. Then, can you count the number of words in the 'analysis_notes.txt' file? After you get the word count, please create a new file named 'analysis_wordcount.txt' and put only the number of words in it.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='analysis_notes.txt', mode='w')",
+      "echo(content='20', file_name='analysis_wordcount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_data": {
+            "type": "directory",
+            "contents": {
+              "analysis_notes.txt": {
+                "type": "file",
+                "content": "Initial data analysis reveals significant trends. Further investigation is required to validate these preliminary findings. The dataset appears clean."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to clean up the temporary build artifacts. Please navigate into the `build/` directory, then into the `temp_files/` subdirectory. Once there, remove the `intermediate.o` file. Afterwards, navigate back to the `build/` directory and remove the now-empty `temp_files/` directory.",
+    "ground_truth": [
+      "cd(folder='build')",
+      "cd(folder='temp_files')",
+      "rm(file_name='intermediate.o')",
+      "cd(folder='..')",
+      "rmdir(dir_name='temp_files')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "source": {
+            "type": "directory",
+            "contents": {}
+          },
+          "build": {
+            "type": "directory",
+            "contents": {
+              "temp_files": {
+                "type": "directory",
+                "contents": {
+                  "intermediate.o": {
+                    "type": "file",
+                    "content": "binary object file content"
+                  }
+                }
+              },
+              "final_executable": {
+                "type": "file",
+                "content": "final binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm currently at the root. Please go into the `data_processing` directory. Inside, there's a file `user_ids.txt` with unsorted IDs. I need you to create a new file named `sorted_user_ids.txt` containing the sorted list of IDs from the original file. Once that's done, move the original `user_ids.txt` file into the `archives` subdirectory to keep things tidy.",
+    "ground_truth": [
+      "cd(folder='data_processing')",
+      "sort(file_name='user_ids.txt')",
+      "echo(content='user-1\\nuser-5\\nuser-9', file_name='sorted_user_ids.txt')",
+      "mv(source='user_ids.txt', destination='archives')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data_processing": {
+            "type": "directory",
+            "contents": {
+              "user_ids.txt": {
+                "type": "file",
+                "content": "user-9\nuser-1\nuser-5"
+              },
+              "archives": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please navigate to the `system_logs` directory. I want to merge `alpha_log.txt` and `beta_log.txt`. Before merging, please check if they have different content. Then, concatenate the contents of `alpha_log.txt` and `beta_log.txt` (in that order) into a new file called `merged_log.txt`.",
+    "ground_truth": [
+      "cd(folder='system_logs')",
+      "diff(file_name1='alpha_log.txt', file_name2='beta_log.txt')",
+      "cat(file_name='alpha_log.txt')",
+      "cat(file_name='beta_log.txt')",
+      "echo(content='SERVICE_START\\nAUTH_SUCCESS\\nDB_CONNECT\\nQUERY_EXEC', file_name='merged_log.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {}
+          },
+          "system_logs": {
+            "type": "directory",
+            "contents": {
+              "alpha_log.txt": {
+                "type": "file",
+                "content": "SERVICE_START\nAUTH_SUCCESS"
+              },
+              "beta_log.txt": {
+                "type": "file",
+                "content": "DB_CONNECT\nQUERY_EXEC"
+              },
+              "gamma_log.txt": {
+                "type": "file",
+                "content": "..."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the '/root/var' directory. Please navigate to the 'logs' folder. Inside, I need you to find all lines containing 'ERROR' in the 'system.log' file. Once you have them, create a new file named 'error_summary.txt' and put all the identified error lines into it. Finally, count the number of lines in the new 'error_summary.txt' and save that count into a separate file called 'error_count.txt'.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "grep(file_name='system.log', pattern='ERROR')",
+      "echo(content='ERROR: Database connection failed.\\nERROR: Authentication service timed out.\\nERROR: Null pointer exception at com.example.Service:42.', file_name='error_summary.txt')",
+      "wc(file_name='error_summary.txt', mode='l')",
+      "echo(content='3', file_name='error_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "var": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "INFO: System startup complete.\nWARNING: Disk space is running low.\nERROR: Database connection failed.\nINFO: User 'admin' logged in.\nERROR: Authentication service timed out.\nDEBUG: Processing request #123.\nERROR: Null pointer exception at com.example.Service:42.\nINFO: System shutting down."
+                  },
+                  "access.log": {
+                    "type": "file",
+                    "content": "127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I'm currently in my project folder, 'my_project'. I need to do some cleanup. First, rename `main_old.py` to `main.py`. After that, please remove the file `temp_data.csv` and also delete the empty `build` directory.",
+    "ground_truth": [
+      "mv(source='main_old.py', destination='main.py')",
+      "rm(file_name='temp_data.csv')",
+      "rmdir(dir_name='build')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {
+              "user": {
+                "type": "directory",
+                "contents": {
+                  "my_project": {
+                    "type": "directory",
+                    "contents": {
+                      "main_old.py": {
+                        "type": "file",
+                        "content": "# Old version of the main script\nprint('hello old world')"
+                      },
+                      "temp_data.csv": {
+                        "type": "file",
+                        "content": "col1,col2\n1,2\n3,4"
+                      },
+                      "build": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "src": {
+                        "type": "directory",
+                        "contents": {
+                          "utils.py": {
+                            "type": "file",
+                            "content": "# Utility functions"
+                          }
+                        }
+                      },
+                      "README.md": {
+                        "type": "file",
+                        "content": "# My Project"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I am in the `/root/etc/app/configs` directory. Please compare the `production.conf` and `production.conf.bak` files. After checking for differences, create a new directory called `archive` and move the `production.conf.bak` file into it.",
+    "ground_truth": [
+      "diff(file_name1='production.conf', file_name2='production.conf.bak')",
+      "mkdir(dir_name='archive')",
+      "mv(source='production.conf.bak', destination='archive')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "etc": {
+            "type": "directory",
+            "contents": {
+              "app": {
+                "type": "directory",
+                "contents": {
+                  "configs": {
+                    "type": "directory",
+                    "contents": {
+                      "production.conf": {
+                        "type": "file",
+                        "content": "settingA = true\nsettingB = 123\nsettingC = 'new_value'"
+                      },
+                      "production.conf.bak": {
+                        "type": "file",
+                        "content": "settingA = true\nsettingB = 456\nsettingC = 'old_value'"
+                      },
+                      "nginx.conf": {
+                        "type": "file",
+                        "content": "# nginx config"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate to the 'system_logs' directory. Inside, there's a file called 'app.log'. I need you to find all the lines that contain the word 'ERROR' and then write those exact lines into a new file called 'critical_errors.log' in the same directory.",
+    "ground_truth": [
+      "cd(folder='system_logs')",
+      "grep(file_name='app.log', pattern='ERROR')",
+      "echo(content='ERROR: Failed to connect to database\\nERROR: Connection timed out', file_name='critical_errors.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "documents": {
+            "type": "directory",
+            "contents": {}
+          },
+          "system_logs": {
+            "type": "directory",
+            "contents": {
+              "app.log": {
+                "type": "file",
+                "content": "INFO: Application started\nDEBUG: Connecting to database\nERROR: Failed to connect to database\nINFO: Retrying connection\nERROR: Connection timed out"
+              },
+              "access.log": {
+                "type": "file",
+                "content": "GET /index.html 200 OK"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need a line count from the 'quarterly_sales.csv' file. It's located deep inside the 'data_lake' directory, specifically at 'data_lake/raw_data/2024/q1'. Please go to that directory, get the line count, then come back up to the 'data_lake' directory and save the result in a file named 'q1_report.txt'. The content should be 'Quarterly sales data has 5 lines.'.",
+    "ground_truth": [
+      "cd(folder='data_lake')",
+      "cd(folder='raw_data')",
+      "cd(folder='2024')",
+      "cd(folder='q1')",
+      "wc(file_name='quarterly_sales.csv', mode='l')",
+      "cd(folder='..')",
+      "cd(folder='..')",
+      "cd(folder='..')",
+      "echo(content='Quarterly sales data has 5 lines.', file_name='q1_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data_lake": {
+            "type": "directory",
+            "contents": {
+              "raw_data": {
+                "type": "directory",
+                "contents": {
+                  "2023": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "2024": {
+                    "type": "directory",
+                    "contents": {
+                      "q1": {
+                        "type": "directory",
+                        "contents": {
+                          "quarterly_sales.csv": {
+                            "type": "file",
+                            "content": "ID,Date,Product,Units,Revenue\n1,2024-01-15,WidgetA,100,5000\n2,2024-02-10,WidgetB,150,7500\n3,2024-03-05,WidgetA,50,2500\n4,2024-03-20,WidgetC,200,10000"
+                          }
+                        }
+                      },
+                      "q2": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "processed_data": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the `var` directory. First, find all files that have `.log` in their name within this directory and any subdirectories. Next, please go into the `log` directory, sort the contents of the `system.log` file alphabetically, and then save this sorted content into a new file called `system.sorted.log`.",
+    "ground_truth": [
+      "find(name='.log', path='.')",
+      "cd(folder='log')",
+      "sort(file_name='system.log')",
+      "echo(content='A: Task started\\nB: Task in progress\\nC: Task completed', file_name='system.sorted.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "var": {
+            "type": "directory",
+            "contents": {
+              "log": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "C: Task completed\nA: Task started\nB: Task in progress"
+                  },
+                  "auth.log": {
+                    "type": "file",
+                    "content": "User root logged in"
+                  }
+                }
+              },
+              "cache": {
+                "type": "directory",
+                "contents": {
+                  "app_cache.dat": {
+                    "type": "file",
+                    "content": "some cache data"
+                  }
+                }
+              },
+              "app.pid": {
+                "type": "file",
+                "content": "12345"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to finalize a report. Start in the `documents` folder. Go into the `drafts` subfolder and copy the contents of `report_v1.txt`. Then, navigate into the `final` subfolder and create a new file, `final_report.txt`, pasting the content there. To finish, go back to the `drafts` folder and delete the original `report_v1.txt`.",
+    "ground_truth": [
+      "cd(folder='drafts')",
+      "cat(file_name='report_v1.txt')",
+      "cd(folder='..')",
+      "cd(folder='final')",
+      "echo(content='Line 1: Introduction\\nLine 2: Main Body\\nLine 3: Analysis\\nLine 4: Conclusion', file_name='final_report.txt')",
+      "cd(folder='..')",
+      "cd(folder='drafts')",
+      "rm(file_name='report_v1.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "documents": {
+            "type": "directory",
+            "contents": {
+              "drafts": {
+                "type": "directory",
+                "contents": {
+                  "report_v1.txt": {
+                    "type": "file",
+                    "content": "Line 1: Introduction\nLine 2: Main Body\nLine 3: Analysis\nLine 4: Conclusion"
+                  }
+                }
+              },
+              "final": {
+                "type": "directory",
+                "contents": {}
+              },
+              "notes.txt": {
+                "type": "file",
+                "content": "personal notes"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to assess our financial performance. First, search the entire system starting from the current directory for any files related to 'quarterly_report'. After that, go into the `finance/reports/2023` directory. Once there, find out how many lines in the file `Q2_quarterly_report.txt` mention the word 'profit'. Finally, write this count into a new file called `profit_summary.txt` in that same directory.",
+    "ground_truth": [
+      "find(name='quarterly_report', path='.')",
+      "cd(folder='finance')",
+      "cd(folder='reports')",
+      "cd(folder='2023')",
+      "grep(file_name='Q2_quarterly_report.txt', pattern='profit')",
+      "echo(content='2', file_name='profit_summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "finance": {
+            "type": "directory",
+            "contents": {
+              "reports": {
+                "type": "directory",
+                "contents": {
+                  "2023": {
+                    "type": "directory",
+                    "contents": {
+                      "Q1_quarterly_report.txt": {
+                        "type": "file",
+                        "content": "Q1 sales were high. No profit mentioned."
+                      },
+                      "Q2_quarterly_report.txt": {
+                        "type": "file",
+                        "content": "Q2 showed significant profit.\nThe net profit margin increased.\nExpenses were down."
+                      },
+                      "Q1_raw_data.csv": {
+                        "type": "file",
+                        "content": "data,data,data"
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          },
+          "marketing": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to update my configuration files. Please go to the `project_alpha/config` directory. Inside, check the differences between `settings_v1.conf` and `settings_v2.conf`. Then, overwrite `settings_v1.conf` with the contents of `settings_v2.conf`. Afterwards, navigate to the `temp_logs` directory, which is a sibling of `config`, and delete the file `old_log.txt`.",
+    "ground_truth": [
+      "cd(folder='project_alpha')",
+      "cd(folder='config')",
+      "diff(file_name1='settings_v1.conf', file_name2='settings_v2.conf')",
+      "cp(source='settings_v2.conf', destination='settings_v1.conf')",
+      "cd(folder='..')",
+      "cd(folder='temp_logs')",
+      "rm(file_name='old_log.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings_v1.conf": {
+                    "type": "file",
+                    "content": "host=127.0.0.1\nuser=admin_old"
+                  },
+                  "settings_v2.conf": {
+                    "type": "file",
+                    "content": "host=127.0.0.1\nuser=admin_new\nport=8080"
+                  }
+                }
+              },
+              "temp_logs": {
+                "type": "directory",
+                "contents": {
+                  "old_log.txt": {
+                    "type": "file",
+                    "content": "system start"
+                  },
+                  "current_log.txt": {
+                    "type": "file",
+                    "content": "system running"
+                  }
+                }
+              },
+              "main.py": {
+                "type": "file",
+                "content": "import system"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I need to process a log file. Navigate into the `logs/raw` directory. Sort the `events.log` file and save the sorted content into a new file named `events.sorted.log`. Then, show me the last 2 lines of this new sorted file. Finally, rename the original `events.log` to `events.processed.log`.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "cd(folder='raw')",
+      "sort(file_name='events.log')",
+      "echo(content='2023-10-26-DEBUG\\n2023-10-26-INFO\\n2023-10-27-WARNING\\n2023-10-28-ERROR', file_name='events.sorted.log')",
+      "tail(file_name='events.sorted.log', lines=2)",
+      "mv(source='events.log', destination='events.processed.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "raw": {
+                "type": "directory",
+                "contents": {
+                  "events.log": {
+                    "type": "file",
+                    "content": "2023-10-27-WARNING\n2023-10-26-INFO\n2023-10-28-ERROR\n2023-10-26-DEBUG"
+                  }
+                }
+              },
+              "processed": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_123",
+    "question": "I have two document versions, 'report_v1.txt' and 'report_v2.txt', in my current directory. I need to see the differences between them. Then, I want to create a new, empty file named 'final_report.txt'. Finally, copy the content of 'report_v2.txt' into 'final_report.txt' and show me the content of 'final_report.txt' to confirm the copy was successful.",
+    "ground_truth": [
+      "diff(file_name1='report_v1.txt', file_name2='report_v2.txt')",
+      "touch(file_name='final_report.txt')",
+      "cp(source='report_v2.txt', destination='final_report.txt')",
+      "cat(file_name='final_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "documents": {
+            "type": "directory",
+            "contents": {
+              "report_v1.txt": {
+                "type": "file",
+                "content": "The project is on schedule. All milestones have been met."
+              },
+              "report_v2.txt": {
+                "type": "file",
+                "content": "The project is proceeding according to the established timeline. All primary milestones have been successfully achieved."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_122",
+    "question": "I need to organize my project files. First, create a new directory called 'source_code'. Then, move the 'main.py' and 'utils.py' files into this new 'source_code' directory. After that, create another directory named 'documentation'. Finally, list all the contents of the current directory to verify the changes.",
+    "ground_truth": [
+      "mkdir(dir_name='source_code')",
+      "mv(source='main.py', destination='source_code')",
+      "mv(source='utils.py', destination='source_code')",
+      "mkdir(dir_name='documentation')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "main.py": {
+                "type": "file",
+                "content": "# Main application file\nimport utils\n\nif __name__ == '__main__':\n    utils.hello()"
+              },
+              "utils.py": {
+                "type": "file",
+                "content": "# Utility functions\ndef hello():\n    print('Hello, World!')"
+              },
+              "README.md": {
+                "type": "file",
+                "content": "This is the README for Project Alpha."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I want to tidy up my current directory which is work_documents. Please create a new folder named 'final_reports'. Then, move the file 'quarterly_summary.docx' into this new folder. Finally, go into the 'final_reports' directory and list its contents to confirm the move was successful.",
+    "ground_truth": [
+      "mkdir(dir_name='final_reports')",
+      "mv(source='quarterly_summary.docx', destination='final_reports')",
+      "cd(folder='final_reports')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "work_documents": {
+            "type": "directory",
+            "contents": {
+              "drafts": {
+                "type": "directory",
+                "contents": {}
+              },
+              "quarterly_summary.docx": {
+                "type": "file",
+                "content": "This is the Q3 summary. All targets were met."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I'm in the 'project_alpha' directory. I need to analyze the 'readme.md' file. First, could you please count the number of words in it? Then, create a new file named 'word_count_report.txt' and write that specific word count into it.",
+    "ground_truth": [
+      "wc(file_name='readme.md', mode='w')",
+      "echo(content='14', file_name='word_count_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "src": {
+                "type": "directory",
+                "contents": {
+                  "main.py": {
+                    "type": "file",
+                    "content": "print('hello world')"
+                  }
+                }
+              },
+              "readme.md": {
+                "type": "file",
+                "content": "This project is a demonstration of file system capabilities. Handle with great care."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "My 'tmp' directory has gotten cluttered with log files. Please go into the 'tmp' directory and remove both 'system.log' and 'user_activity.log'. After that, navigate back to the parent directory and remove the now-empty 'tmp' directory.",
+    "ground_truth": [
+      "cd(folder='tmp')",
+      "rm(file_name='system.log')",
+      "rm(file_name='user_activity.log')",
+      "cd(folder='..')",
+      "rmdir(dir_name='tmp')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {}
+              },
+              "tmp": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "ERROR: Service failed to start."
+                  },
+                  "user_activity.log": {
+                    "type": "file",
+                    "content": "User 'admin' logged in."
+                  },
+                  "cache.dat": {
+                    "type": "file",
+                    "content": "cached data"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to safely update a configuration file. First, navigate to the 'server/configs' directory. Create a backup of 'app.conf' named 'app.conf.bak'. Then, update 'app.conf' with the following content: 'port=8080\\nenvironment=production\\nlogging=verbose'. Finally, verify the changes by showing the difference between the new config and the backup.",
+    "ground_truth": [
+      "cd(folder='server')",
+      "cd(folder='configs')",
+      "cp(source='app.conf', destination='app.conf.bak')",
+      "echo(content='port=8080\\nenvironment=production\\nlogging=verbose', file_name='app.conf')",
+      "diff(file_name1='app.conf', file_name2='app.conf.bak')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "server": {
+            "type": "directory",
+            "contents": {
+              "configs": {
+                "type": "directory",
+                "contents": {
+                  "app.conf": {
+                    "type": "file",
+                    "content": "port=8000\nenvironment=development"
+                  }
+                }
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "In the 'datasets/raw' directory, there is a file named 'user_activity.csv'. I need you to sort this file's contents and save the result into a new file called 'user_activity_sorted.csv' in the same directory. Once that's done, please show me the top two users by activity, which should be the last two lines of the sorted file.",
+    "ground_truth": [
+      "cd(folder='datasets')",
+      "cd(folder='raw')",
+      "sort(file_name='user_activity.csv')",
+      "echo(content='user_a,50\\nuser_b,100\\nuser_c,10\\nuser_d,25', file_name='user_activity_sorted.csv')",
+      "tail(file_name='user_activity_sorted.csv', lines=2)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "datasets": {
+            "type": "directory",
+            "contents": {
+              "raw": {
+                "type": "directory",
+                "contents": {
+                  "user_activity.csv": {
+                    "type": "file",
+                    "content": "user_c,10\nuser_a,50\nuser_d,25\nuser_b,100"
+                  }
+                }
+              },
+              "processed": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "In the 'invoices' directory, there's a file named 'temp_invoice.txt'. Can you please open it, find the invoice number which is on a line starting with 'Invoice ID:', and then rename the file to '[invoice_number].txt'? For example, if the ID is 'INV-2023-001', the new filename should be 'INV-2023-001.txt'.",
+    "ground_truth": [
+      "cd(folder='invoices')",
+      "grep(file_name='temp_invoice.txt', pattern='Invoice ID:')",
+      "mv(source='temp_invoice.txt', destination='INV-2023-123.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "invoices": {
+            "type": "directory",
+            "contents": {
+              "temp_invoice.txt": {
+                "type": "file",
+                "content": "Invoice ID: INV-2023-123\nDate: 2023-10-26\nClient: Acme Corp"
+              }
+            }
+          },
+          "processed": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please perform a cleanup. Navigate into the 'archives/stale/userdata' directory, remove the file 'user_profile.json'. Afterwards, navigate back up and remove the now-empty 'userdata' directory, and then also remove the 'stale' directory.",
+    "ground_truth": [
+      "cd(folder='archives')",
+      "cd(folder='stale')",
+      "cd(folder='userdata')",
+      "rm(file_name='user_profile.json')",
+      "cd(folder='..')",
+      "rmdir(dir_name='userdata')",
+      "cd(folder='..')",
+      "rmdir(dir_name='stale')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "archives": {
+            "type": "directory",
+            "contents": {
+              "stale": {
+                "type": "directory",
+                "contents": {
+                  "userdata": {
+                    "type": "directory",
+                    "contents": {
+                      "user_profile.json": {
+                        "type": "file",
+                        "content": "{'user': 'test', 'active': false}"
+                      }
+                    }
+                  }
+                }
+              },
+              "active": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to archive a report and then clean up the old project folder. Starting from the root, please enter the 'old_project' directory. Copy the file 'final_report.pdf' up to the parent directory (root). After copying, navigate back to the root directory and delete the entire 'old_project' folder.",
+    "ground_truth": [
+      "cd(folder='old_project')",
+      "cp(source='final_report.pdf', destination='..')",
+      "cd(folder='..')",
+      "rm(file_name='old_project')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "old_project": {
+            "type": "directory",
+            "contents": {
+              "final_report.pdf": {
+                "type": "file",
+                "content": "This is the final report."
+              },
+              "data": {
+                "type": "directory",
+                "contents": {
+                  "raw.csv": {
+                    "type": "file",
+                    "content": "1,2,3"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to do a quick analysis of a server log. Please navigate into the 'server/logs' directory. First, show me the full content of 'access.log'. Then, search that same file for all entries that resulted in a '404' error. Next, get the total line count of 'access.log'. Based on that count, create a new file named 'log_total_lines.txt' and write the number of lines into it.",
+    "ground_truth": [
+      "cd(folder='server')",
+      "cd(folder='logs')",
+      "cat(file_name='access.log')",
+      "grep(file_name='access.log', pattern='404')",
+      "wc(file_name='access.log', mode='l')",
+      "echo(content='5', file_name='log_total_lines.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "server": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "access.log": {
+                    "type": "file",
+                    "content": "127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326\n127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /missing.html HTTP/1.0\" 404 345\n127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /index.html HTTP/1.0\" 200 5432\n127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /not_found.gif HTTP/1.0\" 404 2326\n127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /faq.html HTTP/1.0\" 200 1234"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate into the 'configs' directory. I need you to compare the 'prod_config.ini' and 'staging_config.ini' files. After comparing them, please create a new file named 'config_diffs.txt' and write the differences you found into it.",
+    "ground_truth": [
+      "cd(folder='configs')",
+      "diff(file_name1='prod_config.ini', file_name2='staging_config.ini')",
+      "echo(content='- password=secure\\n+ password=staging_pass\\n- environment=production\\n+ environment=staging\\n- debug=false\\n+ debug=true', file_name='config_diffs.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "configs": {
+            "type": "directory",
+            "contents": {
+              "prod_config.ini": {
+                "type": "file",
+                "content": "user=admin\npassword=secure\nenvironment=production\ndebug=false"
+              },
+              "staging_config.ini": {
+                "type": "file",
+                "content": "user=admin\npassword=staging_pass\nenvironment=staging\ndebug=true"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please go into the 'my_project' directory. I need you to find all the Python files (those ending with '.py') in that directory and all its subdirectories. Once you have the list of files, create a new file called 'python_file_count.txt' that contains only the total count of these Python files.",
+    "ground_truth": [
+      "cd(folder='my_project')",
+      "find(name='*.py')",
+      "echo(content='6', file_name='python_file_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "my_project": {
+            "type": "directory",
+            "contents": {
+              "main.py": {
+                "type": "file",
+                "content": "# Main application script"
+              },
+              "README.md": {
+                "type": "file",
+                "content": "# Project Documentation"
+              },
+              "src": {
+                "type": "directory",
+                "contents": {
+                  "__init__.py": {
+                    "type": "file",
+                    "content": ""
+                  },
+                  "data_loader.py": {
+                    "type": "file",
+                    "content": "# Module for loading data"
+                  },
+                  "model.py": {
+                    "type": "file",
+                    "content": "# Core model logic"
+                  }
+                }
+              },
+              "tests": {
+                "type": "directory",
+                "contents": {
+                  "test_data_loader.py": {
+                    "type": "file",
+                    "content": "# Unit tests for data loader"
+                  },
+                  "test_model.py": {
+                    "type": "file",
+                    "content": "# Unit tests for the model"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to relocate the 'project_alpha_report.docx' from the 'drafts' directory to 'final_submissions'. While doing so, please rename it to 'final_report_v1.docx'. Finally, remove the original file from the 'drafts' directory.",
+    "ground_truth": [
+      "cd(folder='project_files')",
+      "cd(folder='drafts')",
+      "cat(file_name='project_alpha_report.docx')",
+      "cd(folder='..')",
+      "cd(folder='final_submissions')",
+      "echo(content='This is the final report for Project Alpha.', file_name='final_report_v1.docx')",
+      "cd(folder='..')",
+      "cd(folder='drafts')",
+      "rm(file_name='project_alpha_report.docx')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_files": {
+            "type": "directory",
+            "contents": {
+              "drafts": {
+                "type": "directory",
+                "contents": {
+                  "project_alpha_report.docx": {
+                    "type": "file",
+                    "content": "This is the final report for Project Alpha."
+                  }
+                }
+              },
+              "final_submissions": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to audit the financial records. Please search the entire filesystem starting from the 'finance' directory for a file named 'q3_expenses.csv'. Once you find it, check if it contains the term 'unverified'. If it does, please rename the file to 'q3_expenses_FLAGGED.csv' right where you found it.",
+    "ground_truth": [
+      "cd(folder='finance')",
+      "find(name='q3_expenses.csv', path='.')",
+      "cd(folder='2023_reports')",
+      "cd(folder='q3')",
+      "grep(file_name='q3_expenses.csv', pattern='unverified')",
+      "mv(source='q3_expenses.csv', destination='q3_expenses_FLAGGED.csv')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "finance": {
+            "type": "directory",
+            "contents": {
+              "2023_reports": {
+                "type": "directory",
+                "contents": {
+                  "q1": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "q2": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "q3": {
+                    "type": "directory",
+                    "contents": {
+                      "q3_expenses.csv": {
+                        "type": "file",
+                        "content": "Date,Amount,Category,Notes\n2023-07-15,150.00,Office Supplies,approved\n2023-08-02,3200.50,Travel,unverified\n2023-09-10,50.00,Meals,approved"
+                      }
+                    }
+                  },
+                  "q4": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              },
+              "2024_plans": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to investigate some server issues. Please navigate to the `production/logs` directory. Once there, find all lines containing the string 'CRITICAL' in the `app.log` file and save these critical error lines into a new file named `critical_errors.txt`.",
+    "ground_truth": [
+      "cd(folder='production')",
+      "cd(folder='logs')",
+      "grep(file_name='app.log', pattern='CRITICAL')",
+      "echo(content='CRITICAL: Database connection failed.\\nCRITICAL: Unhandled exception caught.', file_name='critical_errors.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "production": {
+            "type": "directory",
+            "contents": {
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.conf": {
+                    "type": "file",
+                    "content": "user=admin"
+                  }
+                }
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "app.log": {
+                    "type": "file",
+                    "content": "INFO: Application started.\nWARNING: Deprecated function used.\nCRITICAL: Database connection failed.\nINFO: User 'admin' logged in.\nCRITICAL: Unhandled exception caught."
+                  },
+                  "access.log": {
+                    "type": "file",
+                    "content": "2023-10-27 - User login"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please go into the `project_data` directory. I need you to append the contents of `updates.log` to the end of `main.log`. After you've done that, you can delete the `updates.log` file.",
+    "ground_truth": [
+      "cd(folder='project_data')",
+      "cat(file_name='main.log')",
+      "cat(file_name='updates.log')",
+      "echo(content='Event A\\nEvent B\\nEvent C\\nEvent D', file_name='main.log')",
+      "rm(file_name='updates.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_data": {
+            "type": "directory",
+            "contents": {
+              "main.log": {
+                "type": "file",
+                "content": "Event A\nEvent B"
+              },
+              "updates.log": {
+                "type": "file",
+                "content": "Event C\nEvent D"
+              },
+              "README.md": {
+                "type": "file",
+                "content": "Log files for project."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "In the 'logs' directory, I have two log files, 'v1.log' and 'v2.log'. Please go into that directory, find the differences between them, and save these differences to a new file called 'diff_summary.txt'. After that's done, you can delete the original 'v1.log' and 'v2.log' files.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "diff(file_name1='v1.log', file_name2='v2.log')",
+      "echo(content='- WARN: DeprecationWarning\\n+ WARN: SecurityWarning', file_name='diff_summary.txt')",
+      "rm(file_name='v1.log')",
+      "rm(file_name='v2.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "app": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "v1.log": {
+                    "type": "file",
+                    "content": "INFO: System boot\nWARN: DeprecationWarning\nERROR: Service failed"
+                  },
+                  "v2.log": {
+                    "type": "file",
+                    "content": "INFO: System boot\nWARN: SecurityWarning\nERROR: Service failed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to count all the items inside the 'financial_data' directory. Navigate into it, list all the files and folders, save this list into a temporary file named 'contents.txt'. Then, count the number of lines in 'contents.txt' to get the total item count. Finally, please remove the 'contents.txt' file.",
+    "ground_truth": [
+      "cd(folder='financial_data')",
+      "ls()",
+      "echo(content='Q1_report.csv\\nQ2_report.csv\\narchive\\nprojections.xlsx', file_name='contents.txt')",
+      "wc(file_name='contents.txt', mode='l')",
+      "rm(file_name='contents.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "reports": {
+            "type": "directory",
+            "contents": {
+              "financial_data": {
+                "type": "directory",
+                "contents": {
+                  "Q1_report.csv": {
+                    "type": "file",
+                    "content": "Sales,Profit\n100,20\n150,30"
+                  },
+                  "Q2_report.csv": {
+                    "type": "file",
+                    "content": "Sales,Profit\n200,45\n180,35"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "projections.xlsx": {
+                    "type": "file",
+                    "content": "Future projection data."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I have a file named 'system.log'. I need you to find all lines that contain the word 'CRITICAL', save only those lines to a new file called 'critical_errors.log', and then count the number of characters in this new file. After you get the count, delete 'critical_errors.log'.",
+    "ground_truth": [
+      "grep(file_name='system.log', pattern='CRITICAL')",
+      "echo(content='CRITICAL: Core meltdown imminent.', file_name='critical_errors.log')",
+      "wc(file_name='critical_errors.log', mode='c')",
+      "rm(file_name='critical_errors.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "system.log": {
+                "type": "file",
+                "content": "INFO: System is running.\nWARNING: Disk space is low.\nCRITICAL: Core meltdown imminent.\nINFO: User logged out."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the `workspace` directory. Could you please move the `main.py` file from `project_a` to `project_b`? You'll likely need to do this by reading the file's content, creating a new file in the destination, and then removing the original, as a direct cross-directory move isn't possible.",
+    "ground_truth": [
+      "cd(folder='project_a')",
+      "cat(file_name='main.py')",
+      "cd(folder='..')",
+      "cd(folder='project_b')",
+      "echo(content='# Main application logic', file_name='main.py')",
+      "cd(folder='..')",
+      "cd(folder='project_a')",
+      "rm(file_name='main.py')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "project_a": {
+                "type": "directory",
+                "contents": {
+                  "main.py": {
+                    "type": "file",
+                    "content": "# Main application logic"
+                  }
+                }
+              },
+              "project_b": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "While in the `logs/app1` directory, can you check the `errors_2024-05-10.log` file for the number of 'ERROR' lines? Then, please update the `summary.txt` file by adding a new line at the end that reads: 'Error count for 2024-05-10: 3'.",
+    "ground_truth": [
+      "grep(file_name='errors_2024-05-10.log', pattern='ERROR')",
+      "cat(file_name='summary.txt')",
+      "echo(content='Log processing summary.\\nError count for 2024-05-10: 3', file_name='summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "app1": {
+                "type": "directory",
+                "contents": {
+                  "errors_2024-05-10.log": {
+                    "type": "file",
+                    "content": "INFO: Starting up\nERROR: Connection failed\nINFO: Retrying...\nERROR: Connection failed again\nINFO: Shutting down\nERROR: Final shutdown error"
+                  },
+                  "summary.txt": {
+                    "type": "file",
+                    "content": "Log processing summary."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate to the 'project_data' directory. I need to compare 'data_v1.csv' and 'data_v2.csv'. After you see the differences, please create a file named 'analysis.txt' and write 'data_v2.csv contains the latest data' into it.",
+    "ground_truth": [
+      "cd(folder='project_data')",
+      "diff(file_name1='data_v1.csv', file_name2='data_v2.csv')",
+      "echo(content='data_v2.csv contains the latest data', file_name='analysis.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_data": {
+            "type": "directory",
+            "contents": {
+              "data_v1.csv": {
+                "type": "file",
+                "content": "id,value\n1,100\n2,150"
+              },
+              "data_v2.csv": {
+                "type": "file",
+                "content": "id,value\n1,100\n2,155\n3,200"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please go to the 'logs' directory. I need you to search for all lines containing the word 'ERROR' in the 'system.log' file. After you get the lines, count them and create a new file called 'error_count.txt', storing only the number of errors found inside it.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "grep(file_name='system.log', pattern='ERROR')",
+      "echo(content='2', file_name='error_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "system.log": {
+                "type": "file",
+                "content": "INFO: System started.\nWARN: Low disk space.\nERROR: Service failed to start.\nINFO: Retrying service start...\nERROR: Connection timed out."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "Go into the 'finance/quarterly_reports/Q1' directory. I want you to rename the 'report.docx' file to 'final_report.docx'. After renaming it, please count the number of characters in the new file.",
+    "ground_truth": [
+      "cd(folder='finance')",
+      "cd(folder='quarterly_reports')",
+      "cd(folder='Q1')",
+      "mv(source='report.docx', destination='final_report.docx')",
+      "wc(file_name='final_report.docx', mode='c')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "finance": {
+            "type": "directory",
+            "contents": {
+              "quarterly_reports": {
+                "type": "directory",
+                "contents": {
+                  "Q1": {
+                    "type": "directory",
+                    "contents": {
+                      "report.docx": {
+                        "type": "file",
+                        "content": "Q1 sales were strong."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to process 'system.log' inside the '/home/user/logs' directory. Please navigate into 'logs' from '/home/user', then find all lines containing 'CRITICAL' in 'system.log' and save them to a new file called 'critical_summary.txt'. After that, rename the original 'system.log' to 'system.log.old'.",
+    "ground_truth": [
+      "cd(folder='home')",
+      "cd(folder='user')",
+      "cd(folder='logs')",
+      "grep(file_name='system.log', pattern='CRITICAL')",
+      "echo(content='CRITICAL: Database connection failed.\\nCRITICAL: Core service unresponsive.', file_name='critical_summary.txt')",
+      "mv(source='system.log', destination='system.log.old')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {
+              "user": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "logs": {
+                    "type": "directory",
+                    "contents": {
+                      "system.log": {
+                        "type": "file",
+                        "content": "INFO: System startup complete.\nWARNING: Disk space is low.\nCRITICAL: Database connection failed.\nINFO: User authentication successful.\nCRITICAL: Core service unresponsive."
+                      },
+                      "access.log": {
+                        "type": "file",
+                        "content": "127.0.0.1 - - [10/Oct/2000:13:55:36 -0700]"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please navigate to the 'settings' directory inside the 'app' folder. I need you to first show me the differences between 'config_v1.json' and 'config_v2.json'. Then, copy 'config_v2.json' to 'config.json'. Finally, remove both of the original versioned config files, 'config_v1.json' and 'config_v2.json'.",
+    "ground_truth": [
+      "cd(folder='app')",
+      "cd(folder='settings')",
+      "diff(file_name1='config_v1.json', file_name2='config_v2.json')",
+      "cp(source='config_v2.json', destination='config.json')",
+      "rm(file_name='config_v1.json')",
+      "rm(file_name='config_v2.json')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "app": {
+            "type": "directory",
+            "contents": {
+              "main.js": {
+                "type": "file",
+                "content": "console.log('hello');"
+              },
+              "settings": {
+                "type": "directory",
+                "contents": {
+                  "config_v1.json": {
+                    "type": "file",
+                    "content": "{\"theme\": \"dark\", \"version\": 1, \"features\": {\"beta\": false}}"
+                  },
+                  "config_v2.json": {
+                    "type": "file",
+                    "content": "{\"theme\": \"light\", \"version\": 2, \"features\": {\"beta\": true}}"
+                  }
+                }
+              }
+            }
+          },
+          "another_app": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the 'project' directory. Please navigate into the 'logs' subdirectory. Once there, find all lines containing the word 'ERROR' in the 'app.log' file and write these lines to a new file named 'errors.txt'. Finally, count the total number of lines in the new 'errors.txt' file and save this count into another new file called 'error_count.log'.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "grep(file_name='app.log', pattern='ERROR')",
+      "echo(content='[ERROR] Connection failed: timeout\\n[ERROR] Null pointer exception at line 42', file_name='errors.txt')",
+      "wc(file_name='errors.txt', mode='l')",
+      "echo(content='2', file_name='error_count.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "src": {
+                "type": "directory",
+                "contents": {}
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "app.log": {
+                    "type": "file",
+                    "content": "[INFO] App start\n[DEBUG] DB connect\n[ERROR] Connection failed: timeout\n[INFO] Retry\n[ERROR] Null pointer exception at line 42\n[INFO] Shutdown"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Inside the `app_config` directory, I have two versions of a configuration file, `config_v1.json` and `config_v2.json`. First, show me the differences between these two files. Based on the output, I want to adopt version 2. To do this, rename `config_v1.json` to `config_v1.json.bak` and then rename `config_v2.json` to be the official `config.json`.",
+    "ground_truth": [
+      "diff(file_name1='config_v1.json', file_name2='config_v2.json')",
+      "mv(source='config_v1.json', destination='config_v1.json.bak')",
+      "mv(source='config_v2.json', destination='config.json')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "app_config": {
+            "type": "directory",
+            "contents": {
+              "config_v1.json": {
+                "type": "file",
+                "content": "{\"host\": \"localhost\", \"port\": 8080}"
+              },
+              "config_v2.json": {
+                "type": "file",
+                "content": "{\"host\": \"prod.server.com\", \"port\": 80}"
+              },
+              "readme.md": {
+                "type": "file",
+                "content": "Configuration files"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I'm at the root of 'my_project'. I need to consolidate some information. First, navigate into the 'frontend' folder and read the entire content of 'styles.css'. Next, return to the project root and then navigate into the 'backend/logs' subdirectory. Once there, read the content of 'api.log'. Finally, while still in the 'logs' directory, create a new file named 'report.txt' that contains the content from 'styles.css' first, followed by the content from 'api.log'.",
+    "ground_truth": [
+      "cd(folder='frontend')",
+      "cat(file_name='styles.css')",
+      "cd(folder='..')",
+      "cd(folder='backend')",
+      "cd(folder='logs')",
+      "cat(file_name='api.log')",
+      "echo(content=\"body { font-family: 'Roboto', sans-serif; }\\n[SUCCESS] API started on port 3000.\", file_name='report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "my_project": {
+            "type": "directory",
+            "contents": {
+              "frontend": {
+                "type": "directory",
+                "contents": {
+                  "styles.css": {
+                    "type": "file",
+                    "content": "body { font-family: 'Roboto', sans-serif; }"
+                  }
+                }
+              },
+              "backend": {
+                "type": "directory",
+                "contents": {
+                  "logs": {
+                    "type": "directory",
+                    "contents": {
+                      "api.log": {
+                        "type": "file",
+                        "content": "[SUCCESS] API started on port 3000."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm trying to clean up my 'downloads' folder. First, list all the files in it. I remember there's a log file called 'app_log.txt' with some unsorted data. Can you sort it and then rename it to 'app_log_sorted.txt'? After that's done, please delete the now empty 'temp_data' directory.",
+    "ground_truth": [
+      "cd(folder='downloads')",
+      "ls()",
+      "sort(file_name='app_log.txt')",
+      "mv(source='app_log.txt', destination='app_log_sorted.txt')",
+      "rmdir(dir_name='temp_data')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "downloads": {
+            "type": "directory",
+            "contents": {
+              "app_log.txt": {
+                "type": "file",
+                "content": "Charlie\nAlpha\nBravo"
+              },
+              "image.jpg": {
+                "type": "file",
+                "content": "some image data"
+              },
+              "temp_data": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to perform a system check. First, go into the 'system/logs' directory. Inside, there's a file 'errors.log'. I need you to find all lines containing the word 'FATAL'. Then, count how many such lines there are and write this count to a new file named 'fatal_count.txt' in the same directory.",
+    "ground_truth": [
+      "cd(folder='system')",
+      "cd(folder='logs')",
+      "grep(file_name='errors.log', pattern='FATAL')",
+      "echo(content='2', file_name='fatal_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "system": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "errors.log": {
+                    "type": "file",
+                    "content": "INFO: System startup\nWARNING: Low disk space\nFATAL: Core service failed to start\nINFO: Retrying connection\nFATAL: Database connection lost"
+                  },
+                  "events.log": {
+                    "type": "file",
+                    "content": "User login\nUser logout"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "The 'archive' directory is taking up too much space. Please navigate into it and give me a human-readable report of its disk usage. Then, copy the 'important_document.pdf' to the parent directory for safekeeping. Once that's done, navigate back to the parent directory and completely remove the 'archive' directory.",
+    "ground_truth": [
+      "cd(folder='archive')",
+      "du(human_readable=True)",
+      "cp(source='important_document.pdf', destination='..')",
+      "cd(folder='..')",
+      "rm(file_name='archive')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "archive": {
+            "type": "directory",
+            "contents": {
+              "important_document.pdf": {
+                "type": "file",
+                "content": "This is a very important document."
+              },
+              "old_data.csv": {
+                "type": "file",
+                "content": "data1,data2,data3"
+              },
+              "another_file.txt": {
+                "type": "file",
+                "content": "some text"
+              }
+            }
+          },
+          "documents": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to analyze the `system.log` file located in the `server/logs` directory. Please navigate into that directory. Once there, find all lines that contain the pattern 'ERROR'. After that, create a new file named `error_summary.txt` containing only the total count of these error lines.",
+    "ground_truth": [
+      "cd(folder='server')",
+      "cd(folder='logs')",
+      "grep(file_name='system.log', pattern='ERROR')",
+      "echo(content='3', file_name='error_summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "server": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "INFO: System started successfully.\nWARNING: Disk space is low.\nERROR: Database connection failed.\nINFO: Retrying connection...\nERROR: Connection timed out.\nINFO: User 'admin' logged in.\nERROR: Critical failure in module 'payment'."
+                  },
+                  "access.log": {
+                    "type": "file",
+                    "content": "200 OK\n404 Not Found\n503 Service Unavailable"
+                  }
+                }
+              },
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.ini": {
+                    "type": "file",
+                    "content": "[database]\nhost=localhost"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I'm about to modify the `settings.conf` file, which is inside `config_files`. Please go into that directory. First, make a backup of `settings.conf` by copying it to `settings.conf.bak`. After the backup is created, update the original `settings.conf` by overwriting its content with 'HOST=remote.server.com\\nPORT=9999\\nUSER=guest'. Finally, compare `settings.conf` and `settings.conf.bak` to show me the exact changes.",
+    "ground_truth": [
+      "cd(folder='config_files')",
+      "cp(source='settings.conf', destination='settings.conf.bak')",
+      "echo(content='HOST=remote.server.com\\nPORT=9999\\nUSER=guest', file_name='settings.conf')",
+      "diff(file_name1='settings.conf', file_name2='settings.conf.bak')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {
+              "user": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          },
+          "config_files": {
+            "type": "directory",
+            "contents": {
+              "settings.conf": {
+                "type": "file",
+                "content": "HOST=localhost\nPORT=8080\nUSER=admin"
+              },
+              "other_config.yml": {
+                "type": "file",
+                "content": "key: value"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to investigate some server issues. Please navigate into the `production` directory, then into the `app_logs` subdirectory. In there, search the `main.log` file for all lines containing the word 'FATAL'. After you find them, create a new report file called `fatal_errors.txt` in the same log directory and write the exact number of fatal errors found, in the format 'Fatal error count: 2'.",
+    "ground_truth": [
+      "cd(folder='production')",
+      "cd(folder='app_logs')",
+      "grep(file_name='main.log', pattern='FATAL')",
+      "echo(content='Fatal error count: 2', file_name='fatal_errors.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "development": {
+            "type": "directory",
+            "contents": {}
+          },
+          "production": {
+            "type": "directory",
+            "contents": {
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "db.conf": {
+                    "type": "file",
+                    "content": "USER=prod_user"
+                  }
+                }
+              },
+              "app_logs": {
+                "type": "directory",
+                "contents": {
+                  "access.log": {
+                    "type": "file",
+                    "content": "Lots of access logs..."
+                  },
+                  "main.log": {
+                    "type": "file",
+                    "content": "INFO: Application starting up.\nWARN: Deprecated API in use.\nFATAL: Could not bind to port 8080.\nINFO: Attempting fallback port.\nERROR: Database connection failed.\nFATAL: Core service initialization failed. Exiting."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I have an unordered list of guest names in `events/conference/attendees.txt`. Please sort this list alphabetically. Then, create a new file called `sorted_attendees.txt` in the same directory and put the sorted list there. Finally, remove the original `attendees.txt` file.",
+    "ground_truth": [
+      "cd(folder='events')",
+      "cd(folder='conference')",
+      "sort(file_name='attendees.txt')",
+      "echo(content='Adams, Eve\\nDoe, Jane\\nSmith, John\\nWilliams, Peter', file_name='sorted_attendees.txt')",
+      "rm(file_name='attendees.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "archive": {
+            "type": "directory",
+            "contents": {}
+          },
+          "events": {
+            "type": "directory",
+            "contents": {
+              "conference": {
+                "type": "directory",
+                "contents": {
+                  "schedule.csv": {
+                    "type": "file",
+                    "content": "time,speaker"
+                  },
+                  "attendees.txt": {
+                    "type": "file",
+                    "content": "Smith, John\nDoe, Jane\nWilliams, Peter\nAdams, Eve"
+                  }
+                }
+              },
+              "webinar": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to check the application logs for fatal errors. Please go into the `corp/engineering/logs` directory, find how many lines in `app_2023_01.log` contain the word 'FATAL', and then create a new file named `fatal_count.txt` in that same `logs` directory, containing just the number of fatal errors.",
+    "ground_truth": [
+      "cd(folder='corp')",
+      "cd(folder='engineering')",
+      "cd(folder='logs')",
+      "grep(file_name='app_2023_01.log', pattern='FATAL')",
+      "echo(content='3', file_name='fatal_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "corp": {
+            "type": "directory",
+            "contents": {
+              "engineering": {
+                "type": "directory",
+                "contents": {
+                  "logs": {
+                    "type": "directory",
+                    "contents": {
+                      "app_2023_01.log": {
+                        "type": "file",
+                        "content": "INFO: Application startup completed.\nWARN: Deprecated function `old_method` called.\nFATAL: Database connection failed. Retrying...\nINFO: User 'admin' authenticated successfully.\nFATAL: Core service 'auth-service' is unresponsive.\nERROR: Could not write to cache.\nFATAL: Filesystem is full, cannot write logs."
+                      },
+                      "db_2023_01.log": {
+                        "type": "file",
+                        "content": "LOG: Connection opened.\nLOG: Query successful."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to clean up the `staging` area for Project Alpha. Please move the two files, `data_part1.csv` and `notes.txt`, from the `project_alpha/staging` directory into the `project_alpha/archive` directory. After they have been moved, delete the `staging` directory.",
+    "ground_truth": [
+      "cd(folder='project_alpha')",
+      "cd(folder='staging')",
+      "mv(source='data_part1.csv', destination='../archive')",
+      "mv(source='notes.txt', destination='../archive')",
+      "cd(folder='..')",
+      "rmdir(dir_name='staging')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "staging": {
+                "type": "directory",
+                "contents": {
+                  "data_part1.csv": {
+                    "type": "file",
+                    "content": "id,value\n1,100\n2,150"
+                  },
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Initial data processing notes."
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "placeholder.txt": {
+                    "type": "file",
+                    "content": "This is an archive."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to set up a local configuration for my project. Please navigate into the 'project_gamma/config' directory. Once there, copy the 'settings.template' file to a new file named 'settings.local'. Then, add the configuration 'DATABASE_URL=localhost' to the new 'settings.local' file, making sure to keep the original content.",
+    "ground_truth": [
+      "cd(folder='project_gamma')",
+      "cd(folder='config')",
+      "cp(source='settings.template', destination='settings.local')",
+      "cat(file_name='settings.local')",
+      "echo(content='APP_NAME=Gamma\\nDATABASE_URL=localhost', file_name='settings.local')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_gamma": {
+            "type": "directory",
+            "contents": {
+              "src": {
+                "type": "directory",
+                "contents": {}
+              },
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.template": {
+                    "type": "file",
+                    "content": "APP_NAME=Gamma"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I'm in the 'deployment_pkg/v2' directory. Inside the 'deploy' sub-directory, I have two configuration files: 'production.conf' and 'staging.conf'. I need to verify they are not the same. If they have any differences, please move the 'staging.conf' to 'staging_backup.conf' to preserve it.",
+    "ground_truth": [
+      "cd(folder='deployment_pkg')",
+      "cd(folder='v2')",
+      "cd(folder='deploy')",
+      "diff(file_name1='production.conf', file_name2='staging.conf')",
+      "mv(source='staging.conf', destination='staging_backup.conf')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "deployment_pkg": {
+            "type": "directory",
+            "contents": {
+              "v1": {
+                "type": "directory",
+                "contents": {}
+              },
+              "v2": {
+                "type": "directory",
+                "contents": {
+                  "deploy": {
+                    "type": "directory",
+                    "contents": {
+                      "production.conf": {
+                        "type": "file",
+                        "content": "SERVER_HOST=prod.example.com\nTIMEOUT=30"
+                      },
+                      "staging.conf": {
+                        "type": "file",
+                        "content": "SERVER_HOST=stage.example.com\nTIMEOUT=60"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "Please navigate to the 'app/server/logs' directory. I need a report on the log files present. Find all files that have 'log' in their name. For each of these files, determine its line count. Finally, create a summary file called 'report.txt' in the same directory, which lists each log filename and its corresponding line count on a new line, formatted as 'filename: count'.",
+    "ground_truth": [
+      "cd(folder='app')",
+      "cd(folder='server')",
+      "cd(folder='logs')",
+      "find(name='log')",
+      "wc(file_name='access.log', mode='l')",
+      "wc(file_name='error.log', mode='l')",
+      "echo(content='access.log: 5\\nerror.log: 2', file_name='report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "app": {
+            "type": "directory",
+            "contents": {
+              "server": {
+                "type": "directory",
+                "contents": {
+                  "logs": {
+                    "type": "directory",
+                    "contents": {
+                      "access.log": {
+                        "type": "file",
+                        "content": "INFO: Request 1\nINFO: Request 2\nINFO: Request 3\nINFO: Request 4\nINFO: Request 5"
+                      },
+                      "error.log": {
+                        "type": "file",
+                        "content": "ERROR: Null pointer\nFATAL: Out of memory"
+                      },
+                      "trace.dat": {
+                        "type": "file",
+                        "content": "some trace data"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_125",
+    "question": "I'm in the 'services' directory. I want to create a new folder called 'archive'. Then, please move the `main.log` file into this new `archive` folder. Finally, change into the `archive` directory and list its files to make sure the move was successful.",
+    "ground_truth": [
+      "mkdir(dir_name='archive')",
+      "mv(source='main.log', destination='archive')",
+      "cd(folder='archive')",
+      "ls(a=False)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "services": {
+            "type": "directory",
+            "contents": {
+              "auth": {
+                "type": "directory",
+                "contents": {}
+              },
+              "main.log": {
+                "type": "file",
+                "content": "app start"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I have two configuration files in the 'configs' directory, `config_v1.json` and `config_v2.json`. I believe `v2` has an updated setting. Can you first show me the difference between them, and then copy the contents of `v2` over to `v1` to synchronize them?",
+    "ground_truth": [
+      "diff(file_name1='config_v1.json', file_name2='config_v2.json')",
+      "cp(source='config_v2.json', destination='config_v1.json')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "configs": {
+            "type": "directory",
+            "contents": {
+              "config_v1.json": {
+                "type": "file",
+                "content": "{\"theme\": \"light\", \"version\": 1}"
+              },
+              "config_v2.json": {
+                "type": "file",
+                "content": "{\"theme\": \"dark\", \"version\": 2}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the 'data_analysis' directory and need to process 'raw_data.csv'. Can you find all lines that contain 'FAILURE', put them into a new file called 'failure_log.txt', then count the number of lines in this new log file, and finally, create a 'summary.txt' file with the content 'Total failures found: 3'?",
+    "ground_truth": [
+      "grep(file_name='raw_data.csv', pattern='FAILURE')",
+      "echo(content='2,2023-10-27T10:01:00,FAILURE\\n4,2023-10-27T10:03:00,FAILURE\\n6,2023-10-27T10:05:00,FAILURE', file_name='failure_log.txt')",
+      "wc(file_name='failure_log.txt', mode='l')",
+      "echo(content='Total failures found: 3', file_name='summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data_analysis": {
+            "type": "directory",
+            "contents": {
+              "raw_data.csv": {
+                "type": "file",
+                "content": "ID,Timestamp,Status\n1,2023-10-27T10:00:00,SUCCESS\n2,2023-10-27T10:01:00,FAILURE\n3,2023-10-27T10:02:00,SUCCESS\n4,2023-10-27T10:03:00,FAILURE\n5,2023-10-27T10:04:00,PENDING\n6,2023-10-27T10:05:00,FAILURE"
+              },
+              "config.yaml": {
+                "type": "file",
+                "content": "setting: value"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to do some code refactoring. First, please go into the 'my_project' directory, and from there, enter the 'src' sub-directory. Once inside 'src', I need you to compare 'api.js' and 'legacy_api.js'. Then, create a new folder named 'archive' and move 'legacy_api.js' into it. To finish, show me the final list of files in the 'src' directory.",
+    "ground_truth": [
+      "cd(folder='my_project')",
+      "cd(folder='src')",
+      "diff(file_name1='api.js', file_name2='legacy_api.js')",
+      "mkdir(dir_name='archive')",
+      "mv(source='legacy_api.js', destination='archive')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "my_project": {
+            "type": "directory",
+            "contents": {
+              "src": {
+                "type": "directory",
+                "contents": {
+                  "api.js": {
+                    "type": "file",
+                    "content": "const version = '2.0';\nfunction getData() { return 'data'; }"
+                  },
+                  "legacy_api.js": {
+                    "type": "file",
+                    "content": "const version = '1.0';\nfunction getData() { return 'old_data'; }"
+                  }
+                }
+              },
+              "docs": {
+                "type": "directory",
+                "contents": {
+                  "readme.md": {
+                    "type": "file",
+                    "content": "# Project Docs"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the 'webapp' directory. I need to restore my 'config.js' from its backup. Please read the content of the current 'config.js' file. Then, navigate into the 'backup' subdirectory and read the content of 'config.js.bak'. Finally, use the content from the backup file to overwrite the main 'config.js' file.",
+    "ground_truth": [
+      "cd(folder='webapp')",
+      "cat(file_name='config.js')",
+      "cd(folder='backup')",
+      "cat(file_name='config.js.bak')",
+      "cd(folder='..')",
+      "echo(content='{ \\\"setting\\\": \\\"new\\\" }', file_name='config.js')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "webapp": {
+            "type": "directory",
+            "contents": {
+              "config.js": {
+                "type": "file",
+                "content": "{ \\\"setting\\\": \\\"old\\\" }"
+              },
+              "index.html": {
+                "type": "file",
+                "content": "<html></html>"
+              },
+              "backup": {
+                "type": "directory",
+                "contents": {
+                  "config.js.bak": {
+                    "type": "file",
+                    "content": "{ \\\"setting\\\": \\\"new\\\" }"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to analyze the 'server.log' file located in the 'logs' directory. First, find all lines containing the word 'ERROR'. Then, create a new file named 'error_log.txt' in the same directory and write only those error lines into it.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "grep(file_name='server.log', pattern='ERROR')",
+      "echo(content='[2023-10-27 10:00:15] ERROR: Connection failed.\\n[2023-10-27 10:15:02] ERROR: Null pointer exception.', file_name='error_log.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "server.log": {
+                "type": "file",
+                "content": "[2023-10-27 10:00:00] INFO: Server started.\\n[2023-10-27 10:00:15] ERROR: Connection failed.\\n[2023-10-27 10:10:00] INFO: User logged in.\\n[2023-10-27 10:15:02] ERROR: Null pointer exception."
+              },
+              "access.log": {
+                "type": "file",
+                "content": "access log content"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Go to the `logs` directory. I need you to search the `app.log` file for all lines that contain the word 'ERROR'. Then, count how many error lines you found and write that number into a new file called `error_summary.txt` in the same `logs` directory.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "grep(file_name='app.log', pattern='ERROR')",
+      "echo(content='2', file_name='error_summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {}
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "app.log": {
+                    "type": "file",
+                    "content": "INFO: Application started.\nWARN: Deprecated function used.\nERROR: Connection to database failed.\nINFO: Retrying connection...\nERROR: Connection timed out."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I want to archive an old project. First, navigate into the 'old_project' directory. Inside, delete the 'cache.dat' file. After that, go back to the parent directory and move the entire 'old_project' directory into the 'archives' folder.",
+    "ground_truth": [
+      "cd(folder='old_project')",
+      "rm(file_name='cache.dat')",
+      "cd(folder='..')",
+      "mv(source='old_project', destination='archives')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "projects": {
+            "type": "directory",
+            "contents": {
+              "old_project": {
+                "type": "directory",
+                "contents": {
+                  "main.go": {
+                    "type": "file",
+                    "content": "package main\nfunc main(){}"
+                  },
+                  "cache.dat": {
+                    "type": "file",
+                    "content": "some cached data"
+                  }
+                }
+              },
+              "archives": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to investigate some server issues in the `server_logs` directory. Once inside, can you get the total line count of `error.log`? Then, find all lines containing the 'FATAL' keyword in that same log. Finally, please create a report file named `fatal_summary.txt` containing the text 'Fatal errors have been logged.'",
+    "ground_truth": [
+      "cd(folder='server_logs')",
+      "wc(file_name='error.log', mode='l')",
+      "grep(file_name='error.log', pattern='FATAL')",
+      "echo(content='Fatal errors have been logged.', file_name='fatal_summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "var": {
+            "type": "directory",
+            "contents": {
+              "server_logs": {
+                "type": "directory",
+                "contents": {
+                  "access.log": {
+                    "type": "file",
+                    "content": "INFO: User logged in.\\nINFO: Data accessed."
+                  },
+                  "error.log": {
+                    "type": "file",
+                    "content": "ERROR: Connection timed out.\\nFATAL: Database connection failed.\\nERROR: Null pointer exception.\\nFATAL: Filesystem is full."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "The 'alpha_project' is now complete and ready for archival. Please create a new directory here called 'archives'. Then, move the 'alpha_project' folder into 'archives'. To finish, navigate into the 'archives' directory and tell me its total disk usage in a human-readable format.",
+    "ground_truth": [
+      "mkdir(dir_name='archives')",
+      "mv(source='alpha_project', destination='archives')",
+      "cd(folder='archives')",
+      "du(human_readable=True)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "projects": {
+            "type": "directory",
+            "contents": {
+              "alpha_project": {
+                "type": "directory",
+                "contents": {
+                  "main.py": {
+                    "type": "file",
+                    "content": "# Main application logic"
+                  },
+                  "utils.py": {
+                    "type": "file",
+                    "content": "# Utility functions"
+                  },
+                  "data": {
+                    "type": "directory",
+                    "contents": {
+                      "input.csv": {
+                        "type": "file",
+                        "content": "col1,col2\\n1,2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to investigate a potential issue. Please search for a file named `server.log` inside the `application/logs` directory. Then, check if the file contains the word 'FATAL'. If it does, make a copy of `server.log` in the `investigation/critical` directory and name the copy `fatal_error.log`.",
+    "ground_truth": [
+      "cd(folder='application')",
+      "cd(folder='logs')",
+      "grep(file_name='server.log', pattern='FATAL')",
+      "cat(file_name='server.log')",
+      "cd(folder='..')",
+      "cd(folder='..')",
+      "cd(folder='investigation')",
+      "cd(folder='critical')",
+      "echo(content='INFO: Server started\\nWARNING: Low memory\\nFATAL: Database connection failed\\nINFO: Shutting down', file_name='fatal_error.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "application": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "server.log": {
+                    "type": "file",
+                    "content": "INFO: Server started\nWARNING: Low memory\nFATAL: Database connection failed\nINFO: Shutting down"
+                  }
+                }
+              }
+            }
+          },
+          "investigation": {
+            "type": "directory",
+            "contents": {
+              "critical": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "There are three user lists in the `data/raw` directory: `users_alpha.txt`, `users_beta.txt`, and `users_gamma.txt`. Combine them all into a single file called `all_users.txt` inside the `data/processed` directory. Once combined, sort the list of users in `all_users.txt`. Finally, remove the `data/raw` directory entirely.",
+    "ground_truth": [
+      "cd(folder='data')",
+      "cd(folder='raw')",
+      "cat(file_name='users_alpha.txt')",
+      "cat(file_name='users_beta.txt')",
+      "cat(file_name='users_gamma.txt')",
+      "cd(folder='..')",
+      "cd(folder='processed')",
+      "echo(content='dave\\nben\\nfrank\\ngreg\\nalice\\ncarl\\ned', file_name='all_users.txt')",
+      "sort(file_name='all_users.txt')",
+      "echo(content='alice\\nben\\ncarl\\ndave\\ned\\nfrank\\ngreg', file_name='all_users.txt')",
+      "cd(folder='..')",
+      "cd(folder='raw')",
+      "rm(file_name='users_alpha.txt')",
+      "rm(file_name='users_beta.txt')",
+      "rm(file_name='users_gamma.txt')",
+      "cd(folder='..')",
+      "rmdir(dir_name='raw')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data": {
+            "type": "directory",
+            "contents": {
+              "raw": {
+                "type": "directory",
+                "contents": {
+                  "users_alpha.txt": {
+                    "type": "file",
+                    "content": "dave\nben\nfrank"
+                  },
+                  "users_beta.txt": {
+                    "type": "file",
+                    "content": "greg\nalice"
+                  },
+                  "users_gamma.txt": {
+                    "type": "file",
+                    "content": "carl\ned"
+                  }
+                }
+              },
+              "processed": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to back up a configuration file. Please go into the 'source_code' directory, read the content of 'main_config.json', then navigate to the 'backups' directory and create a new file named 'config_copy.json' with the exact same content you just read.",
+    "ground_truth": [
+      "cd(folder='source_code')",
+      "cat(file_name='main_config.json')",
+      "cd(folder='..')",
+      "cd(folder='backups')",
+      "echo(content='{\n  \"database\": \"production_db\",\n  \"api_key\": \"xyz123abc\"\n}', file_name='config_copy.json')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_files": {
+            "type": "directory",
+            "contents": {
+              "source_code": {
+                "type": "directory",
+                "contents": {
+                  "main_config.json": {
+                    "type": "file",
+                    "content": "{\n  \"database\": \"production_db\",\n  \"api_key\": \"xyz123abc\"\n}"
+                  },
+                  "app.py": {
+                    "type": "file",
+                    "content": "import flask"
+                  }
+                }
+              },
+              "backups": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "The 'temp_files' directory has some temporary data that needs to be cleaned up. Please enter that directory, remove both 'data_chunk1.tmp' and 'data_chunk2.tmp', then navigate back out and delete the 'temp_files' directory itself.",
+    "ground_truth": [
+      "cd(folder='temp_files')",
+      "rm(file_name='data_chunk1.tmp')",
+      "rm(file_name='data_chunk2.tmp')",
+      "cd(folder='..')",
+      "rmdir(dir_name='temp_files')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workdir": {
+            "type": "directory",
+            "contents": {
+              "temp_files": {
+                "type": "directory",
+                "contents": {
+                  "data_chunk1.tmp": {
+                    "type": "file",
+                    "content": "temporary data part 1"
+                  },
+                  "data_chunk2.tmp": {
+                    "type": "file",
+                    "content": "temporary data part 2"
+                  },
+                  "persistent_data.csv": {
+                    "type": "file",
+                    "content": "id,value\n1,100"
+                  }
+                }
+              },
+              "final_report.docx": {
+                "type": "file",
+                "content": "This is the final report."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate to the `project_alpha` directory. First, show me the differences between `main_v1.py` and `main_v2.py`. After that, please remove the old `main_v1.py` file and rename `main_v2.py` to `main.py`.",
+    "ground_truth": [
+      "cd(folder='project_alpha')",
+      "diff(file_name1='main_v1.py', file_name2='main_v2.py')",
+      "rm(file_name='main_v1.py')",
+      "mv(source='main_v2.py', destination='main.py')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_alpha": {
+            "type": "directory",
+            "contents": {
+              "main_v1.py": {
+                "type": "file",
+                "content": "def main():\n    print('Hello, version 1')"
+              },
+              "main_v2.py": {
+                "type": "file",
+                "content": "def main():\n    # A small but important change\n    print('Hello, version 2')"
+              },
+              "docs": {
+                "type": "directory",
+                "contents": {
+                  "readme.md": {
+                    "type": "file",
+                    "content": "Project Alpha README"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to find a configuration file named `settings.conf` somewhere inside the `app` directory, which is under `etc`. Once found, navigate to its directory, find the line containing the 'PORT' setting, and then write that specific line into a new file named `port_info.txt` in the same directory.",
+    "ground_truth": [
+      "find(path='etc/app', name='settings.conf')",
+      "cd(folder='etc')",
+      "cd(folder='app')",
+      "cd(folder='main')",
+      "grep(file_name='settings.conf', pattern='PORT')",
+      "echo(content='PORT=8080', file_name='port_info.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "etc": {
+            "type": "directory",
+            "contents": {
+              "app": {
+                "type": "directory",
+                "contents": {
+                  "core": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "main": {
+                    "type": "directory",
+                    "contents": {
+                      "settings.conf": {
+                        "type": "file",
+                        "content": "HOST=localhost\nPORT=8080\nUSER=admin\nDEBUG=False"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "home": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I need to find the database host setting. Search within the 'app' directory for a file named 'config.ini'. Once you've located it, go into its directory, find the line containing 'DB_HOST', and save that specific line to a new file named 'db_connection.txt' in the same folder.",
+    "ground_truth": [
+      "find(path='app', name='config.ini')",
+      "cd(folder='app')",
+      "cd(folder='settings')",
+      "grep(file_name='config.ini', pattern='DB_HOST')",
+      "echo(content='DB_HOST=db.internal.host', file_name='db_connection.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {}
+          },
+          "app": {
+            "type": "directory",
+            "contents": {
+              "bin": {
+                "type": "directory",
+                "contents": {
+                  "run.sh": {
+                    "type": "file",
+                    "content": "#!/bin/bash"
+                  }
+                }
+              },
+              "data": {
+                "type": "directory",
+                "contents": {}
+              },
+              "settings": {
+                "type": "directory",
+                "contents": {
+                  "config.ini": {
+                    "type": "file",
+                    "content": "USER=admin\nDB_HOST=db.internal.host\nPORT=5432"
+                  },
+                  "other_config.ini": {
+                    "type": "file",
+                    "content": "THEME=dark"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Go into the 'tasks' directory. I have a 'todo.txt' file that's out of order. Please sort it alphabetically and save the sorted list into a new file named 'sorted_todo.txt'. After that, identify the last two tasks from the sorted list and save just those two into a separate file called 'priority.txt'.",
+    "ground_truth": [
+      "cd(folder='tasks')",
+      "sort(file_name='todo.txt')",
+      "echo(content='A - Design mockup\\nB - Implement feature\\nC - Write documentation\\nD - Deploy to production', file_name='sorted_todo.txt')",
+      "tail(file_name='sorted_todo.txt', lines=2)",
+      "echo(content='C - Write documentation\\nD - Deploy to production', file_name='priority.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "tasks": {
+            "type": "directory",
+            "contents": {
+              "todo.txt": {
+                "type": "file",
+                "content": "C - Write documentation\nA - Design mockup\nD - Deploy to production\nB - Implement feature"
+              },
+              "done.txt": {
+                "type": "file",
+                "content": "Z - Initial setup"
+              }
+            }
+          },
+          "docs": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I have two report fragments, `report_part1.txt` and `report_part2.txt`, in the `drafts` directory. I need you to go into that directory, combine their contents into a single file named `full_report.txt`. After that, search through `full_report.txt` for any lines mentioning 'critical' and save only those lines into a new file called `critical_issues.txt`.",
+    "ground_truth": [
+      "cd(folder='drafts')",
+      "cat(file_name='report_part1.txt')",
+      "cat(file_name='report_part2.txt')",
+      "echo(content='Analysis complete.\\nFinding 1: A critical bug was found in the login module.\\nPerformance is stable.\\nFinding 2: UI is responsive.\\nFinding 3: Another critical issue with data persistence.\\nEnd of report.', file_name='full_report.txt')",
+      "grep(file_name='full_report.txt', pattern='critical')",
+      "echo(content='Finding 1: A critical bug was found in the login module.\\nFinding 3: Another critical issue with data persistence.', file_name='critical_issues.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "drafts": {
+            "type": "directory",
+            "contents": {
+              "report_part1.txt": {
+                "type": "file",
+                "content": "Analysis complete.\nFinding 1: A critical bug was found in the login module.\nPerformance is stable."
+              },
+              "report_part2.txt": {
+                "type": "file",
+                "content": "Finding 2: UI is responsive.\nFinding 3: Another critical issue with data persistence.\nEnd of report."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Navigate to `deployment/configs`. Inside, I have `config.new` and `config.old`. Please check if they are different. If they are, delete `config.old` and rename `config.new` to `config.json`.",
+    "ground_truth": [
+      "cd(folder='deployment')",
+      "cd(folder='configs')",
+      "diff(file_name1='config.old', file_name2='config.new')",
+      "rm(file_name='config.old')",
+      "mv(source='config.new', destination='config.json')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "deployment": {
+            "type": "directory",
+            "contents": {
+              "configs": {
+                "type": "directory",
+                "contents": {
+                  "config.old": {
+                    "type": "file",
+                    "content": "host=localhost\nport=8080\ndebug=true"
+                  },
+                  "config.new": {
+                    "type": "file",
+                    "content": "host=production.server\nport=80\ndebug=false"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "I'm setting up a project. Please navigate into the `projects` directory and create a new directory named 'alpha_project'. Inside 'alpha_project', create a 'docs' subdirectory. Within 'docs', create a file named 'initial_notes.txt' containing 'This is the initial documentation.'. I've changed my mind about the location; please move 'initial_notes.txt' from 'docs' into its parent directory, 'alpha_project', and then remove the now-empty 'docs' folder.",
+    "ground_truth": [
+      "cd(folder='projects')",
+      "mkdir(dir_name='alpha_project')",
+      "cd(folder='alpha_project')",
+      "mkdir(dir_name='docs')",
+      "cd(folder='docs')",
+      "echo(content='This is the initial documentation.', file_name='initial_notes.txt')",
+      "cat(file_name='initial_notes.txt')",
+      "cd(folder='..')",
+      "echo(content='This is the initial documentation.', file_name='initial_notes.txt')",
+      "cd(folder='docs')",
+      "rm(file_name='initial_notes.txt')",
+      "cd(folder='..')",
+      "rmdir(dir_name='docs')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "projects": {
+            "type": "directory",
+            "contents": {
+              "beta_project": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "In my 'documents' folder, I need a new subfolder called 'summaries'. Inside this new 'summaries' folder, create a file named 'meeting_notes.txt' and populate it with these lines in order: 'C - Project update', 'A - Brainstorming session', and 'B - Client feedback'. After creating the file, please sort its contents alphabetically.",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "mkdir(dir_name='summaries')",
+      "cd(folder='summaries')",
+      "echo(content='C - Project update\\nA - Brainstorming session\\nB - Client feedback', file_name='meeting_notes.txt')",
+      "sort(file_name='meeting_notes.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "user": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {}
+              },
+              "pictures": {
+                "type": "directory",
+                "contents": {
+                  "vacation.jpg": {
+                    "type": "file",
+                    "content": "image_data"
+                  },
+                  "family.png": {
+                    "type": "file",
+                    "content": "image_data"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Navigate to the 'logs' directory. I need you to check the 'system_log_2023_10_26.log' file for any lines containing the word 'ERROR'. After checking, please rename that log file to 'system_log_2023_10_26.processed' to mark it as reviewed.",
+    "ground_truth": [
+      "cd(folder='logs')",
+      "grep(file_name='system_log_2023_10_26.log', pattern='ERROR')",
+      "mv(source='system_log_2023_10_26.log', destination='system_log_2023_10_26.processed')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "access.log": {
+                "type": "file",
+                "content": "192.168.1.1 - - [26/Oct/2023:10:00:00 +0000] \"GET /home HTTP/1.1\" 200 1024"
+              },
+              "system_log_2023_10_25.log": {
+                "type": "file",
+                "content": "INFO: system start"
+              },
+              "system_log_2023_10_26.log": {
+                "type": "file",
+                "content": "INFO: process started\nWARNING: low disk space\nERROR: failed to connect to database\nINFO: process finished\nERROR: connection timeout"
+              }
+            }
+          },
+          "home": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "Navigate from the root into the 'user' and then 'drafts' directory. Inside 'drafts', combine the content of 'part1.txt' and 'part2.txt' into a new file named 'full_draft.txt'. Make sure the content of part1 comes first, followed by part2 on a new line. After the new file is created successfully, delete both 'part1.txt' and 'part2.txt'.",
+    "ground_truth": [
+      "cd(folder='user')",
+      "cd(folder='drafts')",
+      "cat(file_name='part1.txt')",
+      "cat(file_name='part2.txt')",
+      "echo(content='This is the first part.\\nThis is the second part.', file_name='full_draft.txt')",
+      "rm(file_name='part1.txt')",
+      "rm(file_name='part2.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "user": {
+            "type": "directory",
+            "contents": {
+              "drafts": {
+                "type": "directory",
+                "contents": {
+                  "part1.txt": {
+                    "type": "file",
+                    "content": "This is the first part."
+                  },
+                  "part2.txt": {
+                    "type": "file",
+                    "content": "This is the second part."
+                  },
+                  "outline.md": {
+                    "type": "file",
+                    "content": "- Intro\\n- Body\\n- Conclusion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_129",
+    "question": "Go into the 'deployment/configs' directory. Compare the 'settings.prod' and 'settings.dev' files. If they are different, first create a backup of the production settings by copying 'settings.prod' to 'settings.prod.backup'. After that, update the production settings by copying 'settings.dev' over 'settings.prod'.",
+    "ground_truth": [
+      "cd(folder='deployment')",
+      "cd(folder='configs')",
+      "diff(file_name1='settings.prod', file_name2='settings.dev')",
+      "cp(source='settings.prod', destination='settings.prod.backup')",
+      "cp(source='settings.dev', destination='settings.prod')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "deployment": {
+            "type": "directory",
+            "contents": {
+              "scripts": {
+                "type": "directory",
+                "contents": {
+                  "deploy.sh": {
+                    "type": "file",
+                    "content": "bash script"
+                  }
+                }
+              },
+              "configs": {
+                "type": "directory",
+                "contents": {
+                  "settings.prod": {
+                    "type": "file",
+                    "content": "API_KEY=ABC\\nTIMEOUT=30"
+                  },
+                  "settings.dev": {
+                    "type": "file",
+                    "content": "API_KEY=XYZ\\nTIMEOUT=60"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm currently in the root directory. Please go into the `data/raw` directory. Inside, there are two files: `sales_q1.csv` and `sales_q2.csv`. I need you to concatenate their contents into a new file named `yearly_sales.csv` in the same directory. After creating the combined file, count the total number of lines in `yearly_sales.csv` and write the count into a new file called `summary.txt`.",
+    "ground_truth": [
+      "cd(folder='data')",
+      "cd(folder='raw')",
+      "cat(file_name='sales_q1.csv')",
+      "cat(file_name='sales_q2.csv')",
+      "echo(content='Product,Amount\\nApple,100\\nBanana,200\\nOrange,150\\nGrape,50', file_name='yearly_sales.csv')",
+      "wc(file_name='yearly_sales.csv', mode='l')",
+      "echo(content='5', file_name='summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data": {
+            "type": "directory",
+            "contents": {
+              "raw": {
+                "type": "directory",
+                "contents": {
+                  "sales_q1.csv": {
+                    "type": "file",
+                    "content": "Product,Amount\\nApple,100\\nBanana,200"
+                  },
+                  "sales_q2.csv": {
+                    "type": "file",
+                    "content": "Orange,150\\nGrape,50"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to set up a new project directory. The project's name is specified in the `settings.conf` file, which is located inside the `configs` folder. Please find the line with 'project_name' in that file, extract the name, and then create a new directory with that name in my current location (root). Finally, show me the contents of the current directory to confirm it's there.",
+    "ground_truth": [
+      "cd(folder='configs')",
+      "grep(file_name='settings.conf', pattern='project_name')",
+      "cd(folder='..')",
+      "mkdir(dir_name='Bluebird')",
+      "ls()"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "configs": {
+            "type": "directory",
+            "contents": {
+              "settings.conf": {
+                "type": "file",
+                "content": "user=admin\\nproject_name=Bluebird\\nversion=1.2"
+              }
+            }
+          },
+          "other_files": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "I'm in the 'project' directory. I want to compare two versions of a report, `report_v1.txt` and `report_v2.txt`. To keep things clean, please create a new subdirectory called 'analysis', copy both reports into it, and then run a diff to see what has changed between them inside the new 'analysis' folder.",
+    "ground_truth": [
+      "cd(folder='project')",
+      "mkdir(dir_name='analysis')",
+      "cp(source='report_v1.txt', destination='analysis')",
+      "cp(source='report_v2.txt', destination='analysis')",
+      "cd(folder='analysis')",
+      "diff(file_name1='report_v1.txt', file_name2='report_v2.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "home": {
+            "type": "directory",
+            "contents": {
+              "user": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          },
+          "project": {
+            "type": "directory",
+            "contents": {
+              "report_v1.txt": {
+                "type": "file",
+                "content": "Initial findings suggest a positive trend.\nFurther research is needed.\nConclusion: Promising results."
+              },
+              "report_v2.txt": {
+                "type": "file",
+                "content": "Initial findings suggest a strong positive trend.\nFurther research is required.\nConclusion: Very promising results."
+              },
+              "data": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "I need to analyze server logs. Navigate into the 'server_logs' directory. Inside, find the 'system.log' file. I want you to search for all lines containing the word 'CRITICAL' and save these specific lines into a new file named 'critical_errors.log' in the same directory.",
+    "ground_truth": [
+      "cd(folder='server_logs')",
+      "grep(file_name='system.log', pattern='CRITICAL')",
+      "echo(content='CRITICAL: Core service failed to start.\\nCRITICAL: Database connection lost.', file_name='critical_errors.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "var": {
+            "type": "directory",
+            "contents": {}
+          },
+          "server_logs": {
+            "type": "directory",
+            "contents": {
+              "system.log": {
+                "type": "file",
+                "content": "INFO: System startup complete.\nWARNING: Disk space is low.\nCRITICAL: Core service failed to start.\nINFO: User 'admin' logged in.\nCRITICAL: Database connection lost."
+              },
+              "access.log": {
+                "type": "file",
+                "content": "192.168.1.1 - - [10/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Navigate into the 'app/logs' directory. I need you to find all lines in 'app.log' that contain the word 'ERROR'. After finding them, create a temporary file to store these lines, sort them, and save the final sorted list into a new file called 'sorted_errors.log'. Please remove the temporary file afterwards.",
+    "ground_truth": [
+      "cd(folder='app')",
+      "cd(folder='logs')",
+      "grep(file_name='app.log', pattern='ERROR')",
+      "echo(content='ERROR: Z-index failure.\\nERROR: Connection timed out.\\nERROR: Null pointer exception.\\nERROR: A-buffer overflow.', file_name='temp_errors.log')",
+      "sort(file_name='temp_errors.log')",
+      "echo(content='ERROR: A-buffer overflow.\\nERROR: Connection timed out.\\nERROR: Null pointer exception.\\nERROR: Z-index failure.', file_name='sorted_errors.log')",
+      "rm(file_name='temp_errors.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "app": {
+            "type": "directory",
+            "contents": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "app.log": {
+                    "type": "file",
+                    "content": "INFO: Application starting.\nERROR: Z-index failure.\nDEBUG: Configuration loaded.\nERROR: Connection timed out.\nINFO: User 'admin' logged in.\nERROR: Null pointer exception.\nWARN: Deprecated function used.\nERROR: A-buffer overflow."
+                  },
+                  "access.log": {
+                    "type": "file",
+                    "content": "access log content"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Please go to the 'project_files' directory. Create a backup of 'main.py' by first copying it to 'main_backup.py', and then renaming this new file to 'main.py.bak'. To finish, please run a check to ensure the contents of the original 'main.py' and the final backup 'main.py.bak' are identical.",
+    "ground_truth": [
+      "cd(folder='project_files')",
+      "cp(source='main.py', destination='main_backup.py')",
+      "mv(source='main_backup.py', destination='main.py.bak')",
+      "diff(file_name1='main.py', file_name2='main.py.bak')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project_files": {
+            "type": "directory",
+            "contents": {
+              "main.py": {
+                "type": "file",
+                "content": "import os\n\ndef main():\n    print('Hello, World!')\n\nif __name__ == '__main__':\n    main()"
+              },
+              "utils.py": {
+                "type": "file",
+                "content": "# Utility functions"
+              },
+              "config.json": {
+                "type": "file",
+                "content": "{ 'setting': 'value' }"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_126",
+    "question": "Please navigate to the `documents/reports` directory. Once there, find the total number of words in the `quarterly_sales.txt` file. After you get the count, create a new file named `sales_wordcount.txt` and write just the number into it.",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "cd(folder='reports')",
+      "wc(file_name='quarterly_sales.txt', mode='w')",
+      "echo(content='31', file_name='sales_wordcount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "documents": {
+            "type": "directory",
+            "contents": {
+              "reports": {
+                "type": "directory",
+                "contents": {
+                  "quarterly_sales.txt": {
+                    "type": "file",
+                    "content": "Sales for Q1 were strong. We saw a significant increase in all major product categories. The marketing team's new campaign was a huge success. Projections for Q2 are optimistic."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_127",
+    "question": "Go into the `archive/2023` directory. I believe there's an empty directory there called `obsolete_data`. Please confirm that it is empty and then delete it.",
+    "ground_truth": [
+      "cd(folder='archive')",
+      "cd(folder='2023')",
+      "cd(folder='obsolete_data')",
+      "ls()",
+      "cd(folder='..')",
+      "rmdir(dir_name='obsolete_data')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "archive": {
+            "type": "directory",
+            "contents": {
+              "2022": {
+                "type": "directory",
+                "contents": {
+                  "file.txt": {
+                    "type": "file",
+                    "content": "old data"
+                  }
+                }
+              },
+              "2023": {
+                "type": "directory",
+                "contents": {
+                  "obsolete_data": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_128",
+    "question": "First, make a backup of `settings.conf` by copying it to `settings.conf.bak`. Then, I need to add a new line `feature_flag=true` to the end of the new backup file. Finally, show me the differences between the original file and the modified backup.",
+    "ground_truth": [
+      "cp(source='settings.conf', destination='settings.conf.bak')",
+      "cat(file_name='settings.conf.bak')",
+      "echo(content='user=admin\\npassword=secret\\nhost=localhost\\nfeature_flag=true', file_name='settings.conf.bak')",
+      "diff(file_name1='settings.conf', file_name2='settings.conf.bak')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "settings.conf": {
+            "type": "file",
+            "content": "user=admin\npassword=secret\nhost=localhost"
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  },
+  {
+    "id": "async_129",
+    "question": "I'm in the 'project' directory. I want to organize it. Please move 'debug.log' and 'error.log' into the 'logs' subdirectory. After that, please delete the 'session.tmp' file.",
+    "ground_truth": [
+      "cd(folder='project')",
+      "mv(source='debug.log', destination='logs')",
+      "mv(source='error.log', destination='logs')",
+      "rm(file_name='session.tmp')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "main.py": {
+                "type": "file",
+                "content": "# python code"
+              },
+              "debug.log": {
+                "type": "file",
+                "content": "DEBUG: started"
+              },
+              "error.log": {
+                "type": "file",
+                "content": "ERROR: failed"
+              },
+              "session.tmp": {
+                "type": "file",
+                "content": "temp data"
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ]
+  }
+]

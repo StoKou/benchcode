@@ -1,0 +1,127 @@
+语言模型测试详细结果
+================================================================================
+
+模型: qwq-plus
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}, 'request_id': '84ab7b9e-3a93-9e94-9120-ead009099311'}
+--------------------------------------------------
+模型: qvq-72b-preview
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: deepseek-r1-2025-01-20
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: deepseek-chat
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: deepseek-v3
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: qwen-max
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: qwen-plus
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: qwen-omni-turbo
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: claude-3-5-sonnet-20241022
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: Doubao-1.5-pro-32k
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: Doubao-pro-256k
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: claude-3-7-sonnet-20250219
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: qvq-max
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gemini-2.0-flash-thinking-exp
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gemini-2.5-pro-exp-03-25
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: deepseek-reasoner
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: claude-3-7-sonnet-20250219-thinking
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4o-2024-08-06
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-3.5-turbo-0125
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4-turbo-preview
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4o-2024-05-13
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: chatgpt-4o-latest
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-3.5-turbo-1106
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4-turbo-2024-04-09
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4o-2024-11-20
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: o1-mini
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4o
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4o-mini-2024-07-18
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4-0125-preview
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4-turbo
+状态: FAILED
+错误: Error code: 401 - {'error': {'message': '', 'type': 'new_api_error'}}
+--------------------------------------------------
+模型: gpt-4o-mini
+状态: FAILED
+错误: Connection error.
+--------------------------------------------------

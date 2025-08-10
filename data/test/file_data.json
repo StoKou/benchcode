@@ -1,0 +1,3283 @@
+[
+  {
+    "id": "file_0",
+    "question": "Locate a file with \"ideas\" in its name within the 'documents' folder, display its contents, and create a backup copy named 'ideas_backup.txt' in the same directory.",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "find(name='ideas')",
+      "cat(file_name='ideas.txt')",
+      "cp(source='ideas.txt', destination='ideas_backup.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "simona": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "ideas.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "Archived": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "past_projects": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "simona": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "ideas.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "Archived": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "past_projects": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "ideas_backup.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_1",
+    "question": "Calculate the disk usage of current directory, create a new directory named after the usage value, enter it, and generate a PDF file named using the total bytes in 'number.pdf' format.",
+    "ground_truth": [
+      "du(human_readable=False)",
+      "mkdir(dir_name='79')",
+      "cd(folder='79')",
+      "touch(file_name='79.pdf')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Akab": {
+            "type": "directory",
+            "contents": {
+              "VisionX": {
+                "type": "directory",
+                "contents": {
+                  "config_main.txt": {
+                    "type": "file",
+                    "content": "This is the main configuration file. Note: deprecated features are listed here."
+                  }
+                }
+              },
+              "Archives": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Akab": {
+            "type": "directory",
+            "contents": {
+              "VisionX": {
+                "type": "directory",
+                "contents": {
+                  "config_main.txt": {
+                    "type": "file",
+                    "content": "This is the main configuration file. Note: deprecated features are listed here."
+                  }
+                }
+              },
+              "Archives": {
+                "type": "directory",
+                "contents": {}
+              },
+              "79": {
+                "type": "directory",
+                "contents": {
+                  "79.pdf": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_2",
+    "question": "Compare 'version_A.log' and 'version_B.log' in the 'archive' directory by generating a 'delta.log' file containing their differences, then relocate this file to the parent directory.",
+    "ground_truth": [
+      "cd(folder='archive')",
+      "diff(file_name1='version_A.log', file_name2='version_B.log')",
+      "echo(content='- 2024-04-01 09:12:34 INFO Service started on port 8080\\n+ 2024-04-01 09:12:34 INFO Service started on port 9090\\n- 2024-04-01 09:13:05 INFO User login: alice@example.com\\n+ 2024-04-01 09:13:05 INFO User login: bob@example.com\\n- 2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101\\n+ 2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101', file_name='delta.log')",
+      "mv(source='delta.log', destination='..')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "version_A.log": {
+                    "type": "file",
+                    "content": "2024-04-01 09:12:34 INFO Service started on port 8080\n2024-04-01 09:13:05 INFO User login: alice@example.com\n2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101"
+                  },
+                  "version_B.log": {
+                    "type": "file",
+                    "content": "2024-04-01 09:12:34 INFO Service started on port 9090\n2024-04-01 09:13:05 INFO User login: bob@example.com\n2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "version_A.log": {
+                    "type": "file",
+                    "content": "2024-04-01 09:12:34 INFO Service started on port 8080\n2024-04-01 09:13:05 INFO User login: alice@example.com\n2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101"
+                  },
+                  "version_B.log": {
+                    "type": "file",
+                    "content": "2024-04-01 09:12:34 INFO Service started on port 9090\n2024-04-01 09:13:05 INFO User login: bob@example.com\n2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101"
+                  },
+                  "..": {
+                    "type": "file",
+                    "content": "- 2024-04-01 09:12:34 INFO Service started on port 8080\n+ 2024-04-01 09:12:34 INFO Service started on port 9090\n- 2024-04-01 09:13:05 INFO User login: alice@example.com\n+ 2024-04-01 09:13:05 INFO User login: bob@example.com\n- 2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101\n+ 2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_3",
+    "question": "Add the following data to 'DataSet1.csv' in the current directory:\n'DataSet1.csv' in the 'project' directory: 'Student | Math | Computer Science\\nAlice | 5 | 9\\nBob | 10 | 7'\nVerify that 'Alice' is present in the file and count the total number of words.",
+    "ground_truth": [
+      "echo(content='Student | Math | Computer Science\\nAlice | 5 | 9\\nBob | 10 | 7', file_name='DataSet1.csv')",
+      "grep(file_name='DataSet1.csv', pattern='Alice')",
+      "wc(file_name='DataSet1.csv', mode='w')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "DataSet1.csv": {
+                "type": "file",
+                "content": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "DataSet1.csv": {
+                "type": "file",
+                "content": "Student | Math | Computer Science\nAlice | 5 | 9\nBob | 10 | 7"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_4",
+    "question": "Create an empty file 'DataSet1.csv' in the current 'project' directory with this header row:\nName,Metric1,Metric2\nThen display the entire file contents to verify proper creation.",
+    "ground_truth": [
+      "touch(file_name='DataSet1.csv')",
+      "echo(content='Name,Metric1,Metric2', file_name='DataSet1.csv')",
+      "cat(file_name='DataSet1.csv')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "DataSet1.csv": {
+                "type": "file",
+                "content": "Name,Metric1,Metric2"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_5",
+    "question": "I want to organize my archived ideas. First, create a new directory called `ArchivedIdeas`. Next, copy the `IdeasArchive.txt` file into this new directory. To finish, please navigate into the `ArchivedIdeas` directory and display the content of the copied file to confirm the backup.",
+    "ground_truth": [
+      "mkdir(dir_name='ArchivedIdeas')",
+      "cp(source='IdeasArchive.txt', destination='ArchivedIdeas')",
+      "cd(folder='ArchivedIdeas')",
+      "cat(file_name='IdeasArchive.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "simona": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "ideas.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "Archived": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "past_projects": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "TeamNotes.txt": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              },
+              "Archived": {
+                "type": "file",
+                "content": "Collaboration leads to success. Innovation ignites growth."
+              },
+              "IdeasArchive.txt": {
+                "type": "file",
+                "content": "Collaboration leads to success. Innovation ignites growth."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "simona": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "ideas.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "Archived": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "past_projects": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "TeamNotes.txt": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              },
+              "Archived": {
+                "type": "file",
+                "content": "Collaboration leads to success. Innovation ignites growth."
+              },
+              "IdeasArchive.txt": {
+                "type": "file",
+                "content": "Collaboration leads to success. Innovation ignites growth."
+              },
+              "ArchivedIdeas": {
+                "type": "directory",
+                "contents": {
+                  "IdeasArchive.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_6",
+    "question": "Navigate to the 'tmp' directory, read 'file3.txt', and create a new 'file3.docx' file with identical content.",
+    "ground_truth": [
+      "cd(folder='tmp')",
+      "cat(file_name='file3.txt')",
+      "echo(content='Nothing important here. Yet another line.', file_name='file3.docx')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "tmp": {
+                "type": "directory",
+                "contents": {
+                  "file1.txt": {
+                    "type": "file",
+                    "content": "This is some important data. Another line of text."
+                  },
+                  "file2.txt": {
+                    "type": "file",
+                    "content": "Just some random text. More important data here."
+                  },
+                  "file3.txt": {
+                    "type": "file",
+                    "content": "Nothing important here. Yet another line."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "tmp": {
+                "type": "directory",
+                "contents": {
+                  "file1.txt": {
+                    "type": "file",
+                    "content": "This is some important data. Another line of text."
+                  },
+                  "file2.txt": {
+                    "type": "file",
+                    "content": "Just some random text. More important data here."
+                  },
+                  "file3.txt": {
+                    "type": "file",
+                    "content": "Nothing important here. Yet another line."
+                  },
+                  "file3.docx": {
+                    "type": "file",
+                    "content": "Nothing important here. Yet another line."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_7",
+    "question": "Display the current directory path, list all visible files to locate a Python script, then calculate the total word count of that script.",
+    "ground_truth": [
+      "pwd()",
+      "ls()",
+      "wc(file_name='deploy.py', mode='w')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "deploy.py": {
+                "type": "file",
+                "content": "def deploy():    # update the system    pass# update the database# update the server# final checks"
+              }
+            }
+          },
+          "backup_scripts": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "deploy.py": {
+                "type": "file",
+                "content": "def deploy():    # update the system    pass# update the database# update the server# final checks"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_8",
+    "question": "Create a file named 'Notes2023.txt' containing 'Initial notes for 2023' in the current directory and verify its contents.",
+    "ground_truth": [
+      "touch(file_name='Notes2023.txt')",
+      "echo(content='Initial notes for 2023.', file_name='Notes2023.txt')",
+      "cat(file_name='Notes2023.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Lectures": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Lectures": {
+            "type": "directory",
+            "contents": {
+              "Notes2023.txt": {
+                "type": "file",
+                "content": "Initial notes for 2023."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_9",
+    "question": "Verify the current directory is 'reports', count the lines in 'weekly_report.txt', then create 'line_total.txt' containing the line count.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='weekly_report.txt', mode='l')",
+      "echo(content='4', file_name='line_total.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "reports": {
+            "type": "directory",
+            "contents": {
+              "weekly_report.txt": {
+                "type": "file",
+                "content": "Week 1: Kickoff complete\nWeek 2: Planning phase\nWeek 3: Development started\nWeek 4: Initial testing"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "reports": {
+            "type": "directory",
+            "contents": {
+              "weekly_report.txt": {
+                "type": "file",
+                "content": "Week 1: Kickoff complete\nWeek 2: Planning phase\nWeek 3: Development started\nWeek 4: Initial testing"
+              },
+              "line_total.txt": {
+                "type": "file",
+                "content": "4"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_10",
+    "question": "Create an 'Archive' directory with a 'todo.txt' file containing the task \"Complete project documentation\", then display the file's content for verification.",
+    "ground_truth": [
+      "mkdir(dir_name='Archive')",
+      "cd(folder='Archive')",
+      "touch(file_name='todo.txt')",
+      "echo(content='Complete project documentation', file_name='todo.txt')",
+      "cat(file_name='todo.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "report.pdf": {
+                "type": "file",
+                "content": "Quarterly report"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "report.pdf": {
+                "type": "file",
+                "content": "Quarterly report"
+              },
+              "Archive": {
+                "type": "directory",
+                "contents": {
+                  "todo.txt": {
+                    "type": "file",
+                    "content": "Complete project documentation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_11",
+    "question": "Hey, can you set up a new directory named 'Projects' right in workspace folder?",
+    "ground_truth": [
+      "cd(folder='workspace')",
+      "mkdir(dir_name='Projects')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "proposal.docx": {
+                    "type": "file",
+                    "content": "Initial project proposal document content."
+                  },
+                  "notes.md": {
+                    "type": "file",
+                    "content": "Meeting highlights and notes."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "proposal.docx": {
+                    "type": "file",
+                    "content": "Initial project proposal document content."
+                  },
+                  "notes.md": {
+                    "type": "file",
+                    "content": "Meeting highlights and notes."
+                  },
+                  "Projects": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_12",
+    "question": "I want you to rename the file 'Project_Guide.md' to 'New_Guide.md' and then check how many words are in the renamed file.",
+    "ground_truth": [
+      "mv(source='Project_Guide.md', destination='New_Guide.md')",
+      "wc(file_name='New_Guide.md', mode='w')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "Project_Guide.md": {
+                "type": "file",
+                "content": "Comprehensive guide for the new initiative."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "New_Guide.md": {
+                "type": "file",
+                "content": "Comprehensive guide for the new initiative."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_13",
+    "question": "Compare 'academic_venture/goals.txt' with 'academic_venture/reference_goals.txt' to verify if they are identical, then rename 'goals.txt' to 'master_goals.txt' in the same directory.",
+    "ground_truth": [
+      "cd(folder='academic_venture')",
+      "diff(file_name1='goals.txt', file_name2='reference_goals.txt')",
+      "mv(source='goals.txt', destination='master_goals.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "academic_venture": {
+                "type": "directory",
+                "contents": {
+                  "goals.txt": {
+                    "type": "file",
+                    "content": "Research topic selection\nLiterature review\nData collection\nData analysis\nDraft writing\nFinal submission"
+                  },
+                  "reference_goals.txt": {
+                    "type": "file",
+                    "content": "Data analysis\nData collection\nDraft writing\nFinal submission\nLiterature review\nResearch topic selection"
+                  },
+                  "submissions": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "old": {
+                    "type": "directory",
+                    "contents": {
+                      "legacy_goals.txt": {
+                        "type": "file",
+                        "content": "Legacy content"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "academic_venture": {
+                "type": "directory",
+                "contents": {
+                  "reference_goals.txt": {
+                    "type": "file",
+                    "content": "Data analysis\nData collection\nDraft writing\nFinal submission\nLiterature review\nResearch topic selection"
+                  },
+                  "submissions": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "old": {
+                    "type": "directory",
+                    "contents": {
+                      "legacy_goals.txt": {
+                        "type": "file",
+                        "content": "Legacy content"
+                      }
+                    }
+                  },
+                  "master_goals.txt": {
+                    "type": "file",
+                    "content": "Research topic selection\nLiterature review\nData collection\nData analysis\nDraft writing\nFinal submission"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_14",
+    "question": "Move 'document/final_report.pdf' to 'document/temp/', creating the 'temp' directory if it doesn't already exist.",
+    "ground_truth": [
+      "cd(folder='document')",
+      "mkdir(dir_name='temp')",
+      "mv(source='final_report.pdf', destination='temp')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "document": {
+                "type": "directory",
+                "contents": {
+                  "final_report.pdf": {
+                    "type": "file",
+                    "content": "Year2024 This is the final report content including budget analysis and other sections."
+                  },
+                  "previous_report.pdf": {
+                    "type": "file",
+                    "content": "Year203 This is the previous report content with different budget analysis."
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "document": {
+                "type": "directory",
+                "contents": {
+                  "previous_report.pdf": {
+                    "type": "file",
+                    "content": "Year203 This is the previous report content with different budget analysis."
+                  },
+                  "temp": {
+                    "type": "directory",
+                    "contents": {
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      }
+                    }
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_15",
+    "question": "Create a subdirectory named 'Analysis' in the current workspace, copy 'results.csv' into it, then verify the copy by listing the directory contents and checking the last 5 lines of 'results.csv' in the new location.",
+    "ground_truth": [
+      "mkdir(dir_name='Analysis')",
+      "cp(source='results.csv', destination='Analysis')",
+      "cd(folder='Analysis')",
+      "ls(a='False')",
+      "tail(file_name='results.csv', lines=5)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "results.csv": {
+                "type": "file",
+                "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "debug.log": {
+                    "type": "file",
+                    "content": "[2024-01-01 09:00:00] INFO: Starting process\n[2024-01-01 09:01:15] DEBUG: Variable x=42\n[2024-01-01 09:02:30] WARN: Low memory\n[2024-01-01 09:03:45] ERROR: Null pointer exception"
+                  }
+                }
+              },
+              "readme.txt": {
+                "type": "file",
+                "content": "This workspace contains research data. Please handle with care."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "results.csv": {
+                "type": "file",
+                "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+              },
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "debug.log": {
+                    "type": "file",
+                    "content": "[2024-01-01 09:00:00] INFO: Starting process\n[2024-01-01 09:01:15] DEBUG: Variable x=42\n[2024-01-01 09:02:30] WARN: Low memory\n[2024-01-01 09:03:45] ERROR: Null pointer exception"
+                  }
+                }
+              },
+              "readme.txt": {
+                "type": "file",
+                "content": "This workspace contains research data. Please handle with care."
+              },
+              "Analysis": {
+                "type": "directory",
+                "contents": {
+                  "results.csv": {
+                    "type": "file",
+                    "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_16",
+    "question": "Change to the 'workspace' directory, create a 'backups' subfolder, and copy 'notes.txt' into it. Then display the last three lines of the file to verify its contents.",
+    "ground_truth": [
+      "cd(folder='workspace')",
+      "mkdir(dir_name='backups')",
+      "cp(source='notes.txt', destination='backups')",
+      "tail(file_name='notes.txt', lines=3)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability\nAdditional note: review security protocols\nReminder: update dependencies before release"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "old_notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-03-15\nAction items: refactor database\nNext review scheduled for March"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability\nAdditional note: review security protocols\nReminder: update dependencies before release"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "old_notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-03-15\nAction items: refactor database\nNext review scheduled for March"
+                      }
+                    }
+                  },
+                  "backups": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability\nAdditional note: review security protocols\nReminder: update dependencies before release"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_17",
+    "question": "Create a copy of 'summary_draft.docx' named 'ultimate_draft.docx' in the 'ResearchDocs' directory and verify the files are identical by comparing their contents.",
+    "ground_truth": [
+      "cd(folder='ResearchDocs')",
+      "cp(source='summary_draft.docx', destination='ultimate_draft.docx')",
+      "diff(file_name1='summary_draft.docx', file_name2='ultimate_draft.docx')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "shared_workspace": {
+            "type": "directory",
+            "contents": {
+              "ResearchDocs": {
+                "type": "directory",
+                "contents": {
+                  "draft_notes.txt": {
+                    "type": "file",
+                    "content": "This is a draft document for research purposes. It contains preliminary findings and notes."
+                  },
+                  "summary_draft.docx": {
+                    "type": "file",
+                    "content": "Draft summary of the research project."
+                  },
+                  "final_report.pdf": {
+                    "type": "file",
+                    "content": "This is the final report of the research project."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "shared_workspace": {
+            "type": "directory",
+            "contents": {
+              "ResearchDocs": {
+                "type": "directory",
+                "contents": {
+                  "draft_notes.txt": {
+                    "type": "file",
+                    "content": "This is a draft document for research purposes. It contains preliminary findings and notes."
+                  },
+                  "summary_draft.docx": {
+                    "type": "file",
+                    "content": "Draft summary of the research project."
+                  },
+                  "final_report.pdf": {
+                    "type": "file",
+                    "content": "This is the final report of the research project."
+                  },
+                  "ultimate_draft.docx": {
+                    "type": "file",
+                    "content": "Draft summary of the research project."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_18",
+    "question": "Find all JavaScript files in the 'WebDevProjects' directory and copy them into a newly created 'backup' subdirectory.",
+    "ground_truth": [
+      "cd(folder='WebDevProjects')",
+      "find(name='.js')",
+      "mkdir(dir_name='backup')",
+      "cp(source='script.js', destination='backup')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "current_working_directory": {
+            "type": "directory",
+            "contents": {
+              "WebDevProjects": {
+                "type": "directory",
+                "contents": {
+                  "styles.css": {
+                    "type": "file",
+                    "content": "Hello World!"
+                  },
+                  "index.html": {
+                    "type": "file",
+                    "content": "Hi World!"
+                  },
+                  "script.js": {
+                    "type": "file",
+                    "content": "Halo World!"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "current_working_directory": {
+            "type": "directory",
+            "contents": {
+              "WebDevProjects": {
+                "type": "directory",
+                "contents": {
+                  "styles.css": {
+                    "type": "file",
+                    "content": "Hello World!"
+                  },
+                  "index.html": {
+                    "type": "file",
+                    "content": "Hi World!"
+                  },
+                  "script.js": {
+                    "type": "file",
+                    "content": "Halo World!"
+                  },
+                  "backup": {
+                    "type": "directory",
+                    "contents": {
+                      "script.js": {
+                        "type": "file",
+                        "content": "Halo World!"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_19",
+    "question": "Go to the 'Projects' directory, create 'Q3_Analysis', copy 'quarter3_data.csv' into it, and display its final three lines verify the transfer.",
+    "ground_truth": [
+      "cd(folder='Projects')",
+      "mkdir(dir_name='Q3_Analysis')",
+      "cp(source='quarter3_data.csv', destination='Q3_Analysis')",
+      "cd(folder='Q3_Analysis')",
+      "tail(file_name='quarter3_data.csv', lines=3)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "Projects": {
+                "type": "directory",
+                "contents": {
+                  "quarter3_data.csv": {
+                    "type": "file",
+                    "content": "Month,Revenue,Expenses\nJuly,120000,95000\nAugust,135000,102000\nSeptember,150000,110000\nOctober,160000,115000\nNovember,145000,105000\nDecember,155000,120000"
+                  },
+                  "legacy": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "Projects": {
+                "type": "directory",
+                "contents": {
+                  "quarter3_data.csv": {
+                    "type": "file",
+                    "content": "Month,Revenue,Expenses\nJuly,120000,95000\nAugust,135000,102000\nSeptember,150000,110000\nOctober,160000,115000\nNovember,145000,105000\nDecember,155000,120000"
+                  },
+                  "legacy": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "Q3_Analysis": {
+                    "type": "directory",
+                    "contents": {
+                      "quarter3_data.csv": {
+                        "type": "file",
+                        "content": "Month,Revenue,Expenses\nJuly,120000,95000\nAugust,135000,102000\nSeptember,150000,110000\nOctober,160000,115000\nNovember,145000,105000\nDecember,155000,120000"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_20",
+    "question": "I need you to draft a comprehensive guide for our new initiative, and let's name it 'Project_Guide_1.md'. Put 'Comprehensive guide for the new initiative.' in it.",
+    "ground_truth": [
+      "touch(file_name='Project_Guide_1.md')",
+      "echo(content='Comprehensive guide for the new initiative.',file_name='Project_Guide_1.md')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alpha": {
+            "type": "directory",
+            "contents": {
+              "Project_Guide.md": {
+                "type": "file",
+                "content": "Comprehensive guide for the new initiative."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alpha": {
+            "type": "directory",
+            "contents": {
+              "Project_Guide.md": {
+                "type": "file",
+                "content": "Comprehensive guide for the new initiative."
+              },
+              "Project_Guide_1.md": {
+                "type": "file",
+                "content": "Comprehensive guide for the new initiative."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_21",
+    "question": "Create an 'Analysis' subdirectory, copy 'results.csv' into it, verify the copy by listing the directory contents, then display the last 5 lines of 'results.csv' to check data integrity.",
+    "ground_truth": [
+      "mkdir(dir_name='Analysis')",
+      "cp(source='results.csv', destination='Analysis')",
+      "cd(folder='Analysis')",
+      "ls(a='False')",
+      "tail(file_name='results.csv', lines=5)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "results.csv": {
+                "type": "file",
+                "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "results.csv": {
+                "type": "file",
+                "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+              },
+              "Analysis": {
+                "type": "directory",
+                "contents": {
+                  "results.csv": {
+                    "type": "file",
+                    "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_22",
+    "question": "Go into document folder and Could you draft up a create a document titled 'TeamNotes.txt' for keeping track of all the fresh ideas?",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "touch(file_name='TeamNotes.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "simona": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "ideas.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "Archived": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "past_projects": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "simona": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "ideas.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "Archived": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "past_projects": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "TeamNotes.txt": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_23",
+    "question": "Create a 'todo.md' file in the 'notes' directory containing 'Finish Q4 analysis', count its characters, and display the alphabetically sorted contents of 'notes.md'.",
+    "ground_truth": [
+      "cd(folder='notes')",
+      "touch(file_name='todo.md')",
+      "echo(content='Finish Q4 analysis', file_name='todo.md')",
+      "wc(file_name='todo.md', mode='c')",
+      "sort(file_name='notes.md')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "notes": {
+                "type": "directory",
+                "contents": {
+                  "notes.md": {
+                    "type": "file",
+                    "content": "Project updates\nMeeting notes\nAction items"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "notes": {
+                "type": "directory",
+                "contents": {
+                  "notes.md": {
+                    "type": "file",
+                    "content": "Project updates\nMeeting notes\nAction items"
+                  },
+                  "todo.md": {
+                    "type": "file",
+                    "content": "Finish Q4 analysis"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_24",
+    "question": "Process the 'final_report.pdf' in 'document/temp' by sorting its contents into 'sorted_report.pdf' and verifying the result by comparing both files.",
+    "ground_truth": [
+      "cd(folder='document')",
+      "cd(folder='temp')",
+      "sort(file_name='final_report.pdf')",
+      "echo(content='Year2024 This is the final report content including budget analysis and other sections.', file_name='sorted_report.pdf')",
+      "diff(file_name1='final_report.pdf', file_name2='sorted_report.pdf')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "document": {
+                "type": "directory",
+                "contents": {
+                  "previous_report.pdf": {
+                    "type": "file",
+                    "content": "Year203 This is the previous report content with different budget analysis."
+                  },
+                  "temp": {
+                    "type": "directory",
+                    "contents": {
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      }
+                    }
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "document": {
+                "type": "directory",
+                "contents": {
+                  "previous_report.pdf": {
+                    "type": "file",
+                    "content": "Year203 This is the previous report content with different budget analysis."
+                  },
+                  "temp": {
+                    "type": "directory",
+                    "contents": {
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      },
+                      "sorted_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      }
+                    }
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_25",
+    "question": "Locate and remove both the file 'findings_report' and its containing directory 'SuperResearch' from your system.",
+    "ground_truth": [
+      "cd(folder='SuperResearch')",
+      "rm(file_name='findings_report')",
+      "cd(folder='..')",
+      "rmdir(dir_name='SuperResearch')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "researcher": {
+            "type": "directory",
+            "contents": {
+              "SuperResearch": {
+                "type": "directory",
+                "contents": {
+                  "findings_report": {
+                    "type": "file",
+                    "content": "This document contains a breakthrough in our research. Further analysis is required to understand the full implications of this breakthrough."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "researcher": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_26",
+    "question": "Display the last 2 lines of a sorted version of 'report_final.csv' to check for duplicates, then replace the original file with an empty version using the same filename.",
+    "ground_truth": [
+      "sort(file_name='report_final.csv')",
+      "tail(file_name='report_final.csv', lines=2)",
+      "rm(file_name='report_final.csv')",
+      "touch(file_name='report_final.csv')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "report_final.csv": {
+                "type": "file",
+                "content": "header\nrow1\nrow2\nrow1\nrow3\nrow2\nfooter"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "report_final.csv": {
+                "type": "file",
+                "content": ""
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_27",
+    "question": "Verify if the current directory is 'temp', then count the lines in 'dev_summary.txt' and save the result in a new file named 'dev_linecount.txt' within the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='dev_summary.txt', mode='l')",
+      "echo(content='1', file_name='dev_linecount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+              },
+              "dev_linecount.txt": {
+                "type": "file",
+                "content": "1"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_28",
+    "question": "Please confirm the current folder is 'temp' folder. Then, count the total number of lines in the 'dev_summary.txt' file. ly, create a new file named 'summary_lines.txt' and write the line count into it.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='dev_summary.txt', mode='l')",
+      "echo(content='10', file_name='summary_lines.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+              },
+              "summary_lines.txt": {
+                "type": "file",
+                "content": "10"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_29",
+    "question": "Create a 'docs' directory, copy 'notes.txt' into it, and display the current directory's disk usage in a human-readable format.",
+    "ground_truth": [
+      "mkdir(dir_name='docs')",
+      "cp(source='notes.txt', destination='docs')",
+      "du(human_readable=True)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "notes.txt": {
+                "type": "file",
+                "content": "Meeting notes from Q1 planning session. Key decisions and action items documented here."
+              },
+              "report.pdf": {
+                "type": "file",
+                "content": "PDF content here"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "project": {
+            "type": "directory",
+            "contents": {
+              "notes.txt": {
+                "type": "file",
+                "content": "Meeting notes from Q1 planning session. Key decisions and action items documented here."
+              },
+              "report.pdf": {
+                "type": "file",
+                "content": "PDF content here"
+              },
+              "docs": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from Q1 planning session. Key decisions and action items documented here."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_30",
+    "question": "Compare the contents of file1.txt and file2.txt in the documents directory, then save the differences in a new file named comparison.txt in the same location.",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "diff(file_name1='file1.txt', file_name2='file2.txt')",
+      "touch(file_name='comparison.txt')",
+      "echo(content='- The quick brown fox jumps over the lazy dog.\\n+ Lorem ipsum dolor sit amet, consectetur adipiscing elit.', file_name='comparison.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "file1.txt": {
+                    "type": "file",
+                    "content": "The quick brown fox jumps over the lazy dog."
+                  },
+                  "file2.txt": {
+                    "type": "file",
+                    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                  },
+                  "file3.txt": {
+                    "type": "file",
+                    "content": "To be or not to be, that is the question."
+                  },
+                  "file4.txt": {
+                    "type": "file",
+                    "content": "All that glitters is not gold."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "file1.txt": {
+                    "type": "file",
+                    "content": "The quick brown fox jumps over the lazy dog."
+                  },
+                  "file2.txt": {
+                    "type": "file",
+                    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                  },
+                  "file3.txt": {
+                    "type": "file",
+                    "content": "To be or not to be, that is the question."
+                  },
+                  "file4.txt": {
+                    "type": "file",
+                    "content": "All that glitters is not gold."
+                  },
+                  "comparison.txt": {
+                    "type": "file",
+                    "content": "- The quick brown fox jumps over the lazy dog.\n+ Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_31",
+    "question": "Create a copy of 'report_final.pdf' as 'report_backup.pdf' and delete the original file. Then count the total number of characters in 'log.txt'.",
+    "ground_truth": [
+      "cp(source='report_final.pdf', destination='report_backup.pdf')",
+      "rm(file_name='report_final.pdf')",
+      "cat(file_name='log.txt')",
+      "wc(file_name='log.txt', mode='c')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "report_final.pdf": {
+                "type": "file",
+                "content": "PDF content placeholder"
+              },
+              "log.txt": {
+                "type": "file",
+                "content": "Error: disk full\\nWarning: temp high\\nInfo: reboot ok"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "log.txt": {
+                "type": "file",
+                "content": "Error: disk full\\nWarning: temp high\\nInfo: reboot ok"
+              },
+              "report_backup.pdf": {
+                "type": "file",
+                "content": "PDF content placeholder"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_32",
+    "question": "Display the last 15 lines of 'sales.log', count its total words, search for lines containing 'ERROR', and then remove the file.",
+    "ground_truth": [
+      "tail(file_name='sales.log', lines=15)",
+      "wc(file_name='sales.log', mode='w')",
+      "grep(pattern='ERROR', file_name='sales.log')",
+      "rm(file_name='sales.log')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "sales.log": {
+                "type": "file",
+                "content": "2024-01-01 10:00:00 INFO Sale 100\n2024-01-01 11:00:00 INFO Sale 200\n2024-01-01 12:00:00 ERROR Invalid discount code\n2024-01-01 13:00:00 INFO Sale 150\n2024-01-01 14:00:00 ERROR Payment declined\n2024-01-01 15:00:00 INFO Sale 300\n2024-01-02 09:00:00 INFO Sale 250\n2024-01-02 10:30:00 INFO Sale 175\n2024-01-02 11:45:00 ERROR Database connection timeout\n2024-01-02 13:15:00 INFO Sale 400\n2024-01-02 14:20:00 ERROR Invalid product ID\n2024-01-02 15:30:00 INFO Sale 325\n2024-01-03 08:00:00 INFO Sale 200\n2024-01-03 09:45:00 INFO Sale 150\n2024-01-03 11:00:00 ERROR Insufficient inventory\n2024-01-03 12:30:00 INFO Sale 275\n2024-01-03 14:00:00 INFO Sale 350\n2024-01-03 15:15:00 ERROR Credit card processing failed\n2024-01-03 16:30:00 INFO Sale 225\nEnd of log"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_33",
+    "question": "Navigate to the 'workspace' directory, create a 'backups' folder, copy 'notes.txt' into it, and display the last three lines of the file.",
+    "ground_truth": [
+      "cd(folder='workspace')",
+      "mkdir(dir_name='backups')",
+      "cp(source='notes.txt', destination='backups')",
+      "tail(file_name='notes.txt', lines=3)"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability"
+                  },
+                  "backups": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_34",
+    "question": "Count the words in 'Annual_Report_2023.docx' within the current directory, save the wordcount in a new file named 'report_word_count.txt' inside the 'shared' directory, then verify the file contents.",
+    "ground_truth": [
+      "wc(file_name='Annual_Report_2023.docx', mode='w')",
+      "cd(folder='shared')",
+      "echo(content='9', file_name='report_word_count.txt')",
+      "cat(file_name='report_word_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "gorilla": {
+            "type": "directory",
+            "contents": {
+              "communal": {
+                "type": "directory",
+                "contents": {
+                  "Annual_Report_2023.docx": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              },
+              "reserve": {
+                "type": "directory",
+                "contents": {}
+              },
+              "shared": {
+                "type": "directory",
+                "contents": {}
+              },
+              "archives": {
+                "type": "directory",
+                "contents": {}
+              },
+              "Annual_Report_2023.docx": {
+                "type": "file",
+                "content": "Company Earning: 2000 Company Expenditure: 500 Company Name: Gorilla"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "gorilla": {
+            "type": "directory",
+            "contents": {
+              "communal": {
+                "type": "directory",
+                "contents": {
+                  "Annual_Report_2023.docx": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              },
+              "reserve": {
+                "type": "directory",
+                "contents": {}
+              },
+              "shared": {
+                "type": "directory",
+                "contents": {
+                  "report_word_count.txt": {
+                    "type": "file",
+                    "content": "9"
+                  }
+                }
+              },
+              "archives": {
+                "type": "directory",
+                "contents": {}
+              },
+              "Annual_Report_2023.docx": {
+                "type": "file",
+                "content": "Company Earning: 2000 Company Expenditure: 500 Company Name: Gorilla"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_35",
+    "question": "In the 'archives' directory, find the first file with 'report' in its name, show its final three lines, then remove that file.",
+    "ground_truth": [
+      "cd(folder='archives')",
+      "find(name='report')",
+      "tail(file_name='report_2023.txt', lines=3)",
+      "rm(file_name='report_2023.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data": {
+            "type": "directory",
+            "contents": {
+              "archives": {
+                "type": "directory",
+                "contents": {
+                  "report_2023.txt": {
+                    "type": "file",
+                    "content": "January: OK\nFebruary: OK\nMarch: Warning\nApril: Error\nMay: Critical\nJune: Resolved"
+                  },
+                  "summary.txt": {
+                    "type": "file",
+                    "content": "Overall status: Good"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "data": {
+            "type": "directory",
+            "contents": {
+              "archives": {
+                "type": "directory",
+                "contents": {
+                  "summary.txt": {
+                    "type": "file",
+                    "content": "Overall status: Good"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_36",
+    "question": "Verify the current directory is 'analytics', count the words in 'metrics.csv', then save that exact word count into a new file 'metrics_wordcount.txt' in the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='metrics.csv', mode='w')",
+      "echo(content='10', file_name='metrics_wordcount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "metrics.csv": {
+                "type": "file",
+                "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "2023_metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "metrics.csv": {
+                "type": "file",
+                "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "2023_metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                  }
+                }
+              },
+              "metrics_wordcount.txt": {
+                "type": "file",
+                "content": "10"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_37",
+    "question": "Navigate from 'Alpha' to 'Alpha/Beta/Gamma', verify 'secret.log' exists by listing contents, append \"Timestamp: 2023-11-14\" to the file, then create a copy in the parent 'Beta' directory.",
+    "ground_truth": [
+      "cd(folder='Beta')",
+      "cd(folder='Gamma')",
+      "ls()",
+      "echo(content='Timestamp: 2023-11-14', file_name='secret.log')",
+      "cp(source='secret.log', destination='..')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Alpha": {
+            "type": "directory",
+            "contents": {
+              "Beta": {
+                "type": "directory",
+                "contents": {
+                  "config.yml": {
+                    "type": "file",
+                    "content": "debug: true\nport: 8080"
+                  },
+                  "Gamma": {
+                    "type": "directory",
+                    "contents": {
+                      "secret.log": {
+                        "type": "file",
+                        "content": "INFO: Service started.\nWARN: Low disk space.\nERROR: Connection timeout."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Alpha": {
+            "type": "directory",
+            "contents": {
+              "Beta": {
+                "type": "directory",
+                "contents": {
+                  "config.yml": {
+                    "type": "file",
+                    "content": "debug: true\nport: 8080"
+                  },
+                  "Gamma": {
+                    "type": "directory",
+                    "contents": {
+                      "secret.log": {
+                        "type": "file",
+                        "content": "Timestamp: 2023-11-14"
+                      },
+                      "..": {
+                        "type": "file",
+                        "content": "Timestamp: 2023-11-14"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_38",
+    "question": "List the current directory contents, ensure an 'Archive' folder exists (creating it if needed) and navigate inside. Create a file named 'notes.txt' containing \"Archived notes\" and display its content for verification.",
+    "ground_truth": [
+      "ls()",
+      "cd(folder='Archive')",
+      "echo(content='Archived notes', file_name='notes.txt')",
+      "cat(file_name='notes.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "current_working_directory": {
+            "type": "directory",
+            "contents": {
+              "temp_docs": {
+                "type": "file",
+                "content": "Temporary documentation placeholder.\n"
+              },
+              "Archive": {
+                "type": "directory",
+                "contents": {
+                  "old_notes.txt": {
+                    "type": "file",
+                    "content": "Old notes from last quarter.\n"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "current_working_directory": {
+            "type": "directory",
+            "contents": {
+              "temp_docs": {
+                "type": "file",
+                "content": "Temporary documentation placeholder.\n"
+              },
+              "Archive": {
+                "type": "directory",
+                "contents": {
+                  "old_notes.txt": {
+                    "type": "file",
+                    "content": "Old notes from last quarter.\n"
+                  },
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Archived notes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_39",
+    "question": "Verify the current directory is 'logs', count the lines in 'system.log', then save the line count in 'log_linecount.txt' within the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='system.log', mode='l')",
+      "echo(content='7', file_name='log_linecount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "system.log": {
+                "type": "file",
+                "content": "2024-01-01 10:00:00 [INFO] System startup initiated\n2024-01-01 10:00:15 [DEBUG] Loading configuration files\n2024-01-01 10:00:30 [INFO] Database connection established\n2024-01-01 10:00:45 [WARN] Low disk space detected\n2024-01-01 10:01:00 [ERROR] Failed to write to log file\n2024-01-01 10:01:15 [INFO] Attempting to rotate logs\n2024-01-01 10:01:30 [INFO] Log rotation completed successfully"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "old.log": {
+                    "type": "file",
+                    "content": "2023-12-31 23:59:00 [INFO] System shutdown\n"
+                  }
+                }
+              }
+            }
+          },
+          "config": {
+            "type": "directory",
+            "contents": {
+              "settings.json": {
+                "type": "file",
+                "content": "{\"port\": 8080, \"debug\": true}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "logs": {
+            "type": "directory",
+            "contents": {
+              "system.log": {
+                "type": "file",
+                "content": "2024-01-01 10:00:00 [INFO] System startup initiated\n2024-01-01 10:00:15 [DEBUG] Loading configuration files\n2024-01-01 10:00:30 [INFO] Database connection established\n2024-01-01 10:00:45 [WARN] Low disk space detected\n2024-01-01 10:01:00 [ERROR] Failed to write to log file\n2024-01-01 10:01:15 [INFO] Attempting to rotate logs\n2024-01-01 10:01:30 [INFO] Log rotation completed successfully"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "old.log": {
+                    "type": "file",
+                    "content": "2023-12-31 23:59:00 [INFO] System shutdown\n"
+                  }
+                }
+              },
+              "log_linecount.txt": {
+                "type": "file",
+                "content": "7"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_40",
+    "question": "Update 'Notes2023.txt' with the text:\n\"Study diligently, practice programming, master algorithms.\"\nThen display the file's content and count the total number of words.",
+    "ground_truth": [
+      "echo(content='Study diligently, practice programming, master algorithms.', file_name='Notes2023.txt')",
+      "cat(file_name='Notes2023.txt')",
+      "wc(file_name='Notes2023.txt', mode='w')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Lectures": {
+            "type": "directory",
+            "contents": {
+              "Notes2023.txt": {
+                "type": "file",
+                "content": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "Lectures": {
+            "type": "directory",
+            "contents": {
+              "Notes2023.txt": {
+                "type": "file",
+                "content": "Study diligently, practice programming, master algorithms."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_41",
+    "question": "Check if the current directory is 'analytics', then count and save the number of lines in 'metrics.csv' to a new file named 'rows_count.txt' in the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='metrics.csv', mode='l')",
+      "echo(content='7', file_name='rows_count.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "metrics.csv": {
+                "type": "file",
+                "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87"
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "metrics.csv": {
+                "type": "file",
+                "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87"
+              },
+              "rows_count.txt": {
+                "type": "file",
+                "content": "7"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_42",
+    "question": "Create a modified copy of 'report.txt' named 'report_copy.txt' in the 'documents' directory with content 'This is a new version', then display the differences between the original and modified files.",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "cp(source='report.txt', destination='report_copy.txt')",
+      "echo(content='This is a new version', file_name='report_copy.txt')",
+      "diff(file_name1='report.txt', file_name2='report_copy.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "report.txt": {
+                    "type": "file",
+                    "content": "Zebra Apple Orange"
+                  },
+                  "summary.txt": {
+                    "type": "file",
+                    "content": "Banana Grape Lemon"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "report.txt": {
+                    "type": "file",
+                    "content": "Zebra Apple Orange"
+                  },
+                  "summary.txt": {
+                    "type": "file",
+                    "content": "Banana Grape Lemon"
+                  },
+                  "report_copy.txt": {
+                    "type": "file",
+                    "content": "This is a new version"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_43",
+    "question": "Perform a comparative review of the files project_analysis.txt and old_project_analysis.txt in the \"workspace\" directory, then save the differences in a new file named diff_report.txt.",
+    "ground_truth": [
+      "cd(folder='workspace')",
+      "diff(file_name1='project_analysis.txt', file_name2='old_project_analysis.txt')",
+      "touch(file_name='diff_report.txt')",
+      "echo(content='- Initial analysis content.\\n+ Old analysis content.', file_name='diff_report.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "project_analysis.txt": {
+                    "type": "file",
+                    "content": "Initial analysis content."
+                  },
+                  "old_project_analysis.txt": {
+                    "type": "file",
+                    "content": "Old analysis content."
+                  },
+                  "project_archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "project_analysis.txt": {
+                    "type": "file",
+                    "content": "Initial analysis content."
+                  },
+                  "old_project_analysis.txt": {
+                    "type": "file",
+                    "content": "Old analysis content."
+                  },
+                  "project_archive": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "diff_report.txt": {
+                    "type": "file",
+                    "content": "- Initial analysis content.\n+ Old analysis content."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_44",
+    "question": "Navigate from '/alex' to '/alex/documents', extract all lines containing \"progress\" from 'project.txt', and append them to '/reports/progress_extract.txt'.",
+    "ground_truth": [
+      "cd(folder='documents')",
+      "grep(file_name='project.txt', pattern='progress')",
+      "cd(folder='reports')",
+      "echo(content='Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion.', file_name='progress_extract.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "project.txt": {
+                    "type": "file",
+                    "content": "Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion."
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "reports": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "documents": {
+                "type": "directory",
+                "contents": {
+                  "project.txt": {
+                    "type": "file",
+                    "content": "Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion."
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "reports": {
+                    "type": "directory",
+                    "contents": {
+                      "progress_extract.txt": {
+                        "type": "file",
+                        "content": "Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_45",
+    "question": "Compare 'final_report.pdf' and 'previous_report.pdf' in the 'document/temp' directory after moving 'previous_report.pdf' from 'document' to 'temp'. Identify any differences between the two reports.",
+    "ground_truth": [
+      "cd(folder='document')",
+      "mv(source='previous_report.pdf', destination='temp')",
+      "cd(folder='temp')",
+      "diff(file_name1='final_report.pdf', file_name2='previous_report.pdf')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "document": {
+                "type": "directory",
+                "contents": {
+                  "previous_report.pdf": {
+                    "type": "file",
+                    "content": "Year203 This is the previous report content with different budget analysis."
+                  },
+                  "temp": {
+                    "type": "directory",
+                    "contents": {
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      }
+                    }
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "document": {
+                "type": "directory",
+                "contents": {
+                  "temp": {
+                    "type": "directory",
+                    "contents": {
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      },
+                      "previous_report.pdf": {
+                        "type": "file",
+                        "content": "Year203 This is the previous report content with different budget analysis."
+                      }
+                    }
+                  }
+                }
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_46",
+    "question": "Go to workspace directory.Then, create a file named 'summary.txt' and write 'Hello' into it. After that, do a quick comparison between this one and 'notes.md' to spot any disparities in information.",
+    "ground_truth": [
+      "cd(folder='workspace')",
+      "touch(file_name='summary.txt')",
+      "echo(content='Hello',file_name='summary.txt')",
+      "diff(file_name1='notes.md',file_name2='summary.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "proposal.docx": {
+                    "type": "file",
+                    "content": "Initial project proposal document content."
+                  },
+                  "notes.md": {
+                    "type": "file",
+                    "content": "Meeting highlights and notes."
+                  },
+                  "Projects": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              },
+              "note.md": {
+                "type": "file",
+                "content": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "proposal.docx": {
+                    "type": "file",
+                    "content": "Initial project proposal document content."
+                  },
+                  "notes.md": {
+                    "type": "file",
+                    "content": "Meeting highlights and notes."
+                  },
+                  "Projects": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "summary.txt": {
+                    "type": "file",
+                    "content": "Hello"
+                  }
+                }
+              },
+              "note.md": {
+                "type": "file",
+                "content": ""
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_47",
+    "question": "List the contents of the 'Drafts' directory, delete 'DylanProject.txt', then remove the empty 'Drafts' directory after returning to its parent folder.",
+    "ground_truth": [
+      "cd(folder='Drafts')",
+      "ls()",
+      "rm(file_name='DylanProject.txt')",
+      "cd(folder='..')",
+      "rmdir(dir_name='Drafts')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "dylan": {
+            "type": "directory",
+            "contents": {
+              "Drafts": {
+                "type": "directory",
+                "contents": {
+                  "DylanProject.txt": {
+                    "type": "file",
+                    "content": "Initial outline of the Dylan project."
+                  }
+                }
+              },
+              "ArchivedProjects": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "dylan": {
+            "type": "directory",
+            "contents": {
+              "ArchivedProjects": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_48",
+    "question": "Create a new file named 'ProjectLog2024.txt' and add the text:\n\"Starting new project log for 2024\"\nThen display the file's content to verify successful creation.",
+    "ground_truth": [
+      "touch(file_name='ProjectLog2024.txt')",
+      "echo(content='Starting new project log for 2024', file_name='ProjectLog2024.txt')",
+      "cat(file_name='ProjectLog2024.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {}
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "workspace": {
+            "type": "directory",
+            "contents": {
+              "ProjectLog2024.txt": {
+                "type": "file",
+                "content": "Starting new project log for 2024"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_49",
+    "question": "Check if the current directory is 'temp', count the lines in 'dev_summary.txt', and save the result in a new file named 'dev_linecount.txt' within the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='dev_summary.txt', mode='l')",
+      "echo(content='10', file_name='dev_linecount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process. \nNo server error occurred during the initial phase. \nHowever, a server error was detected in the final testing phase. \nThe team is working on resolving the server error.\n The server error is expected to be fixed by next week.\n Additional testing will be conducted to ensure no further server errors. \nThe project is on track for completion. \nThe final report will be submitted by the end of the month. \nThe server error has been a major focus. \nThe team is confident in resolving the server error soon."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process. \nNo server error occurred during the initial phase. \nHowever, a server error was detected in the final testing phase. \nThe team is working on resolving the server error.\n The server error is expected to be fixed by next week.\n Additional testing will be conducted to ensure no further server errors. \nThe project is on track for completion. \nThe final report will be submitted by the end of the month. \nThe server error has been a major focus. \nThe team is confident in resolving the server error soon."
+              },
+              "dev_linecount.txt": {
+                "type": "file",
+                "content": "10"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_50",
+    "question": "Go to workspace directory and move one of the 'log.txt' files into a new directory 'archive'.",
+    "ground_truth": [
+      "cd(folder='workspace')",
+      "mv(source='log.txt',destination='archive')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "log.txt": {
+                    "type": "file",
+                    "content": "This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line."
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  ".hidden_file": {
+                    "type": "file",
+                    "content": "This is a hidden file."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "alex": {
+            "type": "directory",
+            "contents": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "log.txt": {
+                        "type": "file",
+                        "content": "This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line."
+                      }
+                    }
+                  },
+                  ".hidden_file": {
+                    "type": "file",
+                    "content": "This is a hidden file."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_51",
+    "question": "Verify the current directory is 'analytics', count the characters in 'metrics.csv', then save that exact character count into a new file 'metrics_charcount.txt' in the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='metrics.csv', mode='c')",
+      "echo(content='120', file_name='metrics_charcount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "metrics.csv": {
+                "type": "file",
+                "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "2023_metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                  },
+                  "2022_metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n8001,7,82\n8002,9,90\n8003,11,87"
+                  }
+                }
+              },
+              "readme.txt": {
+                "type": "file",
+                "content": "This directory contains all historical analytics data. Please do not modify the files directly."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "analytics": {
+            "type": "directory",
+            "contents": {
+              "metrics.csv": {
+                "type": "file",
+                "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+              },
+              "archive": {
+                "type": "directory",
+                "contents": {
+                  "2023_metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                  },
+                  "2022_metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n8001,7,82\n8002,9,90\n8003,11,87"
+                  }
+                }
+              },
+              "readme.txt": {
+                "type": "file",
+                "content": "This directory contains all historical analytics data. Please do not modify the files directly."
+              },
+              "metrics_charcount.txt": {
+                "type": "file",
+                "content": "120"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "file_52",
+    "question": "Verify the current directory is 'temp', count the lines in 'dev_summary.txt', then store the line count in 'dev_linecount.txt' within the same directory.",
+    "ground_truth": [
+      "pwd()",
+      "wc(file_name='dev_summary.txt', mode='l')",
+      "echo(content='10', file_name='dev_linecount.txt')"
+    ],
+    "initial_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process.\nNo server error occurred during the initial phase.\nHowever, a server error was detected in the final testing phase.\nThe team is working on resolving the server error.\nThe server error is expected to be fixed by next week.\nAdditional testing will be conducted to ensure no further server errors.\nThe project is on track for completion.\nThe final report will be submitted by the end of the month.\nThe server error has been a major focus.\nThe team is confident in resolving the server error soon."
+              }
+            }
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "GorillaFileSystem"
+    ],
+    "final_config": {
+      "GorillaFileSystem": {
+        "root": {
+          "temp": {
+            "type": "directory",
+            "contents": {
+              "dev_summary.txt": {
+                "type": "file",
+                "content": "This is a summary of the development process.\nNo server error occurred during the initial phase.\nHowever, a server error was detected in the final testing phase.\nThe team is working on resolving the server error.\nThe server error is expected to be fixed by next week.\nAdditional testing will be conducted to ensure no further server errors.\nThe project is on track for completion.\nThe final report will be submitted by the end of the month.\nThe server error has been a major focus.\nThe team is confident in resolving the server error soon."
+              },
+              "dev_linecount.txt": {
+                "type": "file",
+                "content": "10"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

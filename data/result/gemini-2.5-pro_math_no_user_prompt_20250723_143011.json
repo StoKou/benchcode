@@ -1,0 +1,1198 @@
+[
+  {
+    "id": "MathAPI_12",
+    "question": "Calculate the value of (5 + 7) raised to the power of 2, then divide the result by 3, and finally round the answer to one decimal place.",
+    "ground_truth": [
+      "add(a=5, b=7)",
+      "power(base=12, exponent=2)",
+      "divide(a=144, b=3)",
+      "round_number(number=48, decimal_places=1)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "arithmetic",
+        "precision_level": "high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "What is the result of raising 3 to the power of the base-2 logarithm of 256? Use a precision of 10 for the logarithm calculation.",
+    "ground_truth": [
+      "logarithm(value=256, base=2, precision=10)",
+      "power(base=3, exponent=8.0)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "error_handling": "strict"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A plank is 2 meters long. If you cut off a piece that is 50 centimeters long, what is the remaining length of the plank in meters?",
+    "ground_truth": [
+      "si_unit_conversion(value=50, unit_in=\"cm\", unit_out=\"m\")",
+      "subtract(a=2, b=0.5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "measurement"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "For the list of numbers [10, 20, 30], find their sum. Then, calculate the square root of that sum with a precision of 5. Finally, multiply the result by 2.",
+    "ground_truth": [
+      "sum_values(numbers=[10, 20, 30])",
+      "square_root(number=60, precision=5)",
+      "multiply(a=7.746, b=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "list_input",
+        "calculation_mode": "statistics"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "A product originally priced at $200 is now on sale for $150. What is the percentage decrease in price?",
+    "ground_truth": [
+      "subtract(a=200, b=150)",
+      "percentage(part=50, whole=200)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "finance",
+        "output_format": "percent"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "Find the average of the numbers 10, 15, 20, 25. Then calculate the absolute difference between this average and the number 50.",
+    "ground_truth": [
+      "mean(numbers=[10, 15, 20, 25])",
+      "subtract(a=50, b=20.0)",
+      "absolute_value(number=30.0)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "manual_input",
+        "calculation_mode": "statistics"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "Calculate the total interest earned on a principal of $5000 at an annual interest rate of 4% compounded annually for 3 years.",
+    "ground_truth": [
+      "add(a=1, b=0.04)",
+      "power(base=1.04, exponent=3)",
+      "multiply(a=5000, b=1.124864)",
+      "subtract(a=5624.32, b=5000)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "financial"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "A product's price is $1800. Its competitors' prices are $1200, $1500, $1100, and $1350. By what percentage is our product more expensive than the cheapest competitor, relative to our product's price?",
+    "ground_truth": [
+      "min_value(numbers=[1200, 1500, 1100, 1350])",
+      "subtract(a=1800, b=1100)",
+      "percentage(part=700, whole=1800)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "competitor_pricing_db",
+        "output_format": "percentage"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A car travels 5 miles. How many meters is that? Then, if it travels that distance in 100 seconds, what is its speed in meters per second?",
+    "ground_truth": [
+      "imperial_si_conversion(value=5, unit_in=\"mile\", unit_out=\"meter\")",
+      "divide(a=8046.72, b=100)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision_level": "high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "Find the natural logarithm of the sum of 50 and the square root of 25, with a precision of 5. Use 2.71828 for the base of the natural logarithm.",
+    "ground_truth": [
+      "square_root(number=25, precision=5)",
+      "add(a=50, b=5.0)",
+      "logarithm(value=55.0, base=2.71828, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "logging_level": "debug",
+        "angle_unit": "radians"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "Take the number 10. Multiply it by 5. Add 25 to the result. Then find the square root of that final number with a precision of 3.",
+    "ground_truth": [
+      "multiply(a=10, b=5)",
+      "add(a=50, b=25)",
+      "square_root(number=75, precision=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "sequential"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "Calculate the area of a circle with a radius of 10cm, then convert this area, which is in square centimeters, into square meters.",
+    "ground_truth": [
+      "power(base=10, exponent=2)",
+      "multiply(a=3.14159, b=100)",
+      "si_unit_conversion(value=314.159, unit_in=\"square_centimeter\", unit_out=\"square_meter\")"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "geometry_constants": "pi_approximation"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "An investment of $350 grew to $405. What is the growth percentage?",
+    "ground_truth": [
+      "subtract(a=405, b=350)",
+      "percentage(part=55, whole=350)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "financial"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "Take the number 9, multiply it by 4. Then add 13 to the result. Finally, find the square root of this sum with a precision of 3.",
+    "ground_truth": [
+      "multiply(a=9, b=4)",
+      "add(a=36, b=13)",
+      "square_root(number=49, precision=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "chain_mode": "enabled"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A rectangular garden is 20 meters long and 15 yards wide. Convert the width to meters and then calculate the total area in square meters.",
+    "ground_truth": [
+      "imperial_si_conversion(value=15, unit_in=\"yd\", unit_out=\"m\")",
+      "multiply(a=20, b=13.716)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_type": "area_conversion"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "For the list of prime numbers [2, 3, 5, 7], calculate their sum and their mean. Then, divide the sum by the mean.",
+    "ground_truth": [
+      "sum_values(numbers=[2, 3, 5, 7])",
+      "mean(numbers=[2, 3, 5, 7])",
+      "divide(a=17, b=4.25)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "statistical_analysis",
+        "input_type": "prime_numbers"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "Calculate the base-10 logarithm of 100 with a precision of 3. Then, use this result as the exponent for the base 5.",
+    "ground_truth": [
+      "logarithm(value=100, base=10, precision=3)",
+      "power(base=5, exponent=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision_level": "high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "A project's cost is composed of three parts: $1200, $3500, and $850. The total budget is $6000. What percentage of the budget remains after accounting for the total cost?",
+    "ground_truth": [
+      "sum_values(numbers=[1200, 3500, 850])",
+      "subtract(a=6000, b=5550)",
+      "percentage(part=450, whole=6000)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "budgeting"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "For the data set [10, 12, 15, 17, 21], what is the difference between the maximum value and the mean, and what is this difference as a percentage of the mean?",
+    "ground_truth": [
+      "max_value(numbers=[10, 12, 15, 17, 21])",
+      "mean(numbers=[10, 12, 15, 17, 21])",
+      "subtract(a=21, b=15)",
+      "percentage(part=6, whole=15)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "user_provided_list",
+        "output_format": "percentage"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "Add 17 to 256. Then calculate the log base 3 of the sum with a precision of 5. Finally, raise the result to the power of 2.",
+    "ground_truth": [
+      "add(a=256, b=17)",
+      "logarithm(value=273, base=3, precision=5)",
+      "power(base=5.0999, exponent=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision": "high",
+        "calculation_mode": "scientific"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A recipe requires 2.5 pounds of flour. Convert this amount to kilograms. If the recipe is doubled, how many kilograms of flour are needed? Round the final answer to 3 decimal places.",
+    "ground_truth": [
+      "imperial_si_conversion(value=2.5, unit_in=\"pounds\", unit_out=\"kg\")",
+      "multiply(a=1.13398, b=2)",
+      "round_number(number=2.26796, decimal_places=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "unit_system": "metric_preferred",
+        "rounding_policy": "standard"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "What is the absolute difference between the sum of [3, 6, 9, 12] and the sum of [5, 10, 15, 20]?",
+    "ground_truth": [
+      "sum_values(numbers=[3, 6, 9, 12])",
+      "sum_values(numbers=[5, 10, 15, 20])",
+      "subtract(a=30, b=50)",
+      "absolute_value(number=-20)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "batch_statistics"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "First, calculate the sum of the squares of 7 and 24. Then find the square root of this sum with a precision of 2.",
+    "ground_truth": [
+      "power(base=7, exponent=2)",
+      "power(base=24, exponent=2)",
+      "add(a=49, b=576)",
+      "square_root(number=625, precision=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "geometry",
+        "precision_level": "custom"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "What is the result of dividing the minimum value by the maximum value in the list [2, 5, 10, 20, 50]? Then multiply the result by 100.",
+    "ground_truth": [
+      "min_value(numbers=[2, 5, 10, 20, 50])",
+      "max_value(numbers=[2, 5, 10, 20, 50])",
+      "divide(a=2, b=50)",
+      "multiply(a=0.04, b=100)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "streaming",
+        "mode": "statistical_analysis"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_18",
+    "question": "Calculate 2 to the power of 10. Then, subtract 24 from the result. Finally, find the base-2 logarithm of the new result with a precision of 5.",
+    "ground_truth": [
+      "power(base=2, exponent=10)",
+      "subtract(a=1024, b=24)",
+      "logarithm(value=1000, base=2, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_engine": "Advanced",
+        "error_handling": "strict"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_19",
+    "question": "A container with a volume of 5000 cubic centimeters needs to be converted to cubic meters. After that, find the result of dividing 100 by this new volume.",
+    "ground_truth": [
+      "si_unit_conversion(value=5000, unit_in=\"cm^3\", unit_out=\"m^3\")",
+      "divide(a=100, b=0.005)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "unit_system": "SI",
+        "context": "physics_calculation"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_20",
+    "question": "Subtract 8.7 from the minimum value of the list [10.2, 15.5, 9.8, 22.1]. Then take the absolute value of the result.",
+    "ground_truth": [
+      "min_value(numbers=[10.2, 15.5, 9.8, 22.1])",
+      "subtract(a=9.8, b=8.7)",
+      "absolute_value(number=1.1)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_format": "float",
+        "precision": "2"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "An investment of $5000 increases by 8.5%. A 1.2% fee is then charged on the total amount. What is the final value of the investment after the fee is deducted?",
+    "ground_truth": [
+      "multiply(a=5000, b=0.085)",
+      "add(a=5000, b=425)",
+      "multiply(a=5425, b=0.012)",
+      "subtract(a=5425, b=65.1)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "finance",
+        "currency": "USD"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "An object with a mass of 10 kg is moving at a speed of 36 km/h. What is its kinetic energy in joules (kg*m^2/s^2)? Kinetic energy is calculated as 0.5 * mass * velocity^2.",
+    "ground_truth": [
+      "si_unit_conversion(value=36, unit_in=\"km/h\", unit_out=\"m/s\")",
+      "power(base=10, exponent=2)",
+      "multiply(a=10, b=100)",
+      "multiply(a=0.5, b=1000)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "domain": "physics",
+        "precision_level": "high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "For the dataset [120, 150, 110, 180, 135], what is the percentage that the range (difference between maximum and minimum) represents of the minimum value?",
+    "ground_truth": [
+      "max_value(numbers=[120, 150, 110, 180, 135])",
+      "min_value(numbers=[120, 150, 110, 180, 135])",
+      "subtract(a=180, b=110)",
+      "percentage(part=70, whole=110)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "statistics_mode": "descriptive",
+        "output_format": "percentage"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "What is the area in square centimeters of a circle with a radius of 5 inches? Use 3.14159 for pi and round the final result to 2 decimal places.",
+    "ground_truth": [
+      "imperial_si_conversion(value=5, unit_in=\"inch\", unit_out=\"cm\")",
+      "power(base=12.7, exponent=2)",
+      "multiply(a=3.14159, b=161.29)",
+      "round_number(number=506.7044, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "geometry",
+        "use_constants": "manual_pi"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "Calculate the logarithm with base 2 of the sum of [15.5, 40.5, 8], with a precision of 5.",
+    "ground_truth": [
+      "sum_values(numbers=[15.5, 40.5, 8])",
+      "logarithm(value=64, base=2, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "algebra",
+        "precision_level": "custom"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "A car travels 200 miles. It consumed fuel that cost a total of $40. If the fuel price is $4 per gallon, how many miles per gallon did the car average?",
+    "ground_truth": [
+      "divide(a=40, b=4)",
+      "divide(a=200, b=10)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "context": "vehicle_efficiency",
+        "units": "imperial"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A product costs $150. A discount of 15% is applied. Then, a sales tax of 8% is applied to the discounted price. What is the final price?",
+    "ground_truth": [
+      "multiply(a=150, b=0.15)",
+      "subtract(a=150, b=22.5)",
+      "multiply(a=127.5, b=0.08)",
+      "add(a=127.5, b=10.2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "currency": "USD",
+        "tax_calculation": "post_discount"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "A dataset has a sum of 500 and contains 10 numbers. If a new number, 60, is added, what is the new mean of the dataset, rounded to 3 decimal places?",
+    "ground_truth": [
+      "add(a=500, b=60)",
+      "divide(a=560, b=11)",
+      "round_number(number=50.90909090909091, decimal_places=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "statistical_mode": "incremental_update"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A car travels a distance of 100 kilometers, which is then increased by 20%. What is the new total distance in miles?",
+    "ground_truth": [
+      "multiply(a=100, b=0.20)",
+      "add(a=100, b=20)",
+      "imperial_si_conversion(value=120, unit_in=\"km\", unit_out=\"miles\")"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "conversion_standard": "NIST_SP_811"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "Calculate the base-10 logarithm of 1000, raise the result to the power of 3, and then find the square root of that new result with a precision of 5.",
+    "ground_truth": [
+      "logarithm(value=1000, base=10, precision=5)",
+      "power(base=3.0, exponent=3)",
+      "square_root(number=27.0, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "computation_library": "mpmath",
+        "precision_default": 5
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "What is the result of subtracting the mean of the numbers [5, 10, 15] from their sum?",
+    "ground_truth": [
+      "sum_values(numbers=[5, 10, 15])",
+      "mean(numbers=[5, 10, 15])",
+      "subtract(a=30, b=10)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "batch_statistics"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "A temperature of 100 degrees Celsius is converted to Kelvin. The result is then multiplied by 2. What is the final value?",
+    "ground_truth": [
+      "add(a=100, b=273.15)",
+      "multiply(a=373.15, b=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "temperature_unit": "Celsius",
+        "conversion_target": "Kelvin"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A stock was priced at $150. Its value dropped by 15%, and then the new value increased by 10%. What is the final price of the stock?",
+    "ground_truth": [
+      "multiply(a=150, b=0.15)",
+      "subtract(a=150, b=22.5)",
+      "multiply(a=127.5, b=0.10)",
+      "add(a=127.5, b=12.75)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_context": "finance",
+        "currency": "USD"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "Calculate the 5th term of a geometric sequence where the first term is 5 and the common ratio is 3.",
+    "ground_truth": [
+      "subtract(a=5, b=1)",
+      "power(base=3, exponent=4)",
+      "multiply(a=5, b=81)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "series_type": "geometric",
+        "precision": 5
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A car travels 300 km on 25 liters of fuel, and then another 150 km on 15 liters. Calculate the overall fuel efficiency in km per liter for the entire journey, rounded to one decimal place.",
+    "ground_truth": [
+      "add(a=300, b=150)",
+      "add(a=25, b=15)",
+      "divide(a=450, b=40)",
+      "round_number(number=11.25, decimal_places=1)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision_mode": "high",
+        "output_format": "decimal"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "Calculate the value of log base 2 of 1024, and then calculate the cube of the result.",
+    "ground_truth": [
+      "logarithm(value=1024, base=2, precision=5)",
+      "power(base=10, exponent=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "log_precision": 5,
+        "default_exponent": 3
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "A test score is 85, while the class average (mean) is 75 and the standard deviation is 5. Calculate the z-score, which is (score - mean) / standard deviation.",
+    "ground_truth": [
+      "subtract(a=85, b=75)",
+      "divide(a=10, b=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "statistics_mode": "sample",
+        "output_precision": 2
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "Find the difference between the maximum and minimum values in the list [10, 4, 25, 18, 99], and then find the square root of that difference with a precision of 5.",
+    "ground_truth": [
+      "max_value(numbers=[10, 4, 25, 18, 99])",
+      "min_value(numbers=[10, 4, 25, 18, 99])",
+      "subtract(a=99, b=4)",
+      "square_root(number=95, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "list_input",
+        "sqrt_precision": 5
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_18",
+    "question": "Convert 50 kilograms to grams, and then calculate what percentage that value is of 200,000 grams.",
+    "ground_truth": [
+      "si_unit_conversion(value=50, unit_in='kilogram', unit_out='gram')",
+      "percentage(part=50000, whole=200000)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "conversion_standard": "SI",
+        "percentage_format": "decimal"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "An item costs $120. It is on sale for 15% off. If the sales tax is 5% on the sale price, what is the final cost?",
+    "ground_truth": [
+      "multiply(a=120, b=0.15)",
+      "subtract(a=120, b=18)",
+      "multiply(a=102, b=0.05)",
+      "add(a=102, b=5.1)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "finance"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "A rectangular garden measures 50 yards in length and 30 meters in width. Calculate its area in square meters.",
+    "ground_truth": [
+      "imperial_si_conversion(value=50, unit_in=\"yard\", unit_out=\"meter\")",
+      "multiply(a=45.72, b=30)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision_level": "standard"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "For the dataset [10, 20, 30, 40, 50], what is the result of subtracting the mean from the sum of the values?",
+    "ground_truth": [
+      "sum_values(numbers=[10, 20, 30, 40, 50])",
+      "mean(numbers=[10, 20, 30, 40, 50])",
+      "subtract(a=150, b=30)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "list_input"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "First, find the base-10 logarithm of 1000 with a precision of 5. Then, calculate 2 raised to the power of that result.",
+    "ground_truth": [
+      "logarithm(value=1000, base=10, precision=5)",
+      "power(base=2, exponent=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "algebra"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "A train covers a distance of 200 kilometers in 2.5 hours. What is its average speed in meters per second? Please round the final answer to 2 decimal places.",
+    "ground_truth": [
+      "si_unit_conversion(value=200, unit_in=\"km\", unit_out=\"m\")",
+      "multiply(a=2.5, b=3600)",
+      "divide(a=200000, b=9000)",
+      "round_number(number=22.22222222222222, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "physics"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "A company's stock price increased from $50 to $65. What was the percentage increase in the stock price?",
+    "ground_truth": [
+      "subtract(a=65, b=50)",
+      "percentage(part=15, whole=50)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "output_format": "percentage"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_18",
+    "question": "Find the sum of the minimum and maximum values in the list [10, 5, 25, 40, 15], and then calculate the square root of that sum with a precision of 3.",
+    "ground_truth": [
+      "min_value(numbers=[10, 5, 25, 40, 15])",
+      "max_value(numbers=[10, 5, 25, 40, 15])",
+      "add(a=5, b=40)",
+      "square_root(number=45, precision=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "array_input",
+        "precision_level": "high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_19",
+    "question": "What is the absolute difference between the mean and the standard deviation for the scores: 9, 12, 15, 14, 10?",
+    "ground_truth": [
+      "mean(numbers=[9, 12, 15, 14, 10])",
+      "standard_deviation(numbers=[9, 12, 15, 14, 10])",
+      "subtract(a=12, b=2.28)",
+      "absolute_value(number=-10.28)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "statistics"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A product was priced at $250 and is now on sale for $175. First, find the discount amount. Then, calculate what percentage of the original price is the discount.",
+    "ground_truth": [
+      "subtract(a=250, b=175)",
+      "percentage(part=75, whole=250)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "financial_mode": "retail",
+        "currency": "USD"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "A car travels 150 kilometers. The car's fuel efficiency is 30 miles per gallon. How many gallons of fuel were used? Note that 1 mile is approximately 1.609 kilometers. Round your final answer to two decimal places.",
+    "ground_truth": [
+      "divide(a=150, b=1.609)",
+      "divide(a=93.2256, b=30)",
+      "round_number(number=3.1075, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "conversion_standard": "approximate",
+        "mode": "transport"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "A rectangular garden is 20 feet long and 30 feet wide. Calculate its area in square meters, given that 1 foot is 0.3048 meters. Round the final area to two decimal places.",
+    "ground_truth": [
+      "multiply(a=20, b=30)",
+      "power(base=0.3048, exponent=2)",
+      "multiply(a=600, b=0.09290304)",
+      "round_number(number=55.741824, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "unit_system": "imperial_input_metric_output",
+        "precision": "standard"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "Given the list of numbers: 5, 10, 15, 20, 25. Calculate the difference between the sum of the numbers and their mean.",
+    "ground_truth": [
+      "sum_values(numbers=[5, 10, 15, 20, 25])",
+      "mean(numbers=[5, 10, 15, 20, 25])",
+      "subtract(a=75, b=15)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "direct_input",
+        "statistics_mode": "full_dataset"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "What is the result of taking the base-2 logarithm of 64 and then raising 3 to the power of that result?",
+    "ground_truth": [
+      "logarithm(value=64, base=2, precision=5)",
+      "power(base=3, exponent=6)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "algebraic",
+        "default_precision": 5
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "If you have a principal amount of $1200 with an annual interest rate of 5%, what is the total amount after one year of interest is added?",
+    "ground_truth": [
+      "multiply(a=1200, b=0.05)",
+      "add(a=1200, b=60)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "financial",
+        "interest_type": "simple"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A car travels 200 kilometers and has a fuel efficiency of 10 kilometers per liter. If fuel costs $1.50 per liter, what is the total cost of the trip, rounded to the nearest dollar?",
+    "ground_truth": [
+      "divide(a=200, b=10)",
+      "multiply(a=20.0, b=1.5)",
+      "round_number(number=30.0)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "finance"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "The side of a square is 10 feet long. What is its area in square meters, rounded to two decimal places?",
+    "ground_truth": [
+      "imperial_si_conversion(value=10, unit_in=\"foot\", unit_out=\"meter\")",
+      "power(base=3.048, exponent=2)",
+      "round_number(number=9.290304, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "unit_system": "metric_preferred"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "First, calculate the sum of 512 and 512. Then, calculate the logarithm with base 4 of that sum. Finally, find the square root of the logarithm's result, with a precision of 5.",
+    "ground_truth": [
+      "add(a=512, b=512)",
+      "logarithm(value=1024, base=4, precision=10)",
+      "square_root(number=5.0, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision_level": "high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "For the list of numbers [10, 20, 30, 40, 50], what is the result of subtracting the mean from the maximum value?",
+    "ground_truth": [
+      "max_value(numbers=[10, 20, 30, 40, 50])",
+      "mean(numbers=[10, 20, 30, 40, 50])",
+      "subtract(a=50, b=30)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "list_input",
+        "statistics_mode": "descriptive"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "A company's total revenue is $500,000 and its expenses are $425,000. A new project is expected to increase the profit by 10%. What will be the new total profit?",
+    "ground_truth": [
+      "subtract(a=500000, b=425000)",
+      "multiply(a=75000, b=0.10)",
+      "add(a=75000, b=7500)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "business_analytics",
+        "currency": "USD"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "Subtract 5 from -10. Then, find the absolute value of the difference. Finally, calculate the square root of that absolute value with a precision of 3.",
+    "ground_truth": [
+      "subtract(a=-10, b=5)",
+      "absolute_value(number=-15)",
+      "square_root(number=15, precision=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "integer_arithmetic"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_18",
+    "question": "What is the result of taking the minimum value from the list [25, 10, 5, 30], raising it to the power of 3, and then subtracting 25?",
+    "ground_truth": [
+      "min_value(numbers=[25, 10, 5, 30])",
+      "power(base=5, exponent=3)",
+      "subtract(a=125, b=25)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "source": "list_processing"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_19",
+    "question": "Calculate the total value of two items priced at 19.99 and 29.99. Then calculate 8% sales tax on the total. Finally, what is the total cost including tax, rounded to 2 decimal places?",
+    "ground_truth": [
+      "add(a=19.99, b=29.99)",
+      "multiply(a=49.98, b=0.08)",
+      "add(a=49.98, b=3.9984)",
+      "round_number(number=53.9784, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "context": "retail_calculation"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  }
+]

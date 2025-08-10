@@ -1,0 +1,2437 @@
+[
+  {
+    "id": "TradingBot_145",
+    "question": "I'd like to purchase 25 shares of Nvidia. Please find its symbol and current price, then execute the buy order.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Nvidia')",
+      "get_stock_info(symbol='NVDA')",
+      "place_order(order_type='Buy', symbol='NVDA', price=225.5, amount=25)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 50000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12447,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 225.5,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          }
+        },
+        "watch_list": [
+          "AAPL"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_146",
+    "question": "Could you find the stock symbol for Amazon for me, add it to my watchlist, and then display the updated list?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Amazon')",
+      "add_to_watchlist(stock='AMZN')",
+      "get_watchlist()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12448,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "AMZN": {
+            "price": 3450.12,
+            "percent_change": 0.5,
+            "volume": 4.1,
+            "MA(5)": 3440.0,
+            "MA(20)": 3420.0
+          }
+        },
+        "watch_list": [
+          "GOOG",
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_147",
+    "question": "I need to sell 50 shares of Tesla at $670. First, find its symbol, then place the sell order, and finally, show me my updated account balance.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Tesla')",
+      "place_order(order_type='Sell', symbol='TSLA', price=670.0, amount=50)",
+      "get_account_info()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed"
+          }
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 25000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12449,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          }
+        },
+        "watch_list": [
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_148",
+    "question": "I want to add Alpha Tech to my watchlist and then deposit $500 into my account.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Alpha Tech')",
+      "add_to_watchlist(stock='ALPH')",
+      "fund_account(amount=500.0)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 8500.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12500,
+        "stocks": {
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          }
+        },
+        "watch_list": [
+          "MSFT"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_49",
+    "question": "I'd like to purchase 10 shares of Google. Could you please find its stock symbol and current price to proceed with the buy order?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Google')",
+      "get_stock_info(symbol='GOOG')",
+      "place_order(order_type='Buy', symbol='GOOG', price=2840.34, amount=10)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 30000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "XTC"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_50",
+    "question": "Please find the symbol for Microsoft and add it to my watchlist. Also, find Nvidia's symbol and remove it from the list.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Microsoft')",
+      "add_to_watchlist(stock='MSFT')",
+      "get_symbol_by_name(name='Nvidia')",
+      "remove_stock_from_watchlist(symbol='NVDA')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12447,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "AAPL"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_51",
+    "question": "Could you find the stock symbol for Amazon for me? Then, check its price, and if it's above $3000, please add it to my watchlist.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Amazon')",
+      "get_stock_info(symbol='AMZN')",
+      "add_to_watchlist(stock='AMZN')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 25000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12448,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "AMZN": {
+            "price": 3150.5,
+            "percent_change": 0.5,
+            "volume": 1.8,
+            "MA(5)": 3140.0,
+            "MA(20)": 3120.0
+          }
+        },
+        "watch_list": [
+          "GOOG",
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_148",
+    "question": "I'd like to sell 15 shares of Microsoft stock at the current market price. After placing the order, can you confirm the details?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Microsoft')",
+      "place_order(order_type='Sell', symbol='MSFT', price=310.23, amount=15)",
+      "get_order_details(order_id=5001)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 67890,
+          "balance": 50000.0,
+          "binding_card": 9876543210123456
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 5000,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "MSFT"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_149",
+    "question": "Can you show me what's on my watchlist and then add 'Nvidia' to it?",
+    "ground_truth": [
+      "get_watchlist()",
+      "get_symbol_by_name(name='Nvidia')",
+      "add_to_watchlist(stock='NVDA')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 25000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          }
+        },
+        "watch_list": [
+          "TSLA",
+          "GOOG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_150",
+    "question": "I'd like to identify stocks on my watchlist priced under $250. For any that match, please check if their price has changed by more than 0.3%.",
+    "ground_truth": [
+      "get_watchlist()",
+      "filter_stocks_by_price(stocks=['NVDA', 'GOOG'], min_price=0.0, max_price=250.0)",
+      "notify_price_change(stocks=['NVDA'], threshold=0.3)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "GOOG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_151",
+    "question": "Can you get me the ticker for 'Alpha Tech', see its current price, and then execute a purchase of 20 shares at a price of $1320.50?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Alpha Tech')",
+      "get_stock_info(symbol='ALPH')",
+      "place_order(order_type='Buy', symbol='ALPH', price=1320.5, amount=20)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 54321,
+          "balance": 30000.0,
+          "binding_card": 1122334455667788
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 9000,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_49",
+    "question": "I'd like to sell 20 shares of Zeta Corp and then check the details for my order with ID 12345.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Zeta Corp')",
+      "place_order(order_type='Sell', symbol='ZETA', price=550.0, amount=20)",
+      "get_order_details(order_id=12345)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "GOOG",
+            "price": 2800.0,
+            "num_shares": 5,
+            "status": "Completed"
+          },
+          "order_type": "Buy"
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 25000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12447,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "ZETA": {
+            "price": 550.0,
+            "percent_change": 1.5,
+            "volume": 0.8,
+            "MA(5)": 545.0,
+            "MA(20)": 540.0
+          }
+        },
+        "watch_list": [
+          "TSLA",
+          "ZETA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_50",
+    "question": "Please show me all technology stocks priced between $100 and $500, and then give me the details for Microsoft.",
+    "ground_truth": [
+      "get_available_stocks(sector='Technology')",
+      "filter_stocks_by_price(stocks=['AAPL', 'MSFT', 'NVDA', 'SYNX', 'XTC'], min_price=100.0, max_price=500.0)",
+      "get_stock_info(symbol='MSFT')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 54321,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Closed",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          },
+          "XTC": {
+            "price": 150.75,
+            "percent_change": 0.05,
+            "volume": 1.5,
+            "MA(5)": 150.5,
+            "MA(20)": 150.0
+          }
+        },
+        "watch_list": [
+          "AAPL",
+          "GOOG",
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_51",
+    "question": "I want to buy 10 shares of Amazon. Also, add Neptune Systems to my watchlist.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Amazon')",
+      "place_order(order_type='Buy', symbol='AMZN', price=3305.15, amount=10)",
+      "add_to_watchlist(stock='NEPT')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 67890,
+          "balance": 40000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12500,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "AMZN": {
+            "price": 3305.15,
+            "percent_change": 0.5,
+            "volume": 3.1,
+            "MA(5)": 3300.0,
+            "MA(20)": 3280.0
+          },
+          "NEPT": {
+            "price": 88.34,
+            "percent_change": 0.19,
+            "volume": 0.654,
+            "MA(5)": 88.21,
+            "MA(20)": 88.67
+          }
+        },
+        "watch_list": [
+          "AAPL"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_52",
+    "question": "Find the stock symbol for Alpha Tech, get its current price, and then add it to my watchlist.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Alpha Tech')",
+      "get_stock_info(symbol='ALPH')",
+      "add_to_watchlist(stock='ALPH')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "TSLA",
+            "price": 650.0,
+            "num_shares": 10,
+            "status": "Completed"
+          }
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 12000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12448,
+        "stocks": {
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          }
+        },
+        "watch_list": [
+          "OMEG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_49",
+    "question": "I'd like to purchase 20 shares of Omega Industries. Could you first look up its stock symbol and then proceed with placing the order at its current market price?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Omega Industries')",
+      "get_stock_info(symbol='OMEG')",
+      "place_order(order_type='Buy', symbol='OMEG', price=457.23, amount=20)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed"
+          }
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 20000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12447,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          }
+        },
+        "watch_list": [
+          "GOOG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_50",
+    "question": "I need to sell 5 shares of the company Tesla at a price of $670.00. After that's done, please provide me with my complete order history.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Tesla')",
+      "place_order(order_type='Sell', symbol='TSLA', price=670.0, amount=5)",
+      "get_order_history()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12448": {
+            "symbol": "MSFT",
+            "price": 310.23,
+            "num_shares": 15,
+            "status": "Completed"
+          }
+        },
+        "account_info": {
+          "account_id": 54321,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12448,
+        "stocks": {
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_51",
+    "question": "Please add the stock for Microsoft to my watchlist. Then, let me know if any stocks on my updated list have experienced a price change greater than 0.3%.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Microsoft')",
+      "add_to_watchlist(stock='MSFT')",
+      "get_watchlist()",
+      "notify_price_change(stocks=['NVDA', 'ALPH', 'MSFT'], threshold=0.3)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "ALPH"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_49",
+    "question": "First, find the symbol for 'Alpha Tech', then add it to my watchlist and show me the updated list.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Alpha Tech')",
+      "add_to_watchlist(stock='ALPH')",
+      "get_watchlist()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12450,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          }
+        },
+        "watch_list": [
+          "GOOG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_50",
+    "question": "I'd like to place a sell order for 'Tesla'. Please find its symbol, sell 15 shares at $670, and then confirm the details of this new order.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Tesla')",
+      "place_order(order_type='Sell', symbol='TSLA', price=670.0, amount=15)",
+      "get_order_details(order_id=12447)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed"
+          }
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_51",
+    "question": "Can you provide a list of Technology stocks, then filter for those priced between $100 and $300, and finally add 'Nvidia' to my watchlist?",
+    "ground_truth": [
+      "get_available_stocks(sector='Technology')",
+      "filter_stocks_by_price(stocks=['AAPL', 'GOOG', 'MSFT', 'NVDA', 'ALPH', 'SYNX', 'AMZN'], min_price=100.0, max_price=300.0)",
+      "get_symbol_by_name(name='Nvidia')",
+      "add_to_watchlist(stock='NVDA')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 54321,
+          "balance": 7500.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12500,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "MSFT": {
+            "price": 299.5,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          },
+          "AMZN": {
+            "price": 180.25,
+            "percent_change": 0.15,
+            "volume": 4.1,
+            "MA(5)": 179.0,
+            "MA(20)": 175.5
+          }
+        },
+        "watch_list": [
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_52",
+    "question": "I want to purchase stock in 'Google'. Could you first fetch its symbol, check its latest price, and also my account balance?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Google')",
+      "get_stock_info(symbol='GOOG')",
+      "get_account_info()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 9876,
+          "balance": 25000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 100,
+        "stocks": {
+          "GOOG": {
+            "price": 2900.5,
+            "percent_change": 1.2,
+            "volume": 1.5,
+            "MA(5)": 2890.0,
+            "MA(20)": 2850.0
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_159",
+    "question": "I'd like to buy 20 shares of Microsoft. Once the order is placed, can you fetch the details for that specific order?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Microsoft')",
+      "get_stock_info(symbol='MSFT')",
+      "place_order(order_type='Buy', symbol='MSFT', price=310.23, amount=20)",
+      "get_order_details(order_id=12447)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed"
+          },
+          "order_type": "Buy"
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          },
+          "QUAS": {
+            "price": 725.89,
+            "percent_change": -0.03,
+            "volume": 1.789,
+            "MA(5)": 726.45,
+            "MA(20)": 728.0
+          },
+          "NEPT": {
+            "price": 88.34,
+            "percent_change": 0.19,
+            "volume": 0.654,
+            "MA(5)": 88.21,
+            "MA(20)": 88.67
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          }
+        },
+        "watch_list": [
+          "GOOG",
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_160",
+    "question": "I need to sell 5 shares of Tesla. Afterwards, could you retrieve my transaction history?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Tesla')",
+      "get_stock_info(symbol='TSLA')",
+      "place_order(order_type='Sell', symbol='TSLA', price=667.92, amount=5)",
+      "get_transaction_history()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "GOOG",
+            "price": 2800.0,
+            "num_shares": 2,
+            "status": "Completed"
+          },
+          "order_type": "Buy"
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 5000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          },
+          "QUAS": {
+            "price": 725.89,
+            "percent_change": -0.03,
+            "volume": 1.789,
+            "MA(5)": 726.45,
+            "MA(20)": 728.0
+          },
+          "NEPT": {
+            "price": 88.34,
+            "percent_change": 0.19,
+            "volume": 0.654,
+            "MA(5)": 88.21,
+            "MA(20)": 88.67
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          }
+        },
+        "watch_list": [
+          "GOOG",
+          "MSFT"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_161",
+    "question": "Find me all stocks from my watchlist that are cheaper than $500 and then add Zeta Corp to it.",
+    "ground_truth": [
+      "get_watchlist()",
+      "filter_stocks_by_price(stocks=['OMEG', 'TSLA', 'NEPT'], min_price=0.0, max_price=500.0)",
+      "get_symbol_by_name(name='Zeta Corp')",
+      "add_to_watchlist(stock='ZETA')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed"
+          },
+          "order_type": "Buy"
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          },
+          "QUAS": {
+            "price": 725.89,
+            "percent_change": -0.03,
+            "volume": 1.789,
+            "MA(5)": 726.45,
+            "MA(20)": 728.0
+          },
+          "NEPT": {
+            "price": 88.34,
+            "percent_change": 0.19,
+            "volume": 0.654,
+            "MA(5)": 88.21,
+            "MA(20)": 88.67
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          },
+          "ZETA": {
+            "price": 150.0,
+            "percent_change": 0.05,
+            "volume": 1.5,
+            "MA(5)": 149.5,
+            "MA(20)": 150.2
+          }
+        },
+        "watch_list": [
+          "OMEG",
+          "TSLA",
+          "NEPT"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_105",
+    "question": "I'd like to sell 50 shares of Tesla at $670.00 and then purchase 10 shares of Google at $2840.00.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Tesla')",
+      "get_symbol_by_name(name='Google')",
+      "place_order(order_type='Sell', symbol='TSLA', price=670.0, amount=50)",
+      "place_order(order_type='Buy', symbol='GOOG', price=2840.0, amount=10)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 50000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          },
+          "QUAS": {
+            "price": 725.89,
+            "percent_change": -0.03,
+            "volume": 1.789,
+            "MA(5)": 726.45,
+            "MA(20)": 728.0
+          },
+          "NEPT": {
+            "price": 88.34,
+            "percent_change": 0.19,
+            "volume": 0.654,
+            "MA(5)": 88.21,
+            "MA(20)": 88.67
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          }
+        },
+        "watch_list": [
+          "MSFT",
+          "AAPL"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_106",
+    "question": "Can you check my order history, give me the details of order 12447, and then cancel it?",
+    "ground_truth": [
+      "get_order_history()",
+      "get_order_details(order_id=12447)",
+      "cancel_order(order_id=12447)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed"
+          },
+          "12447": {
+            "symbol": "TSLA",
+            "price": 670.0,
+            "num_shares": 5,
+            "status": "Open"
+          },
+          "order_type": "Buy"
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12447,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          }
+        },
+        "watch_list": [
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_107",
+    "question": "I'd like to check my current account balance, deposit $2,500, and then buy 15 shares of Microsoft.",
+    "ground_truth": [
+      "get_account_info()",
+      "make_transaction(account_id=12345, xact_type='deposit', amount=2500.0)",
+      "get_symbol_by_name(name='Microsoft')",
+      "place_order(order_type='Buy', symbol='MSFT', price=310.23, amount=15)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 1500.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12448,
+        "stocks": {
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_108",
+    "question": "Please find the symbols for 'Alpha Tech' and 'Quasar Ltd.' and add them to my watchlist.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Alpha Tech')",
+      "get_symbol_by_name(name='Quasar Ltd.')",
+      "add_to_watchlist(stock='ALPH')",
+      "add_to_watchlist(stock='QUAS')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 9876.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12500,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "QUAS": {
+            "price": 725.89,
+            "percent_change": -0.03,
+            "volume": 1.789,
+            "MA(5)": 726.45,
+            "MA(20)": 728.0
+          }
+        },
+        "watch_list": [
+          "AAPL"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_109",
+    "question": "From my watchlist, which stocks are priced between $100 and $500? Also, notify me if any have moved more than 0.3%.",
+    "ground_truth": [
+      "get_watchlist()",
+      "filter_stocks_by_price(stocks=['NVDA', 'OMEG'], min_price=100.0, max_price=500.0)",
+      "notify_price_change(stocks=['NVDA', 'OMEG'], threshold=0.3)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 25000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "OMEG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_132",
+    "question": "I'd like to get the latest stock information for Alpha Tech, and then please add it to my watchlist.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Alpha Tech')",
+      "get_stock_info(symbol='ALPH')",
+      "add_to_watchlist(stock='ALPH')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 54321,
+          "balance": 25000.0,
+          "binding_card": 1988765432109876
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12500,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          },
+          "QUAS": {
+            "price": 725.89,
+            "percent_change": -0.03,
+            "volume": 1.789,
+            "MA(5)": 726.45,
+            "MA(20)": 728.0
+          },
+          "NEPT": {
+            "price": 88.34,
+            "percent_change": 0.19,
+            "volume": 0.654,
+            "MA(5)": 88.21,
+            "MA(20)": 88.67
+          },
+          "SYNX": {
+            "price": 345.67,
+            "percent_change": 0.11,
+            "volume": 2.112,
+            "MA(5)": 345.34,
+            "MA(20)": 346.12
+          }
+        },
+        "watch_list": [
+          "GOOG",
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_133",
+    "question": "I want to buy 15 shares of Nvidia. Before executing the trade, please provide me with its current price and my account balance.",
+    "ground_truth": [
+      "get_stock_info(symbol='NVDA')",
+      "get_account_info()",
+      "place_order(order_type='Buy', symbol='NVDA', price=220.34, amount=15)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 15000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          }
+        },
+        "watch_list": [
+          "NVDA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_134",
+    "question": "Can you show me all available technology stocks that are priced between $200 and $700? Also, could you check if any of the stocks on my watchlist have had a significant price change of more than 0.2%?",
+    "ground_truth": [
+      "get_available_stocks(sector='Technology')",
+      "filter_stocks_by_price(stocks=['AAPL', 'GOOG', 'TSLA', 'MSFT', 'NVDA'], min_price=200.0, max_price=700.0)",
+      "get_watchlist()",
+      "notify_price_change(stocks=['NVDA', 'OMEG'], threshold=0.2)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12446,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          },
+          "NVDA": {
+            "price": 220.34,
+            "percent_change": 0.34,
+            "volume": 1.234,
+            "MA(5)": 220.45,
+            "MA(20)": 220.67
+          },
+          "ALPH": {
+            "price": 1320.45,
+            "percent_change": -0.08,
+            "volume": 1.567,
+            "MA(5)": 1321.12,
+            "MA(20)": 1325.78
+          },
+          "OMEG": {
+            "price": 457.23,
+            "percent_change": 0.12,
+            "volume": 2.345,
+            "MA(5)": 456.78,
+            "MA(20)": 458.12
+          }
+        },
+        "watch_list": [
+          "NVDA",
+          "OMEG"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_135",
+    "question": "I'd like to sell 5 shares of Microsoft. After that, please retrieve the details for order ID 12345 and then show my entire order history.",
+    "ground_truth": [
+      "get_symbol_by_name(name='Microsoft')",
+      "place_order(order_type='Sell', symbol='MSFT', price=310.23, amount=5)",
+      "get_order_details(order_id=12345)",
+      "get_order_history()"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "symbol": "AAPL",
+            "price": 210.65,
+            "num_shares": 10,
+            "status": "Completed",
+            "order_type": "Buy"
+          },
+          "12346": {
+            "symbol": "GOOG",
+            "price": 2800.0,
+            "num_shares": 2,
+            "status": "Pending",
+            "order_type": "Buy"
+          }
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 18500.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12347,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_49",
+    "question": "I'd like to purchase some stock in Amazon. Could you first find its stock symbol for me, then add it to my watchlist, and finally tell me its current price?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Amazon')",
+      "add_to_watchlist(stock='AMZN')",
+      "get_stock_info(symbol='AMZN')"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 98765,
+          "balance": 25000.0,
+          "binding_card": 1974202140965534
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12500,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          },
+          "TSLA": {
+            "price": 667.92,
+            "percent_change": -0.12,
+            "volume": 1.654,
+            "MA(5)": 671.15,
+            "MA(20)": 668.2
+          },
+          "AMZN": {
+            "price": 185.25,
+            "percent_change": 0.5,
+            "volume": 3.1,
+            "MA(5)": 184.0,
+            "MA(20)": 182.5
+          }
+        },
+        "watch_list": [
+          "AAPL",
+          "TSLA"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_50",
+    "question": "I'm thinking of selling 5 shares of Microsoft. First, what's my current account balance? And what's the current price of MSFT? If it looks good, proceed with the sale.",
+    "ground_truth": [
+      "get_account_info()",
+      "get_stock_info(symbol='MSFT')",
+      "place_order(order_type='Sell', symbol='MSFT', price=310.23, amount=5)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 12345,
+          "balance": 50000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12447,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "MSFT": {
+            "price": 310.23,
+            "percent_change": 0.09,
+            "volume": 3.234,
+            "MA(5)": 309.88,
+            "MA(20)": 310.11
+          }
+        },
+        "watch_list": [
+          "MSFT"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_51",
+    "question": "Please show me my complete order history, and then provide the specific details for each of those orders.",
+    "ground_truth": [
+      "get_order_history()",
+      "get_order_details(order_id=12345)",
+      "get_order_details(order_id=12346)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {
+          "12345": {
+            "id": 12345,
+            "order_type": "Buy",
+            "symbol": "AAPL",
+            "price": 210.65,
+            "amount": 10,
+            "status": "Completed"
+          },
+          "12346": {
+            "id": 12346,
+            "order_type": "Buy",
+            "symbol": "GOOG",
+            "price": 2800.0,
+            "amount": 2,
+            "status": "Completed"
+          }
+        },
+        "account_info": {
+          "account_id": 12345,
+          "balance": 10000.0,
+          "binding_card": 1974202140965533
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 12347,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "GOOG": {
+            "price": 2840.34,
+            "percent_change": 0.24,
+            "volume": 1.123,
+            "MA(5)": 2835.67,
+            "MA(20)": 2842.15
+          }
+        },
+        "watch_list": [],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  },
+  {
+    "id": "TradingBot_52",
+    "question": "I'd like to buy stock in Zeta Corp. Can you find its symbol, check the price, and then buy 50 shares for me at the current price?",
+    "ground_truth": [
+      "get_symbol_by_name(name='Zeta Corp')",
+      "get_stock_info(symbol='ZETA')",
+      "place_order(order_type='Buy', symbol='ZETA', price=95.5, amount=50)"
+    ],
+    "initial_config": {
+      "TradingBot": {
+        "orders": {},
+        "account_info": {
+          "account_id": 54321,
+          "balance": 20000.0,
+          "binding_card": 1974202140965599
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 13000,
+        "stocks": {
+          "AAPL": {
+            "price": 227.16,
+            "percent_change": 0.17,
+            "volume": 2.552,
+            "MA(5)": 227.11,
+            "MA(20)": 227.09
+          },
+          "ZETA": {
+            "price": 95.5,
+            "percent_change": 1.2,
+            "volume": 0.8,
+            "MA(5)": 95.0,
+            "MA(20)": 94.0
+          }
+        },
+        "watch_list": [
+          "AAPL"
+        ],
+        "transaction_history": []
+      }
+    },
+    "involved_classes": [
+      "TradingBot"
+    ]
+  }
+]

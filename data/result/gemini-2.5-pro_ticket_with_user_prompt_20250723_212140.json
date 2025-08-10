@@ -1,0 +1,2111 @@
+[
+  {
+    "id": "TicketAPI_40",
+    "question": "My username is 'admin_user' and password is 'pass123'. I need to create a high-priority ticket about a 'Login Failure' on the main portal. The description is 'Users cannot log in'. Wait, that's not quite right. Can you please update the description to 'Users are unable to access their accounts on the main portal' and raise the priority to the absolute highest, which is 5? Actually, I just figured it out, it was a network blip. Please resolve the ticket with the note 'Temporary network issue, now resolved.'",
+    "ground_truth": [
+      "ticket_login(username='admin_user', password='pass123')",
+      "create_ticket(title='Login Failure', description='Users cannot log in', priority=4)",
+      "edit_ticket(ticket_id=6, updates={'description': 'Users are unable to access their accounts on the main portal', 'priority': 5})",
+      "resolve_ticket(ticket_id=6, resolution='Temporary network issue, now resolved.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "UI Bug",
+            "description": "The main button is misaligned on the dashboard.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "test_user"
+          },
+          {
+            "id": 2,
+            "title": "Documentation Request",
+            "description": "Need docs for the new billing module.",
+            "status": "Open",
+            "priority": 1,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 5,
+        "current_user": null,
+        "api_version": "v2.1",
+        "system_status": "operational"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_41",
+    "question": "Hi, it's 'jane_doe' here, my password is 'jd_secure'. I need to clean up my old tickets from last quarter. Could you show me all my currently open support tickets? I'm looking for the one about a 'Printer Jam'. Please go ahead and close that one for me; the issue is no longer relevant. The weather today is sunny, by the way, great day to fix things!",
+    "ground_truth": [
+      "ticket_login(username='jane_doe', password='jd_secure')",
+      "get_user_tickets(status='Open')",
+      "close_ticket(ticket_id=4)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 2,
+            "title": "Network slow",
+            "description": "Internet is slow in the east wing.",
+            "status": "Resolved",
+            "priority": 3,
+            "created_by": "jane_doe"
+          },
+          {
+            "id": 4,
+            "title": "Printer Jam",
+            "description": "The office printer is jammed again.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "jane_doe"
+          },
+          {
+            "id": 5,
+            "title": "Access Request",
+            "description": "Need access to the marketing folder.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "john_smith"
+          },
+          {
+            "id": 7,
+            "title": "Software Update",
+            "description": "Requesting new version of design software.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "jane_doe"
+          }
+        ],
+        "ticket_counter": 10,
+        "current_user": null,
+        "maintenance_window": "Sunday 2-4 AM PST"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_42",
+    "question": "My project deadline is next week, so this is quite important. I need to file a support request with the title 'Documentation Error' and description 'The API guide for the payment gateway has a typo on page 12.' Please set it to the lowest priority. My credentials are 'dev_user' and 'devPass_99'. After creating it, could you read the full ticket details back to me to confirm it's correct, and then log me out?",
+    "ground_truth": [
+      "ticket_login(username='dev_user', password='devPass_99')",
+      "create_ticket(title='Documentation Error', description='The API guide for the payment gateway has a typo on page 12.', priority=1)",
+      "get_ticket(ticket_id=16)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 14,
+            "title": "Server Reboot",
+            "description": "Scheduled reboot for main server.",
+            "status": "Closed",
+            "priority": 5,
+            "created_by": "admin_user"
+          }
+        ],
+        "ticket_counter": 15,
+        "current_user": null,
+        "active_plugins": [
+          "auth_plugin",
+          "logging_plugin",
+          "reporting_plugin"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_16",
+    "question": "I need to log into the system with username 'support_agent_007' and password 'BondJames'. Once in, please find all the tickets that are currently 'Open' for me. I've just finished working on ticket #3, so please resolve it with the message 'User issue resolved by clearing cache and cookies. Confirmed working.'. Also, my project manager wants a status update by EOD.",
+    "ground_truth": [
+      "ticket_login(username='support_agent_007', password='BondJames')",
+      "get_user_tickets(status='Open')",
+      "resolve_ticket(ticket_id=3, resolution='User issue resolved by clearing cache and cookies. Confirmed working.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Cannot access shared drive",
+            "description": "User 'testuser' cannot access the network shared drive 'Projects'.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "another_agent"
+          },
+          {
+            "id": 3,
+            "title": "Website login fails",
+            "description": "User reports being unable to log into the main website.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "support_agent_007"
+          },
+          {
+            "id": 5,
+            "title": "Printer not working",
+            "description": "The printer on the 2nd floor is out of toner.",
+            "status": "Resolved",
+            "priority": 2,
+            "created_by": "support_agent_007"
+          }
+        ],
+        "ticket_counter": 5,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "Please use my credentials, username 'pm_jane' and password 'projectMaster!'. I need to submit a new high-priority ticket titled 'Deployment Failure'. Afterwards, I realized I forgot the details. Please update the ticket to add the description: 'The latest build failed to deploy to the staging environment. See logs attached to the email.' I also need to remember to buy milk on my way home today.",
+    "ground_truth": [
+      "ticket_login(username='pm_jane', password='projectMaster!')",
+      "create_ticket(title='Deployment Failure', priority=5)",
+      "edit_ticket(ticket_id=11, updates={'description': 'The latest build failed to deploy to the staging environment. See logs attached to the email.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 10,
+            "title": "Task planning",
+            "description": "Initial project plan details.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "pm_jane"
+          }
+        ],
+        "ticket_counter": 10,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "I need to perform a quick system audit. Please log me in as 'auditor_x' with password 'secure_audit_pass'. First, confirm that the login was successful by checking my login status. Then, retrieve all my tickets, irrespective of their status. Finally, please log me out of the system for security purposes. The weather outside is quite lovely today.",
+    "ground_truth": [
+      "ticket_login(username='auditor_x', password='secure_audit_pass')",
+      "ticket_get_login_status()",
+      "get_user_tickets()",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 8,
+            "title": "Security audit report Q2",
+            "description": "Prepare the quarterly security audit report.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "auditor_x"
+          },
+          {
+            "id": 9,
+            "title": "Review firewall rules",
+            "description": "Check firewall configurations for vulnerabilities.",
+            "status": "Closed",
+            "priority": 4,
+            "created_by": "auditor_x"
+          }
+        ],
+        "ticket_counter": 9,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "Hi, I'm 'designer_dave' and my password is 'creativeD123'. I need to log in and create a new ticket with the title 'UI feedback' and description 'The new logo looks fuzzy on high-resolution screens'. This is not urgent, so set the priority to 2. Also, I noticed ticket #7, about the old landing page, is no longer needed. Please close that one. I have a dentist appointment at 3 PM that I can't miss.",
+    "ground_truth": [
+      "ticket_login(username='designer_dave', password='creativeD123')",
+      "create_ticket(title='UI feedback', description='The new logo looks fuzzy on high-resolution screens', priority=2)",
+      "close_ticket(ticket_id=7)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 7,
+            "title": "Fix alignment on old landing page",
+            "description": "The header is misaligned.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "designer_dave"
+          }
+        ],
+        "ticket_counter": 15,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_20",
+    "question": "Log me in with user 'test_lead' and pass 'quality_first'. I need to get the details for ticket #22 to verify its requirements. Then, based on my testing, I need to update its priority to the highest level, 5, because it's a blocking issue. The office coffee machine is broken again, which is a real tragedy.",
+    "ground_truth": [
+      "ticket_login(username='test_lead', password='quality_first')",
+      "get_ticket(ticket_id=22)",
+      "edit_ticket(ticket_id=22, updates={'priority': 5})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 21,
+            "title": "Write test cases for feature Y",
+            "description": "...",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "another_user"
+          },
+          {
+            "id": 22,
+            "title": "User cannot checkout",
+            "description": "Users are reporting an error when trying to finalize their purchase.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "customer_support"
+          }
+        ],
+        "ticket_counter": 22,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_24",
+    "question": "My username is 'admin', password is 'admin_pass'. The system is acting up again. Please log me in and create a ticket with the title 'System Performance Degradation'. Use 'The main server is responding slowly.' for the description. Actually, can you immediately update that ticket? Change the description to 'The main server is responding slowly, especially the database queries.' and increase its priority to 4. This is critical for our quarterly reports.",
+    "ground_truth": [
+      "ticket_login(username='admin', password='admin_pass')",
+      "create_ticket(title='System Performance Degradation', description='The main server is responding slowly.')",
+      "edit_ticket(ticket_id=1, updates={'description': 'The main server is responding slowly, especially the database queries.', 'priority': 4})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 0,
+        "current_user": null,
+        "server_status": "Degraded"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_25",
+    "question": "Hi there, it's 'jane.doe'. My password is 'Password!123'. I need to log in and check if I have any currently open tickets about a login problem. The weather is quite nice today. If there are no open tickets, please file a new one. The title should be 'UI Bug on Dashboard', priority 2, and the description is 'The chart on the main dashboard is not loading.'",
+    "ground_truth": [
+      "ticket_login(username='jane.doe', password='Password!123')",
+      "get_user_tickets(status='open')",
+      "create_ticket(title='UI Bug on Dashboard', description='The chart on the main dashboard is not loading', priority=2)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Old Issue",
+            "status": "closed",
+            "created_by": "jane.doe",
+            "priority": 1
+          }
+        ],
+        "ticket_counter": 1,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_26",
+    "question": "Log me in as 'support_agent', password 'support_pass_99'. I'm creating a ticket for a user who called. The title is 'Password Reset Request', description 'User forgot their password.', and make it the highest priority, 5. Once it's created, I need you to retrieve the full details of ticket ID 25 to confirm it was logged correctly. After that, just resolve it with the note 'Password has been reset and communicated to the user.' My employee ID is 456, not that it matters.",
+    "ground_truth": [
+      "ticket_login(username='support_agent', password='support_pass_99')",
+      "create_ticket(title='Password Reset Request', description='User forgot their password.', priority=5)",
+      "get_ticket(ticket_id=25)",
+      "resolve_ticket(ticket_id=25, resolution='Password has been reset and communicated to the user.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 10,
+            "title": "Server Maintenance",
+            "status": "open",
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 24,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_27",
+    "question": "I'm 'reviewer' and my password is 'rev_password'. Please log me in. For my end-of-week process, I need to first verify my login status, then pull up a list of all my tickets, no matter the status. After I get the list, please log me out of the system.",
+    "ground_truth": [
+      "ticket_login(username='reviewer', password='rev_password')",
+      "ticket_get_login_status()",
+      "get_user_tickets()",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Completed Task",
+            "status": "closed",
+            "created_by": "reviewer"
+          },
+          {
+            "id": 2,
+            "title": "Pending Task",
+            "status": "open",
+            "created_by": "reviewer"
+          },
+          {
+            "id": 3,
+            "title": "Another User Task",
+            "status": "open",
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 3,
+        "current_user": null,
+        "last_system_check": "2023-10-27T10:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_28",
+    "question": "Log me in with 'tech_support' and 'pass1234'. I need to handle ticket #15. First, show me the ticket details. It's about a 'Network Outage'. Then, please edit its priority to 5 and add to the description: 'Update: All core switches are down.' Finally, close the ticket as it's a duplicate.",
+    "ground_truth": [
+      "ticket_login(username='tech_support', password='pass1234')",
+      "get_ticket(ticket_id=15)",
+      "edit_ticket(ticket_id=15, updates={'priority': 5, 'description': 'Network Outage. Update: All core switches are down.'})",
+      "close_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 15,
+            "title": "Network Outage",
+            "description": "Network Outage.",
+            "status": "open",
+            "created_by": "admin",
+            "priority": 4
+          }
+        ],
+        "ticket_counter": 15,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_35",
+    "question": "I need to update ticket ID 15. The problem with the 'UI bug' has been solved. Please log me in as 'test_user' with password 'test_password', mark the ticket as resolved with the note 'The UI bug has been fixed in the latest patch.', and then close it. The system is currently in maintenance mode, but this should still be possible.",
+    "ground_truth": [
+      "ticket_login(username='test_user', password='test_password')",
+      "resolve_ticket(ticket_id=15, resolution='The UI bug has been fixed in the latest patch.')",
+      "close_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 15,
+            "title": "UI bug",
+            "description": "The button on the main page is not working.",
+            "status": "open",
+            "priority": 2,
+            "created_by": "test_user"
+          },
+          {
+            "id": 16,
+            "title": "Feature request",
+            "description": "Add a dark mode to the application.",
+            "status": "open",
+            "priority": 1,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 16,
+        "current_user": null,
+        "system_announcement": "Scheduled maintenance this Friday at 10 PM."
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_36",
+    "question": "The issue with ticket #42, 'API Rate Limit Exceeded', has escalated. Log me in (user: 'dev_ops', pass: 'P@ssw0rd!'), then increase the ticket's priority to 5. While you're at it, please append the note 'This is now affecting all production services.' to the existing description.",
+    "ground_truth": [
+      "ticket_login(username='dev_ops', password='P@ssw0rd!')",
+      "get_ticket(ticket_id=42)",
+      "edit_ticket(ticket_id=42, updates={'priority': 5, 'description': 'The API service is returning 429 errors. This is now affecting all production services.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 41,
+            "title": "Password Reset",
+            "description": "User 'test' forgot their password.",
+            "status": "resolved",
+            "priority": 3,
+            "created_by": "help_desk"
+          },
+          {
+            "id": 42,
+            "title": "API Rate Limit Exceeded",
+            "description": "The API service is returning 429 errors.",
+            "status": "open",
+            "priority": 4,
+            "created_by": "dev_ops"
+          }
+        ],
+        "ticket_counter": 42,
+        "current_user": null,
+        "server_load": "75%"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_37",
+    "question": "My username is 'analyst1' and password is 'secure_data_pass'. Please log me in and create a new ticket with the title 'Monthly Report Generation Failed' and a priority of 4. The description should be 'The automated script to generate the monthly report failed to execute.' After that, can you list all my open tickets to confirm it was created?",
+    "ground_truth": [
+      "ticket_login(username='analyst1', password='secure_data_pass')",
+      "create_ticket(title='Monthly Report Generation Failed', description='The automated script to generate the monthly report failed to execute.', priority=4)",
+      "get_user_tickets(status='open')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Data export error",
+            "description": "Export to CSV is not working.",
+            "status": "open",
+            "priority": 3,
+            "created_by": "analyst1"
+          }
+        ],
+        "ticket_counter": 101,
+        "current_user": null,
+        "audit_log_enabled": true
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_38",
+    "question": "This is an urgent request. I'm 'sysadmin' with password 'SysAdminPower!'. I need to log a new issue. Title it 'Critical Security Vulnerability' with the highest priority. The description is 'A potential SQL injection vector has been identified in the login form.' Then, log me out immediately for security reasons. There was some unrelated meeting about a 'marketing campaign', but that is not relevant here.",
+    "ground_truth": [
+      "ticket_login(username='sysadmin', password='SysAdminPower!')",
+      "create_ticket(title='Critical Security Vulnerability', description='A potential SQL injection vector has been identified in the login form.', priority=5)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 50,
+        "current_user": null,
+        "upcoming_meetings": [
+          "Marketing Campaign Review",
+          "Q3 Planning"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_16",
+    "question": "Hello, my username is 'data_analyst' and my password is 'password123'. I have an urgent matter regarding our production database. Please create a ticket titled 'Database Performance Degradation' with a priority of 5. The description should be 'Significant slowdown observed on the main production database, impacting all client-facing services.' After creating it, please update the description to add 'The issue started approximately at 14:00 GMT.' and then show me the final ticket details. The finance department is also waiting for a report, but this is more important.",
+    "ground_truth": [
+      "ticket_login(username='data_analyst', password='password123')",
+      "create_ticket(title='Database Performance Degradation', description='Significant slowdown observed on the main production database, impacting all client-facing services.', priority=5)",
+      "edit_ticket(ticket_id=2, updates={'description': 'Significant slowdown observed on the main production database, impacting all client-facing services. The issue started approximately at 14:00 GMT.'})",
+      "get_ticket(ticket_id=2)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Website outage",
+            "description": "The main website is down.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 1,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "Hi, I'm 'support_spec' and my password is 'super_secure'. I think I have some old tickets that need to be cleaned up. Could you list all my currently 'Open' tickets for me? I need to go through them. Oh, from that list, please resolve the ticket with the ID 3. My manager is on vacation and wanted me to handle this before he gets back. For the resolution, just put 'Issue resolved by rebooting the server. No further action needed.'",
+    "ground_truth": [
+      "ticket_login(username='support_spec', password='super_secure')",
+      "get_user_tickets(status='Open')",
+      "resolve_ticket(ticket_id=3, resolution='Issue resolved by rebooting the server. No further action needed.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Cannot access shared drive",
+            "description": "User 'test_user' cannot access the marketing shared drive.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "admin"
+          },
+          {
+            "id": 2,
+            "title": "Printer not working",
+            "description": "The printer on the 2nd floor is out of toner.",
+            "status": "Resolved",
+            "priority": 1,
+            "created_by": "support_spec"
+          },
+          {
+            "id": 3,
+            "title": "Slow network speeds",
+            "description": "Users are reporting slow network speeds in the west wing.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "support_spec"
+          }
+        ],
+        "ticket_counter": 3,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "Can you check if I'm logged in? If so, please create a ticket. My colleague in the design team, Sarah, is having issues with her software license. The ticket title should be 'Software License Expired' with a description 'Sarah's license for Adobe Photoshop has expired unexpectedly. She needs it for the upcoming product launch.' Please set the priority to 4. After creating it, please log me out of the system. I have a meeting to get to in five minutes.",
+    "ground_truth": [
+      "ticket_get_login_status()",
+      "create_ticket(title='Software License Expired', description='Sarah\\'s license for Adobe Photoshop has expired unexpectedly. She needs it for the upcoming product launch.', priority=4)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 0,
+        "current_user": "it_admin"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "Hi, this is 'dev_ops_eng' logging in with password 'devops_rulez'. I need to check something. I vaguely remember creating a ticket about a CI/CD pipeline failure, but I can't find the email confirmation. Could you check all my tickets and see if there's one with the title 'CI/CD Pipeline Failure'? If you can't find it, please create a new one with that title, a description of 'The main branch deployment pipeline is failing at the integration test stage.', and set the priority to 5.",
+    "ground_truth": [
+      "ticket_login(username='dev_ops_eng', password='devops_rulez')",
+      "get_user_tickets()",
+      "create_ticket(title='CI/CD Pipeline Failure', description='The main branch deployment pipeline is failing at the integration test stage.', priority=5)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Staging server maintenance",
+            "description": "Scheduled maintenance for the staging server.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "dev_ops_eng"
+          },
+          {
+            "id": 102,
+            "title": "Update dependencies",
+            "description": "Need to update Node.js dependencies for the user-service.",
+            "status": "Closed",
+            "priority": 3,
+            "created_by": "dev_ops_eng"
+          }
+        ],
+        "ticket_counter": 102,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_20",
+    "question": "I need to log in as 'testuser' with password 'testpass'. Once logged in, please create a new ticket with the title 'System Access Request'. I will provide the description later. After creating it, I've changed my mind, can you just close that same ticket right away? It was created by mistake. My team is having a brainstorming session later today, and I need to prepare for it.",
+    "ground_truth": [
+      "ticket_login(username='testuser', password='testpass')",
+      "create_ticket(title='System Access Request')",
+      "close_ticket(ticket_id=1)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 0,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_16",
+    "question": "Hello, my username is 'data_wizard' and the password is 'password123'. I need to report a critical bug. Please create a ticket titled 'System Crash on Launch' with the description 'The main application crashes immediately upon launch after the latest update. This is blocking all work.'. Set the priority to the highest level, which is 5. Wait, I forgot to mention the OS version. Can you please update the description to include 'The issue is observed on Windows 11'. After that, please list all my open tickets so I can see the new one. Also, my favorite color is blue, and I'm planning a vacation next month.",
+    "ground_truth": [
+      "ticket_login(username='data_wizard', password='password123')",
+      "create_ticket(title='System Crash on Launch', description='The main application crashes immediately upon launch after the latest update. This is blocking all work.', priority=5)",
+      "edit_ticket(ticket_id=101, updates={'description': 'The main application crashes immediately upon launch after the latest update. This is blocking all work. The issue is observed on Windows 11.'})",
+      "get_user_tickets(status='Open')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 100,
+            "title": "Password Reset",
+            "description": "User 'another_user' forgot their password.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 100,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "Hi, I'm 'support_spec' with password 'super_secure'. I need to log two issues that our team just discovered during sprint testing. First, a high-priority ticket (level 4) for 'Database Connection Failure' with the description 'Production database is unreachable.'. Second, a lower priority ticket (level 2) titled 'UI Glitch' about a 'Minor button misalignment on the dashboard.'. By the way, I saw that ticket #5 about the 'Login page slow' issue has been fixed. Can you resolve it with the note 'Cache issue fixed and deployed.'? I just had a coffee, it was great.",
+    "ground_truth": [
+      "ticket_login(username='support_spec', password='super_secure')",
+      "create_ticket(title='Database Connection Failure', description='Production database is unreachable.', priority=4)",
+      "create_ticket(title='UI Glitch', description='Minor button misalignment on the dashboard.', priority=2)",
+      "resolve_ticket(ticket_id=5, resolution='Cache issue fixed and deployed.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 5,
+            "title": "Login page slow",
+            "description": "The login page takes over 10 seconds to load.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "support_spec"
+          },
+          {
+            "id": 6,
+            "title": "Email notification failed",
+            "description": "Users are not receiving email notifications.",
+            "status": "In Progress",
+            "priority": 4,
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 6,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "Please log me in as 'analyst_jane' with password 'jane_doe_456'. I need to check the status of ticket number 25. Oh, it seems my colleague told me the wrong number and I see it doesn't exist. Never mind. Let's create a new one instead. The title is 'Quarterly Report Generation Failed', description is 'The automated system to generate the Q3 quarterly report failed with an error.', and let's set the priority to 3. The weather today is quite sunny. Once that's done, please log me out for security reasons.",
+    "ground_truth": [
+      "ticket_login(username='analyst_jane', password='jane_doe_456')",
+      "get_ticket(ticket_id=25)",
+      "create_ticket(title='Quarterly Report Generation Failed', description='The automated system to generate the Q3 quarterly report failed with an error.', priority=3)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 24,
+            "title": "API Key Expired",
+            "description": "Third-party API key has expired.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "dev_ops"
+          }
+        ],
+        "ticket_counter": 24,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "Login as 'manager_mike', password 'bossman_2024'. I'm reviewing Michael Thompson's workload. For his ticket #2, 'Tire Pressure Issue', please update the description to 'Customer called again, issue is now critical.' and set priority to 5. Then, close his ticket #1, 'Broken Headlight', as it's a duplicate. I have an important meeting at 3 PM about the new project timeline.",
+    "ground_truth": [
+      "ticket_login(username='manager_mike', password='bossman_2024')",
+      "edit_ticket(ticket_id=2, updates={'description': 'Customer called again, issue is now critical.', 'priority': 5})",
+      "close_ticket(ticket_id=1)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Broken Headlight",
+            "description": "Left headlight is not working.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "Michael Thompson"
+          },
+          {
+            "id": 2,
+            "title": "Tire Pressure Issue",
+            "description": "TPMS sensor warning light is on.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "Michael Thompson"
+          }
+        ],
+        "ticket_counter": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_33",
+    "question": "Hello, my credentials are username `admin_user` and password `admin_pass`. I need to report a critical system bug. Please create a ticket titled 'System Crash'. The system crashed unexpectedly during peak hours, and my employee ID is 98765. After creating it, please add the following detail to the description: 'The crash seems to be related to the new database migration.' and raise the priority to the highest level, 5.",
+    "ground_truth": [
+      "ticket_login(username='admin_user', password='admin_pass')",
+      "create_ticket(title='System Crash', description='The system crashed unexpectedly during peak hours.')",
+      "edit_ticket(ticket_id=1, updates={'description': 'The system crashed unexpectedly during peak hours. The crash seems to be related to the new database migration.', 'priority': 5})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 0,
+        "current_user": null,
+        "system_status": "operational",
+        "last_reboot": "2023-10-26T10:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_34",
+    "question": "Hi, it's `sara_d` with password `sara_d_rocks`. I need to log a new ticket for a 'Printer Jam'. Description is 'The printer on the 2nd floor is jammed again.' with priority 2. Also, please resolve my old ticket, ID 25, since the issue was fixed by a simple restart. Use 'Resolved by restarting the device.' as the resolution. I just heard there was a system maintenance last night, FYI.",
+    "ground_truth": [
+      "ticket_login(username='sara_d', password='sara_d_rocks')",
+      "create_ticket(title='Printer Jam', description='The printer on the 2nd floor is jammed again.', priority=2)",
+      "resolve_ticket(ticket_id=25, resolution='Resolved by restarting the device.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 25,
+            "title": "Network Connectivity Issue",
+            "description": "Cannot connect to the shared drive.",
+            "status": "open",
+            "priority": 4,
+            "created_by": "sara_d"
+          }
+        ],
+        "ticket_counter": 25,
+        "current_user": null,
+        "last_maintenance": "2023-10-27T22:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_35",
+    "question": "This is `manager_mike`, password `M!keTheMan`. I need to review my outstanding tasks. Can you please show me all my currently open tickets? The weather is nice today, isn't it? After you get the list, go ahead and close ticket ID 101, the problem is solved.",
+    "ground_truth": [
+      "ticket_login(username='manager_mike', password='M!keTheMan')",
+      "get_user_tickets(status='open')",
+      "close_ticket(ticket_id=101)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Access Request",
+            "description": "Need access to the marketing folder.",
+            "status": "open",
+            "priority": 3,
+            "created_by": "manager_mike"
+          },
+          {
+            "id": 102,
+            "title": "Software Update",
+            "description": "Requesting update for Adobe suite.",
+            "status": "closed",
+            "priority": 2,
+            "created_by": "manager_mike"
+          }
+        ],
+        "ticket_counter": 102,
+        "current_user": null,
+        "user_role": "manager"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_36",
+    "question": "Log me in as `sec_user`, password `!p@ssw0rd$`. I need to submit a high-priority ticket (level 4) for a 'Potential Security Vulnerability'. Describe it as 'Found a potential XSS vulnerability on the main login page.' This is confidential. After creating the ticket, confirm my login status and then immediately log me out.",
+    "ground_truth": [
+      "ticket_login(username='sec_user', password='!p@ssw0rd$')",
+      "create_ticket(title='Potential Security Vulnerability', description='Found a potential XSS vulnerability on the main login page.', priority=4)",
+      "ticket_get_login_status()",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 49,
+            "title": "Old bug",
+            "description": "Minor UI glitch on dashboard.",
+            "status": "resolved",
+            "priority": 1,
+            "created_by": "other_user"
+          }
+        ],
+        "ticket_counter": 50,
+        "current_user": null,
+        "security_protocol_version": "v2.1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_37",
+    "question": "I'm `test_user`, password `password123`. I need to open a support ticket regarding a 'Login Failure' with priority 3. The description is 'Unable to log in to the new portal'. After you create it, fetch the details of ticket number 15 for my reference.",
+    "ground_truth": [
+      "ticket_login(username='test_user', password='password123')",
+      "create_ticket(title='Login Failure', description='Unable to log in to the new portal', priority=3)",
+      "get_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 15,
+            "title": "Data Export Error",
+            "description": "Exporting user data to CSV fails.",
+            "status": "open",
+            "priority": 5,
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 20,
+        "current_user": null,
+        "active_users": [
+          "admin",
+          "guest"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_38",
+    "question": "Hi, please log me in, my user is `jenny`, password `jenny_pwd`. I'd like to see all my tickets, regardless of their status. Once you've done that, please update ticket 88. Change its priority to 4 and update the description to 'The issue is now blocking my work completely.'. My favorite color is blue, by the way.",
+    "ground_truth": [
+      "ticket_login(username='jenny', password='jenny_pwd')",
+      "get_user_tickets()",
+      "edit_ticket(ticket_id=88, updates={'priority': 4, 'description': 'The issue is now blocking my work completely.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 88,
+            "title": "Slow performance",
+            "description": "The application is running slow.",
+            "status": "open",
+            "priority": 2,
+            "created_by": "jenny"
+          },
+          {
+            "id": 89,
+            "title": "Typo in documentation",
+            "description": "Found a typo on the help page.",
+            "status": "resolved",
+            "priority": 1,
+            "created_by": "jenny"
+          }
+        ],
+        "ticket_counter": 90,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_31",
+    "question": "Hi there, I'm trying to manage my support queue. After reviewing my emails, I found more details about ticket #25. I need to log in first, my user is 'support_hero' and my password is 'PassWord@123'. The weather today is sunny, which reminds me I need to update the description of ticket 25 to 'The file server is completely unresponsive, even to pings. All services hosted on it are down.' Afterwards, since we've now migrated to the cloud, please resolve the ticket with the note 'Issue is obsolete due to cloud migration.'.",
+    "ground_truth": [
+      "ticket_login(username='support_hero', password='PassWord@123')",
+      "edit_ticket(ticket_id=25, updates={'description': 'The file server is completely unresponsive, even to pings. All services hosted on it are down.'})",
+      "resolve_ticket(ticket_id=25, resolution='Issue is obsolete due to cloud migration.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 25,
+            "title": "File Server Issue",
+            "description": "Server is slow.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "support_hero"
+          },
+          {
+            "id": 26,
+            "title": "Printer not working",
+            "description": "Cannot print documents.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 26,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_32",
+    "question": "Hello, I need to check on a ticket I filed last week. My login is 'jane_doe', password 'jd_secure_pass'. The ticket ID is 101. It was about a login problem. After checking the details, I want to escalate it. Our project deadline is approaching, and this bug is a major blocker. Please raise the priority to the highest level, which is 5.",
+    "ground_truth": [
+      "ticket_login(username='jane_doe', password='jd_secure_pass')",
+      "get_ticket(ticket_id=101)",
+      "edit_ticket(ticket_id=101, updates={'priority': 5})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 100,
+            "title": "Request for new software",
+            "description": "Please install Adobe Photoshop.",
+            "status": "Resolved",
+            "priority": 1,
+            "created_by": "john_smith"
+          },
+          {
+            "id": 101,
+            "title": "Cannot log into the portal",
+            "description": "Getting a 500 error on the login page.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "jane_doe"
+          }
+        ],
+        "ticket_counter": 101,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_33",
+    "question": "Hi, I need to report two issues. First, please log me in. User: 'alex_ray', Pass: 'alex@work!'. I received a new mouse but the scroll wheel is a bit squeaky, so create a ticket titled 'Squeaky Mouse', description 'New peripheral has a squeaky scroll wheel'. Let's make this low priority, say 1. Oh, and more importantly, our main application database is not responding! This is a critical issue. Create another ticket: title 'CRITICAL: Database Down', description 'The main application database is unreachable since 10 AM.', priority 5. After you've done that, please show me all my open tickets so I can double-check.",
+    "ground_truth": [
+      "ticket_login(username='alex_ray', password='alex@work!')",
+      "create_ticket(title='Squeaky Mouse', description='New peripheral has a squeaky scroll wheel', priority=1)",
+      "create_ticket(title='CRITICAL: Database Down', description='The main application database is unreachable since 10 AM.', priority=5)",
+      "get_user_tickets(status='Open')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 201,
+            "title": "Password Reset",
+            "description": "Forgot my password last month.",
+            "status": "Closed",
+            "priority": 2,
+            "created_by": "alex_ray"
+          },
+          {
+            "id": 202,
+            "title": "VPN access issue",
+            "description": "Cannot connect to VPN from home.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 202,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_34",
+    "question": "I'm doing some housekeeping on my tickets. My username is 'admin_user' and password is 'super_secret_p_word'. I just confirmed with the user that the issue in ticket 44, 'Can't access shared drive', is resolved. So please close ticket 44. The weather is getting cold, so I am going to have a cup of coffee. After closing the ticket, please log me out of the system.",
+    "ground_truth": [
+      "ticket_login(username='admin_user', password='super_secret_p_word')",
+      "close_ticket(ticket_id=44)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 44,
+            "title": "Can't access shared drive",
+            "description": "User 'test_user' cannot access the '\\\\fileserver\\share' drive.",
+            "status": "Resolved",
+            "priority": 3,
+            "created_by": "admin_user"
+          },
+          {
+            "id": 45,
+            "title": "Email Sync Delay",
+            "description": "Emails are taking up to 30 minutes to arrive.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "jane_doe"
+          }
+        ],
+        "ticket_counter": 45,
+        "current_user": null,
+        "system_announcements": [
+          "Scheduled maintenance on Sunday at 2 AM."
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_37",
+    "question": "I need to report a critical system failure. My username is 'sys_admin' and the password is 'admin_pass'. Please create a ticket with the title 'Critical: Database Unresponsive' and a description stating 'The main production database is not responding to queries.'. This is a top priority, so please set it to level 5. After creating the ticket, please verify that a user is logged in, and then log me out of the system. The server room temperature is currently stable at 21 degrees Celsius.",
+    "ground_truth": [
+      "ticket_login(username='sys_admin', password='admin_pass')",
+      "create_ticket(title='Critical: Database Unresponsive', description='The main production database is not responding to queries.', priority=5)",
+      "ticket_get_login_status()",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 42,
+        "current_user": null,
+        "system_alerts": [
+          "Low disk space on backup server."
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_38",
+    "question": "Hi, it's 'data_analyst' again, my password is 'secure_data'. I need to update a ticket I filed earlier, ticket ID 101. The issue has escalated. First, can you pull up the ticket details for me? Then, please change its priority to 4 and update the description to 'Data pipeline job failing consistently for the last 3 hours. Affecting all downstream dashboards.'. This is really hampering our quarterly report generation.",
+    "ground_truth": [
+      "ticket_login(username='data_analyst', password='secure_data')",
+      "get_ticket(ticket_id=101)",
+      "edit_ticket(ticket_id=101, updates={'priority': 4, 'description': 'Data pipeline job failing consistently for the last 3 hours. Affecting all downstream dashboards.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Data Pipeline Error",
+            "description": "Data pipeline job failed once.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "data_analyst"
+          }
+        ],
+        "ticket_counter": 101,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_39",
+    "question": "I'm 'qa_tester', password 'test123'. I think I reported a bug yesterday but I can't find the email confirmation. Could you log me in and list all my open tickets? Oh, it seems I haven't reported it yet. Okay, please create a new ticket then. Title: 'Login Button Unresponsive on Mobile', Description: 'The login button on the mobile version of the site does not work on Safari.', Priority: 3.",
+    "ground_truth": [
+      "ticket_login(username='qa_tester', password='test123')",
+      "get_user_tickets(status='Open')",
+      "create_ticket(title='Login Button Unresponsive on Mobile', description='The login button on the mobile version of the site does not work on Safari.', priority=3)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 201,
+            "title": "API Latency",
+            "description": "API response times are slow.",
+            "status": "Resolved",
+            "priority": 4,
+            "created_by": "qa_tester"
+          }
+        ],
+        "ticket_counter": 201,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_40",
+    "question": "Hello, my user is 'support_lead' and my password is 'lead_pass'. I've been informed that ticket #305, regarding a network outage, has been fixed by the provider. I need you to first update the ticket description to 'The network provider has confirmed the issue is resolved on their end.' and then resolve the ticket with the final note 'Resolved by external network provider.'. It's important to document these steps for our records.",
+    "ground_truth": [
+      "ticket_login(username='support_lead', password='lead_pass')",
+      "edit_ticket(ticket_id=305, updates={'description': 'The network provider has confirmed the issue is resolved on their end.'})",
+      "resolve_ticket(ticket_id=305, resolution='Resolved by external network provider.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 305,
+            "title": "Network Outage in Branch Office",
+            "description": "The branch office has lost internet connectivity.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "branch_manager"
+          }
+        ],
+        "ticket_counter": 305,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_41",
+    "question": "Log me in as 'dev_user' with password 'dev_password'. I need to close an old ticket, ID 410, that is no longer relevant. After closing it, check all my remaining tickets. Also, my lunch order is a sandwich, which is completely irrelevant here.",
+    "ground_truth": [
+      "ticket_login(username='dev_user', password='dev_password')",
+      "close_ticket(ticket_id=410)",
+      "get_user_tickets()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 410,
+            "title": "Feature Request: Dark Mode",
+            "description": "Request to add a dark mode theme.",
+            "status": "Open",
+            "priority": 1,
+            "created_by": "dev_user"
+          },
+          {
+            "id": 411,
+            "title": "Typo in Documentation",
+            "description": "Found a typo on the main page.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "dev_user"
+          }
+        ],
+        "ticket_counter": 411,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_16",
+    "question": "Hello, my username is 'data_analyst_dave' and my password is 'secure_data_123'. I've encountered a persistent issue with the reporting module. Could you please create a support ticket with the title 'Reporting Module Failure' and describe the problem as 'The reporting module hangs indefinitely when generating quarterly sales figures.'? Please set the priority to 4. Oh, on second thought, this is holding up the entire department's review. Please immediately update the priority to 5. After you've done that, can you fetch the ticket details so I can confirm the change? By the way, the current stock price for our company is irrelevant, but I just thought I'd mention it.",
+    "ground_truth": [
+      "ticket_login(username='data_analyst_dave', password='secure_data_123')",
+      "create_ticket(title='Reporting Module Failure', description='The reporting module hangs indefinitely when generating quarterly sales figures.', priority=4)",
+      "edit_ticket(ticket_id=2, updates={'priority': 5})",
+      "get_ticket(ticket_id=2)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Existing Issue",
+            "description": "A pre-existing ticket from another user.",
+            "priority": 2,
+            "status": "Open",
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 1,
+        "current_user": null,
+        "system_status": "All systems operational."
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "Hi there, I need to log in, my user is 'support_sue' and my password is 'pass1234'. I'm trying to deal with a ticket about a 'Firewall Configuration Error', ID 35. The user reported they couldn't access external sites. The issue is now fixed. Can you first update the ticket description to 'Firewall rules updated and verified by the network team. All services are back online.' and then resolve the ticket with the resolution 'Completed'? I also need to order a new mouse, but I guess that's a different department.",
+    "ground_truth": [
+      "ticket_login(username='support_sue', password='pass1234')",
+      "edit_ticket(ticket_id=35, updates={'description': 'Firewall rules updated and verified by the network team. All services are back online.'})",
+      "resolve_ticket(ticket_id=35, resolution='Completed')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 35,
+            "title": "Firewall Configuration Error",
+            "description": "User cannot access external websites.",
+            "priority": 4,
+            "status": "Open",
+            "created_by": "user_jane"
+          }
+        ],
+        "ticket_counter": 35,
+        "current_user": null,
+        "last_login_attempt": "2023-10-27T10:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "I'm 'admin_andy', password 'admin_pass'. I'm doing some cleanup. First, can you show me all tickets created by 'user_john' that are marked as 'Resolved'? Okay, from that list, I want to formally close ticket ID 7. It's about a 'UI Glitch'. The weather forecast says rain tomorrow, so I'm trying to get this done today.",
+    "ground_truth": [
+      "ticket_login(username='admin_andy', password='admin_pass')",
+      "get_user_tickets(status='Resolved')",
+      "close_ticket(ticket_id=7)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 7,
+            "title": "UI Glitch",
+            "description": "The main button is misaligned on the dashboard.",
+            "priority": 2,
+            "status": "Resolved",
+            "created_by": "user_john"
+          },
+          {
+            "id": 8,
+            "title": "Login Issue",
+            "description": "Cannot log in with valid credentials.",
+            "priority": 5,
+            "status": "Open",
+            "created_by": "user_john"
+          }
+        ],
+        "ticket_counter": 8,
+        "current_user": null,
+        "api_version": "v2.1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "My credentials are 'qa_tester', 'test_pw_99'. I found a bug. Please create a ticket: title 'Performance Degradation', description 'The application slows down after 30 minutes of continuous use.'. Set its priority to 3. Actually, scratch that description. Can you change it to 'Application performance degrades significantly after 30 minutes of use, memory leak suspected.'? After that, I need to log out. My son's piano recital is tonight, so I need to leave soon.",
+    "ground_truth": [
+      "ticket_login(username='qa_tester', password='test_pw_99')",
+      "create_ticket(title='Performance Degradation', description='The application slows down after 30 minutes of continuous use.', priority=3)",
+      "edit_ticket(ticket_id=1, updates={'description': 'Application performance degrades significantly after 30 minutes of use, memory leak suspected.'})",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 0,
+        "current_user": null,
+        "active_sessions": 5
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "Hi there, I need to report a critical system outage. My username is 'support_agent' and the password is 'pa$$w0rd'. Please create a ticket titled 'Critical: Mainframe Offline' with the description 'The primary mainframe server is not responding to pings.'. After you create it, please immediately escalate the priority to 5 and add 'All services are impacted.' to the description.",
+    "ground_truth": [
+      "ticket_login(username='support_agent', password='pa$$w0rd')",
+      "create_ticket(title='Critical: Mainframe Offline', description='The primary mainframe server is not responding to pings.')",
+      "edit_ticket(ticket_id=3, updates={'priority': 5, 'description': 'The primary mainframe server is not responding to pings. All services are impacted.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Password Reset",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "jdoe"
+          },
+          {
+            "id": 2,
+            "title": "Cannot print",
+            "status": "Resolved",
+            "priority": 1,
+            "created_by": "asmith"
+          }
+        ],
+        "ticket_counter": 2,
+        "current_user": null,
+        "users": {
+          "support_agent": "pa$$w0rd",
+          "jdoe": "pass1",
+          "asmith": "pass2"
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "I'm 'admin_user' with password 'admin_pass'. I'm following up on a client's request from last Tuesday. I need to see all my currently open tickets. After reviewing them, please resolve ticket ID 4, which is about a billing discrepancy. The resolution message should be: 'Billing cycle corrected. The updated invoice has been sent to the client's registered email address.' This is a final confirmation of the resolution.",
+    "ground_truth": [
+      "ticket_login(username='admin_user', password='admin_pass')",
+      "get_user_tickets(status='Open')",
+      "resolve_ticket(ticket_id=4, resolution='Billing cycle corrected. The updated invoice has been sent to the client\\'s registered email address.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Feature Request",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "jdoe"
+          },
+          {
+            "id": 4,
+            "title": "Billing Discrepancy",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "admin_user"
+          },
+          {
+            "id": 5,
+            "title": "Login Issue",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "admin_user"
+          }
+        ],
+        "ticket_counter": 5,
+        "current_user": null,
+        "users": {
+          "admin_user": "admin_pass",
+          "jdoe": "pass1"
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "My credentials are user 'jane.d' and password 'jd_secure!'. I need to update a ticket I filed. First, please retrieve the details for ticket ID 101 to confirm it's the right one about the 'UI Glitch on Dashboard'. Then, change its description to 'The UI glitch on the dashboard is preventing new widgets from being added.' and increase its priority to 4. I need to log off after you are done, as I am leaving the office for the day. This is an important update.",
+    "ground_truth": [
+      "ticket_login(username='jane.d', password='jd_secure!')",
+      "get_ticket(ticket_id=101)",
+      "edit_ticket(ticket_id=101, updates={'description': 'The UI glitch on the dashboard is preventing new widgets from being added.', 'priority': 4})",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 100,
+            "title": "Performance Degradation",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "ops_team"
+          },
+          {
+            "id": 101,
+            "title": "UI Glitch on Dashboard",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "jane.d",
+            "description": "UI is acting weird."
+          }
+        ],
+        "ticket_counter": 101,
+        "current_user": null,
+        "users": {
+          "jane.d": "jd_secure!",
+          "ops_team": "opspass"
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_20",
+    "question": "Please log me in as 'testuser1' with password 'testpass'. I need to create a new ticket about a 'Documentation Error' with description 'The API guide for the payment gateway is outdated.'. Then, I realized I already reported this. Please just close the newly created ticket right away. Sorry for the confusion; my project manager just confirmed the old ticket number.",
+    "ground_truth": [
+      "ticket_login(username='testuser1', password='testpass')",
+      "create_ticket(title='Documentation Error', description='The API guide for the payment gateway is outdated.')",
+      "close_ticket(ticket_id=51)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 49,
+            "title": "Server Access",
+            "status": "Resolved",
+            "priority": 3,
+            "created_by": "otheruser"
+          },
+          {
+            "id": 50,
+            "title": "Documentation Error",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "testuser1"
+          }
+        ],
+        "ticket_counter": 50,
+        "current_user": null,
+        "users": {
+          "testuser1": "testpass",
+          "otheruser": "otherpass"
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_16",
+    "question": "Good morning. I've just come from a very long project meeting and noticed the weather is terrible. Anyway, I need to update ticket number 42 regarding the 'Server Performance Degradation'. Please add the following information to its description: 'The issue is most prominent during peak hours, between 2 PM and 4 PM UTC.' Also, please increase its priority to 4. My username is 'system_admin' and the password is 'admin_pass!'. Once done, please log me out of the system.",
+    "ground_truth": [
+      "ticket_login(username='system_admin', password='admin_pass!')",
+      "edit_ticket(ticket_id=42, updates={'description': 'The issue is most prominent during peak hours, between 2 PM and 4 PM UTC.', 'priority': 4})",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 42,
+            "title": "Server Performance Degradation",
+            "description": "Investigating slow server response times.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "another_user"
+          },
+          {
+            "id": 43,
+            "title": "UI Bug",
+            "description": "Button not working on login page.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "qa_tester"
+          }
+        ],
+        "ticket_counter": 44,
+        "current_user": null,
+        "system_status": "Operational"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "Hi there, I'm an IT agent, username 'support_pro', password 'SupPr0!pa55'. It's been a busy Monday. I need to process ticket ID 15, which concerns a 'Login Failure for New User'. The issue is now fixed. Can you please update the ticket with the resolution 'Patched the authentication service and verified the fix with the user.' and then close the ticket? It's important to get this off my active queue.",
+    "ground_truth": [
+      "ticket_login(username='support_pro', password='SupPr0!pa55')",
+      "resolve_ticket(ticket_id=15, resolution='Patched the authentication service and verified the fix with the user.')",
+      "close_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 14,
+            "title": "Email Sync Issue",
+            "description": "Emails not syncing on mobile.",
+            "status": "In Progress",
+            "priority": 3,
+            "created_by": "user_b"
+          },
+          {
+            "id": 15,
+            "title": "Login Failure for New User",
+            "description": "New user cannot log in.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "user_c"
+          }
+        ],
+        "ticket_counter": 16,
+        "current_user": null,
+        "useless_config_key": "some_value"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "I'm having a really bad day, my coffee spilled and now the main application's dashboard is completely broken. Before I create a new ticket, could you check if I have any other tickets that are currently open? My login is 'frustrated_user' and my password is 'bad_day_123'. After checking, please create a new high-priority (level 5) ticket titled 'Dashboard Broken' with the description 'The main application dashboard is not rendering any widgets.'.",
+    "ground_truth": [
+      "ticket_login(username='frustrated_user', password='bad_day_123')",
+      "get_user_tickets(status='Open')",
+      "create_ticket(title='Dashboard Broken', description='The main application dashboard is not rendering any widgets.', priority=5)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Old bug",
+            "description": "An old resolved issue.",
+            "status": "Closed",
+            "priority": 1,
+            "created_by": "frustrated_user"
+          },
+          {
+            "id": 102,
+            "title": "Another teams ticket",
+            "description": "Some other issue.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "other_guy"
+          }
+        ],
+        "ticket_counter": 103,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "My credentials are 'data_analyst' and 'd@t@an@lyst'. A critical data pipeline has failed. I need to report this immediately. Please create a new ticket with the title 'Critical Pipeline Failure' and a description 'ETL job for sales data failed at 3:00 AM'. Set the priority to 5. After you create it, I need you to retrieve the ticket details to make sure it's logged correctly in the system before I notify my manager. The report for the Q3 earnings depends on this.",
+    "ground_truth": [
+      "ticket_login(username='data_analyst', password='d@t@an@lyst')",
+      "create_ticket(title='Critical Pipeline Failure', description='ETL job for sales data failed at 3:00 AM', priority=5)",
+      "get_ticket(ticket_id=21)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 20,
+            "title": "Minor DB index issue",
+            "description": "Investigate index performance",
+            "status": "Open",
+            "priority": 1,
+            "created_by": "db_admin"
+          }
+        ],
+        "ticket_counter": 20,
+        "current_user": null,
+        "audit_log_enabled": true
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_16",
+    "question": "My name is 'support_agent', and I use the password 'agent_pass'. I need to start my shift. First, show me all the 'Open' tickets assigned to me. I see that the finance team meeting has been rescheduled for 3 PM. Okay, after reviewing the list, please resolve ticket number 5 with the note 'Patched in version 2.1' and close ticket number 7 as it's a duplicate of another one. I need to get this done before my coffee break.",
+    "ground_truth": [
+      "ticket_login(username='support_agent', password='agent_pass')",
+      "get_user_tickets(status='Open')",
+      "resolve_ticket(ticket_id=5, resolution='Patched in version 2.1')",
+      "close_ticket(ticket_id=7)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 5,
+            "title": "Login Button Not Working",
+            "description": "Users cannot log in via the main page.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "support_agent"
+          },
+          {
+            "id": 6,
+            "title": "Slow API Response",
+            "description": "The analytics API is responding slowly.",
+            "status": "In Progress",
+            "priority": 3,
+            "created_by": "support_agent"
+          },
+          {
+            "id": 7,
+            "title": "Cannot Access Login Page",
+            "description": "The login page is throwing a 404 error.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "support_agent"
+          }
+        ],
+        "ticket_counter": 7,
+        "current_user": null,
+        "system_version": "v2.0.1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_17",
+    "question": "I'm 'bug_hunter' and my password is 'strong_password!'. I've found a visual bug. After logging in, create a ticket titled 'UI glitch on dashboard'. The description should be 'The main chart on the dashboard is not rendering correctly on Firefox'. The project deadline is next week, so after creating it, please immediately edit the ticket to set the priority to the highest level, which is 5.",
+    "ground_truth": [
+      "ticket_login(username='bug_hunter', password='strong_password!')",
+      "create_ticket(title='UI glitch on dashboard', description='The main chart on the dashboard is not rendering correctly on Firefox.')",
+      "edit_ticket(ticket_id=3, updates={'priority': 5})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Existing issue",
+            "description": "An old ticket.",
+            "status": "Closed",
+            "priority": 1,
+            "created_by": "another_user"
+          },
+          {
+            "id": 2,
+            "title": "Database connection error",
+            "description": "The server can't connect to the database.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 2,
+        "current_user": null,
+        "server_location": "us-east-1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_18",
+    "question": "This is 'manager_x', password 'manager_pass'. We have a major incident. The entire payment processing system is down. I need to log in and file a critical ticket right away. The title should be 'Critical System Outage' and the description 'Payment processing is failing for all customers. Immediate investigation required.'. Set priority to 5. After you've done that, fetch the ticket's details so I can confirm it was logged correctly and get the ID. The system is currently running on version 4.2.1, but that's not important right now.",
+    "ground_truth": [
+      "ticket_login(username='manager_x', password='manager_pass')",
+      "create_ticket(title='Critical System Outage', description='Payment processing is failing for all customers. Immediate investigation required.', priority=5)",
+      "get_ticket(ticket_id=11)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 10,
+        "current_user": null,
+        "active_users": [
+          "user1",
+          "user2"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_19",
+    "question": "Hi, I'm 'DataWizard', password 'password123'. I need to report a data pipeline failure from the Analytics department. Please log me in, then create a priority 4 ticket titled 'Data pipeline failure' with the description 'The ETL_nightly_run job failed at 3 AM.'. For security reasons, please log me out immediately after the ticket is created. I've been told our data center is undergoing maintenance next month, by the way.",
+    "ground_truth": [
+      "ticket_login(username='DataWizard', password='password123')",
+      "create_ticket(title='Data pipeline failure', description='The ETL_nightly_run job failed at 3 AM.', priority=4)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Sample Ticket",
+            "description": "This is a pre-existing ticket.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "test_user"
+          }
+        ],
+        "ticket_counter": 1,
+        "current_user": null,
+        "last_maintenance_date": "2023-10-15"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_32",
+    "question": "Hi there, I need to update a ticket. My account details are username 'alex', password 'password123'. The ticket in question is ID 42. Please update its description to 'The login button is now completely unresponsive after the new UI push.' and also escalate its priority to the highest level, 5. After that, please resolve the ticket with the note 'Frontend team pushed a hotfix.' Our company is also planning a migration to a new cloud provider next month, so there's a lot going on.",
+    "ground_truth": [
+      "ticket_login(username='alex', password='password123')",
+      "edit_ticket(ticket_id=42, updates={'description': 'The login button is now completely unresponsive after the new UI push.', 'priority': 5})",
+      "resolve_ticket(ticket_id=42, resolution='Frontend team pushed a hotfix.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 42,
+            "created_by": "alex",
+            "title": "Login Issue",
+            "description": "Can't log in sometimes.",
+            "status": "open",
+            "priority": 2
+          },
+          {
+            "id": 43,
+            "created_by": "other_user",
+            "title": "Database connection error",
+            "description": "Cannot connect to the main DB.",
+            "status": "open",
+            "priority": 4
+          }
+        ],
+        "ticket_counter": 43,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_33",
+    "question": "I think my session might have expired. My username is 'support_specialist' and my password is 'HelpDesk!2024'. Can you log me in and then raise a new high-priority ticket? The title should be 'API Latency Spike', the priority should be 4, and the description 'The get_user endpoint is experiencing high latency since the last deployment.' After creating it, can you fetch a list of all my tickets that are currently 'open'?",
+    "ground_truth": [
+      "ticket_login(username='support_specialist', password='HelpDesk!2024')",
+      "create_ticket(title='API Latency Spike', description='The get_user endpoint is experiencing high latency since the last deployment.', priority=4)",
+      "get_user_tickets(status='open')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "created_by": "support_specialist",
+            "title": "Old printer issue",
+            "description": "The printer on the 3rd floor is out of toner.",
+            "status": "resolved",
+            "priority": 1
+          },
+          {
+            "id": 102,
+            "created_by": "support_specialist",
+            "title": "VPN access request",
+            "description": "Need VPN access for a new contractor.",
+            "status": "open",
+            "priority": 3
+          }
+        ],
+        "ticket_counter": 102,
+        "current_user": "some_other_user"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_34",
+    "question": "I'm in a hurry for a meeting. Log me in, user: 'jane_doe', pass: 'jd_pass_99'. I need to create a ticket with the title 'Testing System' and a description 'Please ignore this ticket'. Ah, shoot, I wasn't supposed to do that. Can you please close the ticket that was just created, it should be number 15. Finally, log me out to keep my session secure. Thank you!",
+    "ground_truth": [
+      "ticket_login(username='jane_doe', password='jd_pass_99')",
+      "create_ticket(title='Testing System', description='Please ignore this ticket')",
+      "close_ticket(ticket_id=15)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 14,
+            "created_by": "another_user",
+            "title": "Email server sync",
+            "description": "Emails are not syncing on mobile.",
+            "status": "open",
+            "priority": 3
+          }
+        ],
+        "ticket_counter": 14,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_29",
+    "question": "My username is 'jane_doe' and password is 'password123'. I need to submit a ticket about a critical 'Network Outage' where 'The main office network is down'. Please set the priority to 3 for now. Wait, I just got an update. It's much more serious. After creating it, can you please immediately update the priority to 5 and add 'All services are affected.' to the description? The weather today is sunny, by the way, which is irrelevant but I thought I'd mention it.",
+    "ground_truth": [
+      "ticket_login(username='jane_doe', password='password123')",
+      "create_ticket(title='Network Outage', description='The main office network is down.', priority=3)",
+      "edit_ticket(ticket_id=101, updates={'priority': 5, 'description': 'The main office network is down. All services are affected.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 99,
+            "title": "Test ticket",
+            "description": "This is a pre-existing test ticket.",
+            "status": "Open",
+            "priority": 1,
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 100,
+        "current_user": null,
+        "system_status": "All systems operational",
+        "last_maintenance": "2023-10-26"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_30",
+    "question": "Hi, this is 'john_smith' with password 'js_pass'. I filed a ticket earlier about my keyboard not working. It's an open issue. I figured it out myself, it was just unplugged. Can you find my open ticket and mark it as resolved? The resolution message should be 'User resolved the issue. It was unplugged.' For my records, I know I also have a closed ticket about a monitor, but just focus on the open one. My employee ID is 55, if that helps.",
+    "ground_truth": [
+      "ticket_login(username='john_smith', password='js_pass')",
+      "get_user_tickets(status='Open')",
+      "resolve_ticket(ticket_id=14, resolution='User resolved the issue. It was unplugged.')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 14,
+            "title": "Keyboard is not working",
+            "description": "My keyboard has stopped responding.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "john_smith"
+          },
+          {
+            "id": 10,
+            "title": "Monitor flickering",
+            "description": "My main monitor is flickering.",
+            "status": "Closed",
+            "priority": 2,
+            "created_by": "john_smith"
+          }
+        ],
+        "ticket_counter": 15,
+        "current_user": null,
+        "user_database": {
+          "john_smith": {
+            "id": 55,
+            "department": "IT"
+          }
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_31",
+    "question": "Login as admin_user, password 'super_secret'. I need to perform some urgent ticket maintenance because it's the end of Q3. First, pull up ticket number 77, which I think is a 'Database Connection Error'. After confirming its details, I need you to escalate it by changing its priority to 5. Separately, please close the old, resolved ticket 78 about a 'UI Glitch'.",
+    "ground_truth": [
+      "ticket_login(username='admin_user', password='super_secret')",
+      "get_ticket(ticket_id=77)",
+      "edit_ticket(ticket_id=77, updates={'priority': 5})",
+      "close_ticket(ticket_id=78)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 77,
+            "title": "Database Connection Error",
+            "description": "Cannot connect to the production database.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "dev_ops"
+          },
+          {
+            "id": 78,
+            "title": "UI Glitch",
+            "description": "Minor UI glitch on the dashboard.",
+            "status": "Resolved",
+            "priority": 1,
+            "created_by": "qa_tester"
+          }
+        ],
+        "ticket_counter": 80,
+        "current_user": null,
+        "fiscal_quarter": "Q3",
+        "server_load": "75%"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  },
+  {
+    "id": "TicketAPI_32",
+    "question": "I'm mark_lee with password 'mark1234'. Please log me in. I need to report two separate issues today before my shift ends. First, create a high priority (level 4) ticket titled 'API Failure' with the description 'The primary user API is returning 500 errors'. Second, create a low priority (level 1) ticket titled 'Documentation Typo' with the description 'Found a typo in the getting_started.md file.' After creating both tickets, please log me out of the system.",
+    "ground_truth": [
+      "ticket_login(username='mark_lee', password='mark1234')",
+      "create_ticket(title='API Failure', description='The primary user API is returning 500 errors', priority=4)",
+      "create_ticket(title='Documentation Typo', description='Found a typo in the getting_started.md file.', priority=1)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 50,
+        "current_user": null,
+        "active_sprint": "Sprint-23B",
+        "api_version": "v1.2.1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ]
+  }
+]

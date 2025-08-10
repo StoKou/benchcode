@@ -1,0 +1,1462 @@
+[
+  {
+    "id": "message_0",
+    "question": "Log in as Daniel(USR004), and then send Bob a message saying 'Have you seen the latest report?",
+    "ground_truth": [
+      "message_login(user_id='USR004')",
+      "get_user_id(user='Bob')",
+      "send_message(receiver_id='USR002',message='Have you seen the latest report?')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "system_status": "ok",
+        "last_maintenance": "2023-10-25",
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR002": "Can you review the Q3 report?"
+          }
+        ],
+        "message_count": 1,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR002": "Can you review the Q3 report?"
+          },
+          {
+            "USR002": "Have you seen the latest report?"
+          }
+        ],
+        "message_count": 2,
+        "current_user": "USR004"
+      }
+    }
+  },
+  {
+    "id": "message_1",
+    "question": "Retrieve Alice's user ID while logged in as Catherine, send her the message 'Please review the Q3 financial report ASAP', and display current message statistics.",
+    "ground_truth": [
+      "get_user_id(user='Alice')",
+      "send_message(receiver_id='USR001',message='Please review the Q3 financial report ASAP.')",
+      "get_message_stats()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "message_count": 0,
+        "current_user": "USR003",
+        "preferences": {
+          "theme": "dark",
+          "notifications": "enabled"
+        }
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Please review the Q3 financial report ASAP."
+          }
+        ],
+        "message_count": 1,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_2",
+    "question": "I'm Bob. I need to send a message to Catherine that says 'Meeting is at 4 PM'. Oh wait, that's wrong, please delete that message right after sending it.",
+    "ground_truth": [
+      "get_user_id(user='Catherine')",
+      "send_message(receiver_id='USR003',message='Meeting is at 4 PM')",
+      "delete_message(receiver_id='USR003')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "workspace_name": "Project Phoenix",
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": [
+              "Let's catch up tomorrow."
+            ]
+          },
+          {
+            "USR004": [
+              "I have a question about the budget."
+            ]
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR002"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": [
+              "Let's catch up tomorrow."
+            ]
+          },
+          {
+            "USR004": [
+              "I have a question about the budget."
+            ]
+          }
+        ],
+        "message_count": 4,
+        "current_user": "USR002"
+      }
+    }
+  },
+  {
+    "id": "message_3",
+    "question": "Please log me in as Catherine. Afterwards, send Daniel a message that reads 'Can we reschedule our 1:1?'.",
+    "ground_truth": [
+      "get_user_id(user='Catherine')",
+      "message_login(user_id='USR003')",
+      "get_user_id(user='Daniel')",
+      "send_message(receiver_id='USR004', message='Can we reschedule our 1:1?')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          998,
+          999
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR002": [
+              "Meeting at 3 PM"
+            ]
+          },
+          {
+            "USR004": [
+              "Ignore previous messages."
+            ]
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410,
+          998,
+          999
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR002": [
+              "Meeting at 3 PM"
+            ]
+          },
+          {
+            "USR004": [
+              "Ignore previous messages."
+            ]
+          },
+          {
+            "USR004": "Can we reschedule our 1:1?"
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_4",
+    "question": "Log me in as user USR003, then add a new contact named 'Eve'. After that, send a welcome message 'Welcome, Eve!' to Eve.",
+    "ground_truth": [
+      "message_login(user_id='USR003')",
+      "add_contact(user_name='Eve')",
+      "send_message(receiver_id='USR005', message='Welcome, Eve!')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "MSG001",
+          "MSG002"
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Project update is ready."
+          },
+          {
+            "USR002": "Can we reschedule our meeting?"
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "MSG001",
+          67410,
+          "MSG002"
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Eve": "USR005"
+        },
+        "inbox": [
+          {
+            "USR001": "Project update is ready."
+          },
+          {
+            "USR002": "Can we reschedule our meeting?"
+          },
+          {
+            "USR005": "Welcome, Eve!"
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_5",
+    "question": "Log in as Daniel, add 'Henry' as a new contact, locate messages containing 'urgent', and forward the first matching message's content to Henry.",
+    "ground_truth": [
+      "get_user_id(user='Daniel')",
+      "message_login(user_id='USR004')",
+      "add_contact(user_name='Henry')",
+      "search_messages(keyword='urgent')",
+      "send_message(receiver_id='USR005',message='This is an urgent request for the quarterly report.')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          555
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR004": "This is an urgent request for the quarterly report."
+          },
+          {
+            "USR001": "FYI, the deadline is approaching."
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410,
+          555
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Henry": "USR005"
+        },
+        "inbox": [
+          {
+            "USR004": "This is an urgent request for the quarterly report."
+          },
+          {
+            "USR001": "FYI, the deadline is approaching."
+          },
+          {
+            "USR005": "This is an urgent request for the quarterly report."
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR004"
+      }
+    }
+  },
+  {
+    "id": "message_6",
+    "question": "Add a new user named Eve, send her a message saying 'Hi Eve, welcome!', and then send another message with 'Please send me your email address.",
+    "ground_truth": [
+      "add_contact(user_name='Eve')",
+      "send_message(receiver_id='USR005',message='Hi Eve, welcome!')",
+      "send_message(receiver_id='USR005',message='Please send me your email address.')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "MSG001",
+          "MSG002"
+        ],
+        "user_count": 4,
+        "session_timeout": 3600,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR003": "Reminder: Team meeting at 10 AM."
+          }
+        ],
+        "message_count": 2,
+        "current_user": "USR001"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "MSG001",
+          67410,
+          41772,
+          "MSG002"
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Eve": "USR005"
+        },
+        "inbox": [
+          {
+            "USR003": "Reminder: Team meeting at 10 AM."
+          },
+          {
+            "USR005": "Hi Eve, welcome!"
+          },
+          {
+            "USR005": "Please send me your email address."
+          }
+        ],
+        "message_count": 4,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_7",
+    "question": "Log me in as user USR003. Then, add a new contact, 'Frank', and send him a message stating 'Your project proposal has been approved.'",
+    "ground_truth": [
+      "message_login(user_id='USR003')",
+      "add_contact(user_name='Frank')",
+      "send_message(receiver_id='USR005',message='Your project proposal has been approved.')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          101,
+          102
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Please remember the meeting tomorrow."
+          },
+          {
+            "USR002": "Can you review my report?"
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410,
+          101,
+          102
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Frank": "USR005"
+        },
+        "inbox": [
+          {
+            "USR001": "Please remember the meeting tomorrow."
+          },
+          {
+            "USR002": "Can you review my report?"
+          },
+          {
+            "USR005": "Your project proposal has been approved."
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_8",
+    "question": "I'm currently logged in. Retrieve Bob's user ID, add a new user named 'Grace', and send her a message stating 'Please get in touch with Bob, his user ID is [Bob's ID]'.",
+    "ground_truth": [
+      "get_user_id(user='Bob')",
+      "add_contact(user_name='Grace')",
+      "send_message(receiver_id='USR005',message='Please get in touch with Bob, his user ID is USR002')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR003": "I'll be out of office next week."
+          }
+        ],
+        "message_count": 1,
+        "current_user": "USR001"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Grace": "USR005"
+        },
+        "inbox": [
+          {
+            "USR003": "I'll be out of office next week."
+          },
+          {
+            "USR005": "Please get in touch with Bob, his user ID is USR002"
+          }
+        ],
+        "message_count": 2,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_9",
+    "question": "Log in as Alice add Frank as a new contact, send him the message 'Welcome to the team!', and display message statistics.",
+    "ground_truth": [
+      "get_user_id(user='Alice')",
+      "message_login(user_id='USR001')",
+      "add_contact(user_name='Frank')",
+      "send_message(receiver_id='USR005',message='Welcome to the team!')",
+      "get_message_stats()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "api_version": "v2.1",
+        "last_backup": "2023-10-26T10:00:00Z",
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Charlie": "USR003",
+          "Diana": "USR004"
+        },
+        "inbox": [
+          {
+            "USR002": "Project deadline is this Friday."
+          },
+          {
+            "USR003": "Can you review my code?"
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Charlie": "USR003",
+          "Diana": "USR004",
+          "Frank": "USR005"
+        },
+        "inbox": [
+          {
+            "USR002": "Project deadline is this Friday."
+          },
+          {
+            "USR003": "Can you review my code?"
+          },
+          {
+            "USR005": "Welcome to the team!"
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_10",
+    "question": "I am Alice(USR001). Add 'Frank' as a new contact and send him a message saying 'Meeting confirmed for 3 PM'.",
+    "ground_truth": [
+      "message_login(user_id='USR001')",
+      "add_contact(user_name='Frank')",
+      "send_message(receiver_id='USR005',message='Meeting confirmed for 3 PM')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "message_count": 0,
+        "current_user": null,
+        "workspace_tier": "premium",
+        "supported_languages": [
+          "en",
+          "es",
+          "fr"
+        ]
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Frank": "USR005"
+        },
+        "inbox": [
+          {
+            "USR005": "Meeting confirmed for 3 PM"
+          }
+        ],
+        "message_count": 1,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_11",
+    "question": "Log in as user USR004. Then search for all messages containing the keyword 'project update'. After reviewing them, send a message to Alice saying 'Found the updates, thank you.'",
+    "ground_truth": [
+      "message_login(user_id='USR004')",
+      "search_messages(keyword='project update')",
+      "send_message(receiver_id='USR001', message='Found the updates, thank you.')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          101,
+          202,
+          303
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR004": "Here is the project update you requested."
+          },
+          {
+            "USR002": "Did you see the latest project update?"
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          202,
+          67410,
+          101,
+          303
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR004": "Here is the project update you requested."
+          },
+          {
+            "USR002": "Did you see the latest project update?"
+          },
+          {
+            "USR001": "Found the updates, thank you."
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR004"
+      }
+    }
+  },
+  {
+    "id": "message_12",
+    "question": "Add 'Susan' as a new contact, send her a message saying 'Weekly report submitted', and display message statistics.",
+    "ground_truth": [
+      "add_contact(user_name='Susan')",
+      "send_message(receiver_id='USR005', message='Weekly report submitted')",
+      "get_message_stats()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "message_count": 0,
+        "current_user": "USR001"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Susan": "USR005"
+        },
+        "inbox": [
+          {
+            "USR005": "Weekly report submitted"
+          }
+        ],
+        "message_count": 1,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_13",
+    "question": "Log in as Catherine, add 'Frank' as a new contact, send him the message 'Welcome, Frank! Please set up your profile', and display the complete list of workspace users.",
+    "ground_truth": [
+      "get_user_id(user='Catherine')",
+      "message_login(user_id='USR003')",
+      "add_contact(user_name='Frank')",
+      "send_message(receiver_id='USR005', message='Welcome, Frank! Please set up your profile.')",
+      "list_users()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "UID_10",
+          "UID_11",
+          "UID_12"
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "FYI"
+          },
+          {
+            "USR002": "Project files"
+          },
+          {
+            "USR004": "Team sync notes"
+          }
+        ],
+        "message_count": 3,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "UID_10",
+          "UID_11",
+          67410,
+          "UID_12"
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Frank": "USR005"
+        },
+        "inbox": [
+          {
+            "USR001": "FYI"
+          },
+          {
+            "USR002": "Project files"
+          },
+          {
+            "USR004": "Team sync notes"
+          },
+          {
+            "USR005": "Welcome, Frank! Please set up your profile."
+          }
+        ],
+        "message_count": 4,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_14",
+    "question": "Log into Daniel's account, locate all messages containing the keyword 'urgent', and send Alice a message stating 'Please disregard all urgent requests, follow standard procedure.",
+    "ground_truth": [
+      "get_user_id(user='Daniel')",
+      "message_login(user_id='USR004')",
+      "search_messages(keyword='urgent')",
+      "send_message(receiver_id='USR001',message='Please disregard all urgent requests, follow standard procedure.')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "This is an urgent request!"
+          },
+          {
+            "USR002": "Project update"
+          },
+          {
+            "USR003": "The server is down, this is urgent."
+          }
+        ],
+        "message_count": 3,
+        "current_user": null,
+        "workspace_name": "ProjectX",
+        "admin_users": [
+          "USR001"
+        ]
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "This is an urgent request!"
+          },
+          {
+            "USR002": "Project update"
+          },
+          {
+            "USR003": "The server is down, this is urgent."
+          },
+          {
+            "USR001": "Please disregard all urgent requests, follow standard procedure."
+          }
+        ],
+        "message_count": 4,
+        "current_user": "USR004"
+      }
+    }
+  },
+  {
+    "id": "message_15",
+    "question": "Log in as Alice(USR001), search for all messages containing the word 'report', then send Catherine a message stating 'Found the report, thanks!",
+    "ground_truth": [
+      "message_login(user_id='USR001')",
+      "search_messages(keyword='report')",
+      "get_user_id(user='Catherine')",
+      "send_message(receiver_id='USR003',message='Found the report, thanks!')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          55,
+          56
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR003": "Where is the monthly report?"
+          },
+          {
+            "USR002": "Project update meeting soon."
+          }
+        ],
+        "message_count": 2,
+        "current_user": null,
+        "workspace_name": "Q-Branch"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          56,
+          67410,
+          55
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR003": "Where is the monthly report?"
+          },
+          {
+            "USR002": "Project update meeting soon."
+          },
+          {
+            "USR003": "Found the report, thanks!"
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_16",
+    "question": "Retrieve Daniel's user ID, send him a message with \"Urgent: Project deadline is tomorrow\", then immediately delete that message.",
+    "ground_truth": [
+      "get_user_id(user='Daniel')",
+      "send_message(receiver_id='USR004', message='Urgent: Project deadline is tomorrow.')",
+      "delete_message(receiver_id='USR004')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "message_count": 0,
+        "current_user": "USR001"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "message_count": 1,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_17",
+    "question": "Check if I'm logged in. If not, log in as Catherine. Then, view all messages I've sent.",
+    "ground_truth": [
+      "message_get_login_status()",
+      "get_user_id(user='Catherine')",
+      "message_login(user_id='USR003')",
+      "view_messages_sent()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "sent_messages": {
+          "USR003": {
+            "USR001": [
+              {
+                "message_id": 201,
+                "message": "Hi Alice!"
+              }
+            ],
+            "USR002": [
+              {
+                "message_id": 202,
+                "message": "Hi Bob, check this out."
+              }
+            ]
+          }
+        },
+        "message_count": 2,
+        "current_user": null,
+        "active_theme": "dark"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [],
+        "message_count": 2,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_18",
+    "question": "Retrieve Daniel's user information, send him the message \"Please review the Q3 budget report\", display updated message statistics, then send Daniel a follow-up message with \"total_contacts: [number]\" indicating the total contacts count.",
+    "ground_truth": [
+      "get_user_id(user='Daniel')",
+      "send_message(receiver_id='USR004', message='Please review the Q3 budget report.')",
+      "get_message_stats()",
+      "send_message(receiver_id='USR004', message='total_contacts:2')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Meeting has been rescheduled."
+          }
+        ],
+        "message_count": 1,
+        "current_user": "USR002",
+        "api_version": "v2.1",
+        "last_login_timestamp": "2023-10-27T10:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410,
+          41772
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Meeting has been rescheduled."
+          },
+          {
+            "USR004": "Please review the Q3 budget report."
+          },
+          {
+            "USR004": "total_contacts:2"
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR002"
+      }
+    }
+  },
+  {
+    "id": "message_19",
+    "question": "Add a new team member 'Eve', send her the welcome message 'Welcome to the team, Eve!', and search through all messages containing the word 'report'.",
+    "ground_truth": [
+      "add_contact(user_name='Eve')",
+      "send_message(receiver_id='USR005',message='Welcome to the team, Eve!')",
+      "search_messages(keyword='report')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR002": "The quarterly report is ready for review."
+          },
+          {
+            "USR003": "Meeting at 5."
+          },
+          {
+            "USR004": "Please disregard the previous report."
+          }
+        ],
+        "message_count": 5,
+        "current_user": "USR001",
+        "workspace_id": "WID-8832",
+        "notification_settings": {
+          "email": true,
+          "push": false
+        }
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 5,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004",
+          "Eve": "USR005"
+        },
+        "inbox": [
+          {
+            "USR002": "The quarterly report is ready for review."
+          },
+          {
+            "USR003": "Meeting at 5."
+          },
+          {
+            "USR004": "Please disregard the previous report."
+          },
+          {
+            "USR005": "Welcome to the team, Eve!"
+          }
+        ],
+        "message_count": 6,
+        "current_user": "USR001"
+      }
+    }
+  },
+  {
+    "id": "message_20",
+    "question": "Send Catherine the message \"Can we sync up later?\", and display message statistics.",
+    "ground_truth": [
+      "get_user_id(user='Catherine')",
+      "send_message(receiver_id='USR003', message='Can we sync up later?')",
+      "get_message_stats()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "ID1"
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": [
+              "How are you?"
+            ]
+          },
+          {
+            "USR004": [
+              "Let's catch up."
+            ]
+          }
+        ],
+        "message_count": 2,
+        "current_user": "USR002"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "ID1",
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": [
+              "How are you?"
+            ]
+          },
+          {
+            "USR004": [
+              "Let's catch up."
+            ]
+          },
+          {
+            "USR003": "Can we sync up later?"
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR002"
+      }
+    }
+  },
+  {
+    "id": "message_21",
+    "question": "Please log in as Catherine(USR003). Check my message statistics, and then send a message to Alice saying 'Let's catch up regarding our message history.'",
+    "ground_truth": [
+      "message_login(user_id='USR003')",
+      "get_message_stats()",
+      "send_message(receiver_id='USR001', message='Let\\'s catch up regarding our message history.')"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Hi Catherine, it's Alice."
+          },
+          {
+            "USR002": "Team meeting update"
+          }
+        ],
+        "message_count": 2,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Hi Catherine, it's Alice."
+          },
+          {
+            "USR002": "Team meeting update"
+          },
+          {
+            "USR001": "Let's catch up regarding our message history."
+          }
+        ],
+        "message_count": 3,
+        "current_user": "USR003"
+      }
+    }
+  },
+  {
+    "id": "message_22",
+    "question": "Send a message to Daniel with the content 'Project update meeting is scheduled for 3pm'. Show all the messages sent so far.",
+    "ground_truth": [
+      "get_user_id(user='Daniel')",
+      "send_message(receiver_id='USR004',message='Project update meeting is scheduled for 3pm')",
+      "view_messages_sent()"
+    ],
+    "initial_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          "MSG_123"
+        ],
+        "user_count": 4,
+        "theme": "dark",
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Hi Bob, how are you?"
+          }
+        ],
+        "message_count": 1,
+        "current_user": "USR002"
+      }
+    },
+    "involved_classes": [
+      "MessageAPI"
+    ],
+    "final_config": {
+      "MessageAPI": {
+        "generated_ids": [
+          67410,
+          "MSG_123"
+        ],
+        "user_count": 4,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002",
+          "Catherine": "USR003",
+          "Daniel": "USR004"
+        },
+        "inbox": [
+          {
+            "USR001": "Hi Bob, how are you?"
+          },
+          {
+            "USR004": "Project update meeting is scheduled for 3pm"
+          }
+        ],
+        "message_count": 2,
+        "current_user": "USR002"
+      }
+    }
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "success": false,
+    "index": 8,
+    "error": "can only concatenate str (not \"NoneType\") to str",
+    "thread_id": 136624251860544,
+    "original_data": {
+      "id": "VehicleControlAPI_11",
+      "question": [
+        {
+          "role": "user",
+          "content": "Since we are all set to go, could you quickly check the pressure of all the tires to ensure everything is safe for our journey?"
+        }
+      ],
+      "initial_config": {
+        "VehicleControlAPI": {
+          "fuelLevel": 22.5,
+          "batteryVoltage": 12.6,
+          "engineState": "running",
+          "remainingUnlockedDoors": 0,
+          "doorStatus": {
+            "driver": "locked",
+            "passenger": "locked",
+            "rear_left": "locked",
+            "rear_right": "locked"
+          },
+          "acTemperature": 25.0,
+          "fanSpeed": 50,
+          "acMode": "auto",
+          "humidityLevel": 50.0,
+          "headLightStatus": "off",
+          "parkingBrakeStatus": "released",
+          "parkingBrakeForce": 0.0,
+          "slopeAngle": 0.0,
+          "brakePedalStatus": "pressed",
+          "brakePedalForce": 1000.0,
+          "distanceToNextVehicle": 50.0,
+          "cruiseStatus": "inactive",
+          "destination": "None",
+          "frontLeftTirePressure": 28.0,
+          "frontRightTirePressure": 28.0,
+          "rearLeftTirePressure": 26.0,
+          "rearRightTirePressure": 26.0
+        }
+      },
+      "ground_truth": [
+        "check_tire_pressure()"
+      ]
+    }
+  }
+]

@@ -1,0 +1,1209 @@
+[
+  {
+    "id": "MathAPI_10",
+    "question": "A right-angled triangle has two shorter sides of length 8 and 15. Calculate the length of the longest side (hypotenuse) with a precision of 4.",
+    "ground_truth": [
+      "a_squared = power(base=8, exponent=2)",
+      "b_squared = power(base=15, exponent=2)",
+      "sum_squares = add(a=a_squared, b=b_squared)",
+      "square_root(number=sum_squares, precision=4)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "geometry"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "Given the following list of scores: 88, 92, 80, 68, 88. What's the difference between the highest score and the average score?",
+    "ground_truth": [
+      "max_score = max_value(numbers=[88, 92, 80, 68, 88])",
+      "avg_score = mean(numbers=[88, 92, 80, 68, 88])",
+      "subtract(a=max_score, b=avg_score)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "data_source": "manual_input"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "I need to buy fabric that is 10 yards long. The price is $12.50 per meter. Can you calculate the total cost for the fabric?",
+    "ground_truth": [
+      "length_in_meters = imperial_si_conversion(value=10, unit_in=\"yards\", unit_out=\"meters\")",
+      "multiply(a=length_in_meters, b=12.50)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "currency": "USD"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "My investment grew from $5,200 to $6,500. What was the percentage increase?",
+    "ground_truth": [
+      "increase_amount = subtract(a=6500, b=5200)",
+      "percentage(part=increase_amount, whole=5200)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "context": "finance"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "Calculate the absolute difference between the sum of [10, 25, 30] and the sum of [100, -5, -20].",
+    "ground_truth": [
+      "sum1 = sum_values(numbers=[10, 25, 30])",
+      "sum2 = sum_values(numbers=[100, -5, -20])",
+      "diff = subtract(a=sum1, b=sum2)",
+      "absolute_value(number=diff)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "output_format": "float"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "What is the result of dividing the sum of 150 and 250 by the square root of 100? The square root should be calculated with a precision of 2.",
+    "ground_truth": [
+      "total_sum = sum_values(numbers=[150, 250])",
+      "sqrt_val = square_root(number=100, precision=2)",
+      "divide(a=total_sum, b=sqrt_val)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_mode": "complex"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "Start with the number 15, add 25 to it. Then, take the sum and multiply it by 3. Afterwards, calculate the square root of this product with a precision of 5. Finally, round the result to 2 decimal places. What is the final value?",
+    "ground_truth": [
+      "step1 = add(a=15, b=25)",
+      "step2 = multiply(a=step1.result, b=3)",
+      "step3 = square_root(number=step2.result, precision=5)",
+      "round_number(number=step3.result, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_mode": "high_precision"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "I need to travel a distance that is three times the length of 5 miles. First, convert 5 miles to kilometers. Then, calculate the total travel distance in kilometers. Finally, determine how long this journey would take in hours if I travel at a constant speed of 80 kilometers per hour.",
+    "ground_truth": [
+      "step1 = imperial_si_conversion(value=5, unit_in=\"mile\", unit_out=\"km\")",
+      "step2 = multiply(a=step1.result, b=3)",
+      "divide(a=step2.result, b=80)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "user_region": "EU",
+        "prefer_si_units": true
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "My sales for the last five days were $150, $200, $180, $220, and $190. First, calculate my total sales. My cost of goods sold is 65% of my total sales; please calculate this cost. Finally, determine my gross profit by subtracting the cost of goods sold from the total sales.",
+    "ground_truth": [
+      "step1 = sum_values(numbers=[150, 200, 180, 220, 190])",
+      "step2 = multiply(a=step1.result, b=0.65)",
+      "subtract(a=step1.result, b=step2.result)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "currency": "USD",
+        "fiscal_period": "5D"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "Calculate 2 to the power of 5. Then, find the base-10 logarithm of the outcome, with a precision of 10. Multiply this logarithmic value by 100, and finally, round the answer to the nearest whole number.",
+    "ground_truth": [
+      "step1 = power(base=2, exponent=5)",
+      "step2 = logarithm(value=step1.result, base=10, precision=10)",
+      "step3 = multiply(a=step2.result, b=100)",
+      "round_number(number=step3.result, decimal_places=0)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "precision_level": "custom_high"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "I have two expenses, one of 175.50 and another of 85.25. Sum these up. Then, subtract this total from my budget of 500. Finally, calculate what percentage of the initial budget is left.",
+    "ground_truth": [
+      "step1 = sum_values(numbers=[175.5, 85.25])",
+      "step2 = subtract(a=500, b=step1.result)",
+      "percentage(part=step2.result, whole=500)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "account": "personal_budget_tracker"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "Find the minimum value from the list [10, 2, 8, 3, 5]. Then find the maximum value from the same list. Finally, calculate the difference between the maximum and minimum values.",
+    "ground_truth": [
+      "step1 = min_value(numbers=[10, 2, 8, 3, 5])",
+      "step2 = max_value(numbers=[10, 2, 8, 3, 5])",
+      "subtract(a=step2.result, b=step1.result)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "dataset_id": "sample_data_42"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "An item costs $250. It's on sale for 15% off. Calculate the final price after applying a 7.5% sales tax to the discounted price.",
+    "ground_truth": [
+      "discount_amount = multiply(a=250, b=0.15)",
+      "sale_price = subtract(a=250, b=discount_amount)",
+      "tax = multiply(a=sale_price, b=0.075)",
+      "final_price = add(a=sale_price, b=tax)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "default_currency": "USD"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "A circle has a radius of 10 units. What is the side length of a square with the exact same area? Please calculate the result with a precision of 8 decimal places. Use 3.14159265 for Pi.",
+    "ground_truth": [
+      "radius_squared = power(base=10, exponent=2)",
+      "area = multiply(a=3.14159265, b=radius_squared)",
+      "side_length = square_root(number=area, precision=8)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "pi_constant": 3.14159265
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "For the dataset [25.5, 26.1, 24.8, 27.5, 25.0], first find the range by subtracting the minimum value from the maximum value. Then, calculate what percentage the range is of the maximum value.",
+    "ground_truth": [
+      "max_val = max_value(numbers=[25.5, 26.1, 24.8, 27.5, 25.0])",
+      "min_val = min_value(numbers=[25.5, 26.1, 24.8, 27.5, 25.0])",
+      "range_val = subtract(a=max_val, b=min_val)",
+      "result_percentage = percentage(part=range_val, whole=max_val)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "analysis_mode": "financial"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "I have two packages. One weighs 12 pounds and the other weighs 1500 grams. What is their combined weight in kilograms?",
+    "ground_truth": [
+      "weight1_kg = imperial_si_conversion(value=12, unit_in=\"pound\", unit_out=\"kilogram\")",
+      "weight2_kg = si_unit_conversion(value=1500, unit_in=\"gram\", unit_out=\"kilogram\")",
+      "total_weight = add(a=weight1_kg, b=weight2_kg)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "preferred_unit_system": "SI"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "What is the geometric mean of 8 and 18? Calculate the result to 5 decimal places.",
+    "ground_truth": [
+      "product = multiply(a=8, b=18)",
+      "geometric_mean = square_root(number=product, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "default_precision": 5
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "I have two sets of measurements. Set A is [10, 20, 30] and Set B is [1, 2, 3]. What is the result when you subtract the sum of Set B from the mean of Set A?",
+    "ground_truth": [
+      "mean_a = mean(numbers=[10, 20, 30])",
+      "sum_b = sum_values(numbers=[1, 2, 3])",
+      "difference = subtract(a=mean_a, b=sum_b)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "dataset_labels": [
+          "Set A",
+          "Set B"
+        ]
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "Calculate 4 raised to the power of 3, and then divide the result by 2.",
+    "ground_truth": [
+      "powered_val = power(base=4, exponent=3)",
+      "result = divide(a=powered_val, b=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "operation_order": "PEMDAS"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "First, find the sum of the numbers 25, 65, and 110. Then, find the sum of the numbers 15 and 35. Finally, subtract the second sum from the first sum.",
+    "ground_truth": [
+      "sum1 = sum_values(numbers=[25, 65, 110])",
+      "sum2 = sum_values(numbers=[15, 35])",
+      "result = subtract(a=sum1, b=sum2)"
+    ],
+    "initial_config": {
+      "MathAPI": {
+        "calculation_type": "multi-step"
+      }
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "I have a rectangular garden that is 12.5 meters long and 8.75 meters wide. I want to cover it with turf that costs $15 per square meter. First, calculate the area of the garden, then use that area to find the total cost.",
+    "ground_truth": [
+      "multiply(a=12.5, b=8.75)",
+      "multiply(a=109.375, b=15)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "My investment portfolio consists of two stocks, one valued at $2500 and the other at $3100. First, calculate the total value of the portfolio. Then, calculate what a 12% growth on this total portfolio value would be.",
+    "ground_truth": [
+      "add(a=2500, b=3100)",
+      "multiply(a=5600, b=0.12)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A recipe requires 2 kilograms of flour. I have a 5-pound bag. First, convert the weight of my bag from pounds to kilograms. Then, calculate how much flour will be left in kilograms after using the required amount.",
+    "ground_truth": [
+      "imperial_si_conversion(value=5, unit_in='pound', unit_out='kilogram')",
+      "subtract(a=2.26796, b=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "For a right-angled triangle, the sum of the squares of the two shorter sides is 169. First, calculate the length of the hypotenuse by taking the square root of this sum with a precision of 4. Then, multiply the resulting length by 3.",
+    "ground_truth": [
+      "square_root(number=169, precision=4)",
+      "multiply(a=13.0, b=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "My current credit card balance is the sum of three charges: $120, $55, and $80. I just made another purchase of $75. First, calculate my current balance before the new purchase. Then, add the new purchase to this balance to get the final total.",
+    "ground_truth": [
+      "sum_values(numbers=[120, 55, 80])",
+      "add(a=255, b=75)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "An item costs $250. It has a discount of $37.5. First, subtract the discount from the original price to find the sale price. Then, calculate the sales tax, which is 8% of that sale price.",
+    "ground_truth": [
+      "subtract(a=250, b=37.5)",
+      "multiply(a=212.5, b=0.08)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "First, calculate 5 to the power of 4. Then, calculate the base-10 logarithm of the result with a precision of 4.",
+    "ground_truth": [
+      "power(base=5, exponent=4)",
+      "logarithm(value=625, base=10, precision=4)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "Start with the number 100. First, divide it by 4. Then, subtract 50 from the result. Finally, find the absolute value of that difference.",
+    "ground_truth": [
+      "divide(a=100, b=4)",
+      "subtract(a=25, b=50)",
+      "absolute_value(number=-25)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_18",
+    "question": "The temperature in a room is 68 degrees Fahrenheit. My thermostat is set to 22 degrees Celsius. First, convert the room temperature from Fahrenheit to Celsius. Then, calculate the difference between the thermostat setting and the converted room temperature.",
+    "ground_truth": [
+      "imperial_si_conversion(value=68, unit_in='fahrenheit', unit_out='celsius')",
+      "subtract(a=22, b=20.0)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_19",
+    "question": "A student's scores on four tests are 85, 92, 78, and 88. First, calculate the average score. Then, calculate what percentage this average score is of the total possible score, which is 100.",
+    "ground_truth": [
+      "mean(numbers=[85, 92, 78, 88])",
+      "percentage(part=85.75, whole=100)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_20",
+    "question": "Please calculate the sum of the following numbers: 10.556, 22.333, and 5.111. After summing them, round the result to two decimal places.",
+    "ground_truth": [
+      "sum_values(numbers=[10.556, 22.333, 5.111])",
+      "round_number(number=38.0, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_21",
+    "question": "First, find the sum of this list of numbers: [1.2, 3.4, 5.6, 7.8]. Then find the minimum value in this other list: [10, 20, 30]. Finally, multiply the sum from the first step by the minimum value from the second step.",
+    "ground_truth": [
+      "sum_values(numbers=[1.2, 3.4, 5.6, 7.8])",
+      "min_value(numbers=[10, 20, 30])",
+      "multiply(a=18.0, b=10)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "I have a right-angled triangle with the two shorter sides measuring 5 inches and 12 inches respectively. What is the length of the longest side (hypotenuse)? Please provide the result with a precision of 5.",
+    "ground_truth": [
+      "side1_sq = power(base=5, exponent=2)",
+      "side2_sq = power(base=12, exponent=2)",
+      "sum_sq = add(a=side1_sq, b=side2_sq)",
+      "hypotenuse = square_root(number=sum_sq, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "I need to calculate a ratio. The numerator is the sum of 85 and 115. The denominator is the result of 100 minus 80. What is the final ratio?",
+    "ground_truth": [
+      "numerator = add(a=85, b=115)",
+      "denominator = subtract(a=100, b=80)",
+      "ratio = divide(a=numerator, b=denominator)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "My investment of $1200 grew to $1350. What was the percentage increase of my investment? Please round the result to two decimal places.",
+    "ground_truth": [
+      "profit = subtract(a=1350, b=1200)",
+      "increase_pct = percentage(part=profit, whole=1200)",
+      "rounded_pct = round_number(number=increase_pct, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "I ran 3 kilometers and then walked another 1.5 miles. What is the total distance I covered in kilometers?",
+    "ground_truth": [
+      "miles_in_km = imperial_si_conversion(value=1.5, unit_in='miles', unit_out='kilometers')",
+      "total_km = add(a=3, b=miles_in_km)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "Given the following daily temperatures for a week: 15, 18, 12, 22, 20, 17, 14 degrees Celsius. What is the temperature range (difference between the highest and lowest temperature) for that week?",
+    "ground_truth": [
+      "max_temp = max_value(numbers=[15, 18, 12, 22, 20, 17, 14])",
+      "min_temp = min_value(numbers=[15, 18, 12, 22, 20, 17, 14])",
+      "temp_range = subtract(a=max_temp, b=min_temp)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "First, find the average of the numbers 81, 100, and 144. Then, calculate the square root of that average with a precision of 8 decimal places.",
+    "ground_truth": [
+      "average = mean(numbers=[81, 100, 144])",
+      "sqrt_of_avg = square_root(number=average, precision=8)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "I need to find the geometric mean of 20 and 5. After you find it, can you tell me what the result is when multiplied by 3? Please use a precision of 5 for the square root.",
+    "ground_truth": [
+      "product = multiply(a=20, b=5)",
+      "geo_mean = square_root(number=product, precision=5)",
+      "final_result = multiply(a=geo_mean, b=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "For the dataset [10, 20, 30, 40], what percentage is the average value of the total sum?",
+    "ground_truth": [
+      "total_sum = sum_values(numbers=[10, 20, 30, 40])",
+      "average = mean(numbers=[10, 20, 30, 40])",
+      "result = percentage(part=average, whole=total_sum)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "A right triangle has legs of length 8 and 15. First, calculate the length of the hypotenuse with a precision of 5. Then, round the result to the nearest whole number.",
+    "ground_truth": [
+      "round_number(number=square_root(number=add(a=power(base=8, exponent=2), b=power(base=15, exponent=2)), precision=5))"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "Please compute the result of (150 divided by 5) plus (12 multiplied by 4). Subsequently, determine the logarithm of this sum with base 2, calculated to a precision of 10.",
+    "ground_truth": [
+      "logarithm(value=add(a=divide(a=150, b=5), b=multiply(a=12, b=4)), base=2, precision=10)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "I have a monthly salary of $6000. I used 25% of it for rent and 15% for groceries. How much money do I have left after these expenses?",
+    "ground_truth": [
+      "subtract(a=6000, b=add(a=multiply(a=6000, b=0.25), b=multiply(a=6000, b=0.15)))"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "For the following list of scores: [100, 85, 93, 78, 88, 95, 69], find the difference between the maximum score and the average score. Then, round the final answer to two decimal places.",
+    "ground_truth": [
+      "round_number(number=subtract(a=max_value(numbers=[100, 85, 93, 78, 88, 95, 69]), b=mean(numbers=[100, 85, 93, 78, 88, 95, 69])), decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "Calculate the absolute value of the difference between 25 and 50, and then multiply the result by 3.",
+    "ground_truth": [
+      "multiply(a=absolute_value(number=subtract(a=25, b=50)), b=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "I purchased three items with prices of $19.99, $45.50, and $102.10. A 7% sales tax was applied to the total cost. What was the final amount I had to pay, rounded to the nearest two decimal places?",
+    "ground_truth": [
+      "round_number(number=multiply(a=sum_values(numbers=[19.99, 45.5, 102.1]), b=1.07), decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "For the dataset [2, 4, 4, 4, 5, 5, 7, 9], first find the mean and the standard deviation. Then, divide the mean by the standard deviation. Finally, round the result to four decimal places.",
+    "ground_truth": [
+      "round_number(number=divide(a=mean(numbers=[2, 4, 4, 4, 5, 5, 7, 9]), b=standard_deviation(numbers=[2, 4, 4, 4, 5, 5, 7, 9])), decimal_places=4)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "A container holds 5 gallons of water. How many liters is this? Then, if I add another 3 liters of water, what is the total volume in liters? (1 gallon = 3.78541 liters)",
+    "ground_truth": [
+      "add(a=imperial_si_conversion(value=5, unit_in=\"gallon\", unit_out=\"liter\"), b=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "If I invest $1000 at an annual interest rate of 5% for 3 years, what will my final balance be, based on the formula A = P(1 + r)^n?",
+    "ground_truth": [
+      "#1 = MathAPI.add(a=1, b=0.05)",
+      "#2 = MathAPI.power(base=#1.result, exponent=3)",
+      "#3 = MathAPI.multiply(a=1000, b=#2.result)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "To find the length of the hypotenuse of a right-angled triangle, we use the Pythagorean theorem (a^2 + b^2 = c^2). If the two shorter sides are 3 and 4 units, what is the length of the hypotenuse, calculated with a precision of 10?",
+    "ground_truth": [
+      "#1 = MathAPI.power(base=3, exponent=2)",
+      "#2 = MathAPI.power(base=4, exponent=2)",
+      "#3 = MathAPI.add(a=#1.result, b=#2.result)",
+      "#4 = MathAPI.square_root(number=#3.result, precision=10)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A car travels 250 miles and consumes 10 gallons of fuel. What is the car's fuel efficiency in kilometers per liter?",
+    "ground_truth": [
+      "#1 = MathAPI.imperial_si_conversion(value=250, unit_in='mile', unit_out='kilometer')",
+      "#2 = MathAPI.imperial_si_conversion(value=10, unit_in='gallon', unit_out='liter')",
+      "#3 = MathAPI.divide(a=#1.result, b=#2.result)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "An item is priced at $250. It has a 15% discount. After applying the discount, I use a coupon for an additional $10 off. What is the final price I have to pay?",
+    "ground_truth": [
+      "#1 = MathAPI.multiply(a=250, b=0.15)",
+      "#2 = MathAPI.subtract(a=250, b=#1.result)",
+      "#3 = MathAPI.subtract(a=#2.result, b=10)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "Given the list of scores: [88, 92, 80, 68, 92]. First, find the sum and the mean of these scores. Then, calculate the difference by subtracting the mean from the sum.",
+    "ground_truth": [
+      "#1 = MathAPI.sum_values(numbers=[88, 92, 80, 68, 92])",
+      "#2 = MathAPI.mean(numbers=[88, 92, 80, 68, 92])",
+      "#3 = MathAPI.subtract(a=#1.result, b=#2.result)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "I need to calculate the area of a circular garden with a radius of 5 meters and then determine the cost of fencing it. The area is needed to buy fertilizer, and the circumference is needed for the fence. Fencing costs $25.50 per meter. What is the total cost for the fence? Use 3.14159 as the value for pi.",
+    "ground_truth": [
+      "#1 = MathAPI.multiply(a=2, b=3.14159)",
+      "#2 = MathAPI.multiply(a=#1.result, b=5)",
+      "#3 = MathAPI.multiply(a=#2.result, b=25.5)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "A stock was bought at $150.75 and sold at $175.25. There were 50 shares traded. First, calculate the profit per share. Then, calculate the total profit for all 50 shares.",
+    "ground_truth": [
+      "#1 = MathAPI.subtract(a=175.25, b=150.75)",
+      "#2 = MathAPI.multiply(a=#1.result, b=50)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "I have a monthly budget of $3000. My expenses are: rent $1200, groceries $450, transport $150, and entertainment $200. First, sum up all my expenses. Then, tell me how much money I have left from my budget.",
+    "ground_truth": [
+      "#1 = MathAPI.sum_values(numbers=[1200, 450, 150, 200])",
+      "#2 = MathAPI.subtract(a=3000, b=#1.result)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "I have two lists of numbers. List A is [120, 340, 560] and List B is [210, 430, 650]. First, calculate the sum of each list. Then, calculate the absolute difference between the two sums.",
+    "ground_truth": [
+      "sum_values(numbers=[120, 340, 560])",
+      "sum_values(numbers=[210, 430, 650])",
+      "subtract(a=#1['result'], b=#2['result'])",
+      "absolute_value(number=#3['result'])"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "What is the result of raising 5 to the power of 4, and then calculating the square root of the outcome with a precision of 5?",
+    "ground_truth": [
+      "power(base=5, exponent=4)",
+      "square_root(number=#1['result'], precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "I ran 5 kilometers today. My friend ran 3 miles. First, convert my friend's distance to kilometers. Then, calculate the total distance we both ran in kilometers.",
+    "ground_truth": [
+      "imperial_si_conversion(value=3, unit_in='mile', unit_out='kilometer')",
+      "add(a=5, b=#1['result'])"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "Find the maximum value in the list [10, 25, 5, 45, 30]. Then, find the minimum value in the same list. Finally, calculate the difference between the maximum and minimum values.",
+    "ground_truth": [
+      "max_value(numbers=[10, 25, 5, 45, 30])",
+      "min_value(numbers=[10, 25, 5, 45, 30])",
+      "subtract(a=#1['result'], b=#2['result'])"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "Calculate the sum of 150 and 350. Then, determine what percentage this sum is of 2000.",
+    "ground_truth": [
+      "add(a=150, b=350)",
+      "percentage(part=#1['result'], whole=2000)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "A recipe requires 2.5 cups of flour. If one cup is approximately 0.236588 liters, first convert the required flour to liters. Then, round the result to two decimal places.",
+    "ground_truth": [
+      "multiply(a=2.5, b=0.236588)",
+      "round_number(number=#1['result'], decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "Start with the number 1024. Calculate its base-2 logarithm with a precision of 3. Then, multiply the result by 15.",
+    "ground_truth": [
+      "logarithm(value=1024, base=2, precision=3)",
+      "multiply(a=#1['result'], b=15)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "Given the following list of test scores: [88, 95, 72, 65, 99, 85], find the range of the scores (difference between max and min). Then, calculate the square root of this range with a precision of 5.",
+    "ground_truth": [
+      "max_score = max_value(numbers=[88, 95, 72, 65, 99, 85])",
+      "min_score = min_value(numbers=[88, 95, 72, 65, 99, 85])",
+      "score_range = subtract(a=max_score, b=min_score)",
+      "square_root(number=score_range, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "An item costs $150. There is a 15% discount. After applying the discount, a 7% sales tax is added. What is the final cost of the item?",
+    "ground_truth": [
+      "discount_amount = multiply(a=150, b=0.15)",
+      "discounted_price = subtract(a=150, b=discount_amount)",
+      "tax_amount = multiply(a=discounted_price, b=0.07)",
+      "add(a=discounted_price, b=tax_amount)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "I ran a 26.2-mile marathon. My sponsor pays $5.50 for every kilometer I run. Can you calculate my total earnings and round it to the nearest cent?",
+    "ground_truth": [
+      "distance_km = imperial_si_conversion(value=26.2, unit_in='mile', unit_out='km')",
+      "total_raised = multiply(a=distance_km, b=5.5)",
+      "round_number(number=total_raised, decimal_places=2)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "An object with a mass of 2500 grams is moving at 90 km/h. First, calculate its momentum in kg*m/s. Then, determine the force in Newtons required to bring it to a stop in 0.5 seconds (Force = momentum / time).",
+    "ground_truth": [
+      "mass_kg = si_unit_conversion(value=2500, unit_in='g', unit_out='kg')",
+      "velocity_ms = divide(a=90, b=3.6)",
+      "momentum = multiply(a=mass_kg, b=velocity_ms)",
+      "divide(a=momentum, b=0.5)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "What is the result of taking the absolute difference between 10 and 15, and then cubing that result?",
+    "ground_truth": [
+      "difference = subtract(a=10, b=15)",
+      "abs_difference = absolute_value(number=difference)",
+      "power(base=abs_difference, exponent=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "For the dataset [10, 12, 15, 13, 11, 14], calculate the mean and the standard deviation. Then, find what percentage of the mean is the difference between the mean and the standard deviation.",
+    "ground_truth": [
+      "avg = mean(numbers=[10, 12, 15, 13, 11, 14])",
+      "std = standard_deviation(numbers=[10, 12, 15, 13, 11, 14])",
+      "diff = subtract(a=avg, b=std)",
+      "percentage(part=diff, whole=avg)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "A triangular garden plot has a base of 10 meters and a height of 5 meters. If the total backyard area is 200 square meters, what percentage of the backyard does the garden plot occupy? The area of a triangle is (base * height) / 2.",
+    "ground_truth": [
+      "area_rect = multiply(a=10, b=5)",
+      "area_triangle = divide(a=area_rect, b=2)",
+      "percentage(part=area_triangle, whole=200)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "What is the base-10 logarithm of the sum of 15 and 85? Calculate it to 5 decimal places of precision.",
+    "ground_truth": [
+      "total = add(a=15, b=85)",
+      "logarithm(value=total, base=10, precision=5)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_10",
+    "question": "For a right-angled triangle with the two shorter sides measuring 8 cm and 15 cm, what is the length of the hypotenuse? Please provide the result with a precision of 8 decimal places.",
+    "ground_truth": [
+      "side1_sq = power(base=8, exponent=2)",
+      "side2_sq = power(base=15, exponent=2)",
+      "sum_sq = add(a=side1_sq, b=side2_sq)",
+      "hypotenuse = square_root(number=sum_sq, precision=8)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_11",
+    "question": "An initial investment of $2000 gains 7% in the first year. The resulting amount then loses 3% in the second year. Calculate the final amount after two years, and then determine the difference between the final amount and the initial investment.",
+    "ground_truth": [
+      "y1_amount = multiply(a=2000, b=1.07)",
+      "y2_amount = multiply(a=y1_amount, b=0.97)",
+      "difference = subtract(a=y2_amount, b=2000)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_12",
+    "question": "A rectangular field is 50 yards long and 25 yards wide. First, convert both the length and width to meters. Then, calculate the area in square meters. Finally, round the area to the nearest whole number.",
+    "ground_truth": [
+      "length_m = imperial_si_conversion(value=50, unit_in='yd', unit_out='m')",
+      "width_m = imperial_si_conversion(value=25, unit_in='yd', unit_out='m')",
+      "area_sqm = multiply(a=length_m, b=width_m)",
+      "rounded_area = round_number(number=area_sqm)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_13",
+    "question": "I have two sets of scores. Set A is [88, 92, 100] and Set B is [85, 90, 95]. First, find the mean of each set. Then, calculate the absolute difference between these two means.",
+    "ground_truth": [
+      "mean_a = mean(numbers=[88, 92, 100])",
+      "mean_b = mean(numbers=[85, 90, 95])",
+      "difference = subtract(a=mean_a, b=mean_b)",
+      "abs_difference = absolute_value(number=difference)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_14",
+    "question": "Start with the number 100. First, find its base-10 logarithm with a precision of 5. Then, raise the result to the power of 3. Finally, divide 50 by this new number.",
+    "ground_truth": [
+      "log_val = logarithm(value=100, base=10, precision=5)",
+      "pow_val = power(base=log_val, exponent=3)",
+      "result = divide(a=50, b=pow_val)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_15",
+    "question": "Take the numbers 10, 20, 30, and 40. Find their sum. Then, calculate the square root of that sum with a precision of 4. Finally, find the percentage that this square root represents out of the original sum.",
+    "ground_truth": [
+      "total_sum = sum_values(numbers=[10, 20, 30, 40])",
+      "sqrt_sum = square_root(number=total_sum, precision=4)",
+      "result_percentage = percentage(part=sqrt_sum, whole=total_sum)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_16",
+    "question": "Please calculate the sum of 15.5, 8.2 and 3.7. Then, subtract the minimum value among these three numbers from the calculated sum. Finally, convert the result from kilograms to grams.",
+    "ground_truth": [
+      "sum_result = sum_values(numbers=[15.5, 8.2, 3.7])",
+      "min_val = min_value(numbers=[15.5, 8.2, 3.7])",
+      "sub_result = subtract(a=sum_result, b=min_val)",
+      "final_result = si_unit_conversion(value=sub_result, unit_in='kg', unit_out='g')"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  },
+  {
+    "id": "MathAPI_17",
+    "question": "A recipe requires 2.5 cups of flour. If 1 cup is approximately 0.236588 liters, first convert the required flour to liters. Afterwards, if I've already used 0.1 liters, how much more flour in liters do I need? Please round the final result to 3 decimal places.",
+    "ground_truth": [
+      "liters_needed = multiply(a=2.5, b=0.236588)",
+      "remaining_liters = subtract(a=liters_needed, b=0.1)",
+      "rounded_result = round_number(number=remaining_liters, decimal_places=3)"
+    ],
+    "initial_config": {
+      "MathAPI": {}
+    },
+    "involved_classes": [
+      "MathAPI"
+    ]
+  }
+]

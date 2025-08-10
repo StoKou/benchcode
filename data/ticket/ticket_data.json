@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "ticket_0",
+    "question": "This is an urgent request. I'm 'sysadmin' with password 'SysAdminPower!'. I need to log a new issue. Title it 'Critical Security Vulnerability' with the highest priority. The description is 'A potential SQL injection vector has been identified in the login form.' Then, log me out immediately for security reasons.",
+    "ground_truth": [
+      "ticket_login(username='sysadmin', password='SysAdminPower!')",
+      "create_ticket(title='Critical Security Vulnerability', description='A potential SQL injection vector has been identified in the login form.', priority=5)",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 50,
+        "current_user": null,
+        "upcoming_meetings": [
+          "Marketing Campaign Review",
+          "Q3 Planning"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 50,
+            "title": "Critical Security Vulnerability",
+            "description": "A potential SQL injection vector has been identified in the login form.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "sysadmin"
+          }
+        ],
+        "ticket_counter": 51,
+        "current_user": null
+      }
+    }
+  },
+  {
+    "id": "ticket_1",
+    "question": "Hi, I need to check on my requests. Can you list all of my tickets for me? I'm looking for the one about a 'Password Reset Failure', but I forgot the ID. Once you find it, please update its priority to 3, as it's become more pressing.",
+    "ground_truth": [
+      "get_user_tickets()",
+      "edit_ticket(ticket_id=11, updates={'priority': 3})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 10,
+            "title": "Invoice inquiry",
+            "created_by": "David",
+            "status": "Closed",
+            "description": "Question about last month's bill.",
+            "created_at": "2023-09-01",
+            "priority": 1
+          },
+          {
+            "id": 11,
+            "title": "Password Reset Failure",
+            "created_by": "David",
+            "status": "Open",
+            "description": "The password reset link is not working.",
+            "created_at": "2023-10-06",
+            "priority": 2
+          }
+        ],
+        "ticket_counter": 12,
+        "current_user": "David",
+        "active_integrations": [
+          "Slack",
+          "Jira"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 10,
+            "title": "Invoice inquiry",
+            "created_by": "David",
+            "status": "Closed",
+            "description": "Question about last month's bill.",
+            "created_at": "2023-09-01",
+            "priority": 1
+          },
+          {
+            "id": 11,
+            "title": "Password Reset Failure",
+            "created_by": "David",
+            "status": "Open",
+            "description": "The password reset link is not working.",
+            "created_at": "2023-10-06",
+            "priority": 3
+          }
+        ],
+        "ticket_counter": 12,
+        "current_user": "David"
+      }
+    }
+  },
+  {
+    "id": "ticket_2",
+    "question": "Please create a ticket with the title 'Feature Request: Dark Mode' and set the priority to 2. After that, pull up its details to double-check. Then, amend the description to be 'Requesting a new dark mode theme for the main interface to reduce eye strain.'",
+    "ground_truth": [
+      "create_ticket(title='Feature Request: Dark Mode', priority=2)",
+      "get_ticket(ticket_id=101)",
+      "edit_ticket(ticket_id=101, updates={'description': 'Requesting a new dark mode theme for the main interface to reduce eye strain.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [],
+        "ticket_counter": 101,
+        "current_user": "Mike",
+        "user_preferences": {
+          "theme": "light",
+          "notifications": "enabled"
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Feature Request: Dark Mode",
+            "description": "Requesting a new dark mode theme for the main interface to reduce eye strain.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "Mike"
+          }
+        ],
+        "ticket_counter": 102,
+        "current_user": "Mike"
+      }
+    }
+  },
+  {
+    "id": "ticket_3",
+    "question": "Username: 'designer_dave', password: 'creativeD123'. Create a priority 2 ticket titled 'UI feedback' with description 'The new logo looks fuzzy on high-resolution screens'. Close ticket #7 regarding the old landing page as it is no longer needed.",
+    "ground_truth": [
+      "ticket_login(username='designer_dave', password='creativeD123')",
+      "create_ticket(title='UI feedback', description='The new logo looks fuzzy on high-resolution screens', priority=2)",
+      "close_ticket(ticket_id=7)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 7,
+            "title": "Fix alignment on old landing page",
+            "description": "The header is misaligned.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "designer_dave"
+          }
+        ],
+        "ticket_counter": 15,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 7,
+            "title": "Fix alignment on old landing page",
+            "description": "The header is misaligned.",
+            "status": "Closed",
+            "priority": 3,
+            "created_by": "designer_dave"
+          },
+          {
+            "id": 15,
+            "title": "UI feedback",
+            "description": "The new logo looks fuzzy on high-resolution screens",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "designer_dave"
+          }
+        ],
+        "ticket_counter": 16,
+        "current_user": "designer_dave"
+      }
+    }
+  },
+  {
+    "id": "ticket_4",
+    "question": "Please create a new highest-priority ticket with the title 'System Crash' and description 'The main server crashed at 3 PM'. Then, fetch the details of ticket number 55 for me.",
+    "ground_truth": [
+      "create_ticket(title='System Crash', description='The main server crashed at 3 PM', priority=5)",
+      "get_ticket(ticket_id=55)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 55,
+            "subject": "Inquiry about billing",
+            "created_by": "Grace",
+            "status": "Open",
+            "description": "Question about the last invoice.",
+            "created_at": "2023-10-04"
+          }
+        ],
+        "ticket_counter": 56,
+        "current_user": "Grace",
+        "server_location": "us-east-1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 55,
+            "subject": "Inquiry about billing",
+            "created_by": "Grace",
+            "status": "Open",
+            "description": "Question about the last invoice.",
+            "created_at": "2023-10-04"
+          },
+          {
+            "id": 56,
+            "title": "System Crash",
+            "description": "The main server crashed at 3 PM",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "Grace"
+          }
+        ],
+        "ticket_counter": 57,
+        "current_user": "Grace"
+      }
+    }
+  },
+  {
+    "id": "ticket_5",
+    "question": "Log a new highest-priority issue with title 'API Connection Error' and description 'The primary trading API is unresponsive'. Retrieve and verify the ticket details, then close it.",
+    "ground_truth": [
+      "create_ticket(title='API Connection Error', description='The primary trading API is unresponsive', priority=5)",
+      "get_ticket(ticket_id=10)",
+      "close_ticket(ticket_id=10)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 9,
+            "subject": "UI Glitch",
+            "created_by": "JaneDoe",
+            "status": "Open",
+            "description": "Button is misplaced on the dashboard.",
+            "created_at": "2023-09-28"
+          }
+        ],
+        "ticket_counter": 10,
+        "current_user": "John",
+        "system_status": "All systems operational."
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 9,
+            "subject": "UI Glitch",
+            "created_by": "JaneDoe",
+            "status": "Open",
+            "description": "Button is misplaced on the dashboard.",
+            "created_at": "2023-09-28"
+          },
+          {
+            "id": 10,
+            "title": "API Connection Error",
+            "description": "The primary trading API is unresponsive",
+            "status": "Closed",
+            "priority": 5,
+            "created_by": "John"
+          }
+        ],
+        "ticket_counter": 11,
+        "current_user": "John"
+      }
+    }
+  },
+  {
+    "id": "ticket_6",
+    "question": "Create a high-priority (level 4) ticket with title 'Payment Failed for Order 123' and initial description:\n'My payment was declined, but the funds were deducted from my account.'\nUpdate the ticket with an extended description:\n'Transaction ID: XYZ-5678'\nRetrieve and confirm the updated ticket details.",
+    "ground_truth": [
+      "create_ticket(title='Payment Failed for Order 123', description='My payment was declined, but the funds were deducted from my account.', priority=4)",
+      "edit_ticket(ticket_id=12, updates={'description': 'My payment was declined, but the funds were deducted from my account. Transaction ID: XYZ-5678'})",
+      "get_ticket(ticket_id=12)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 11,
+            "subject": "Login Issue",
+            "created_by": "David",
+            "status": "Resolved",
+            "description": "User could not log in.",
+            "created_at": "2023-09-28"
+          }
+        ],
+        "ticket_counter": 12,
+        "current_user": "David",
+        "system_version": "v3.2.1",
+        "active_support_agents": [
+          "AgentA",
+          "AgentB"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 11,
+            "subject": "Login Issue",
+            "created_by": "David",
+            "status": "Resolved",
+            "description": "User could not log in.",
+            "created_at": "2023-09-28"
+          },
+          {
+            "id": 12,
+            "title": "Payment Failed for Order 123",
+            "description": "My payment was declined, but the funds were deducted from my account. Transaction ID: XYZ-5678",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "David"
+          }
+        ],
+        "ticket_counter": 13,
+        "current_user": "David"
+      }
+    }
+  },
+  {
+    "id": "ticket_7",
+    "question": "Open a support ticket titled 'Slow API Response'. After creation, update its priority to level 3. Retrieve and display the final ticket details.",
+    "ground_truth": [
+      "create_ticket(title='Slow API Response', description='')",
+      "edit_ticket(ticket_id=5, updates={'priority': 3})",
+      "get_ticket(ticket_id=5)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "subject": "Trade Execution Delay",
+            "created_by": "John",
+            "status": "Resolved",
+            "description": "My market order for GOOG took 30 seconds to fill.",
+            "created_at": "2023-10-18"
+          },
+          {
+            "id": 4,
+            "subject": "UI Glitch",
+            "created_by": "Jane",
+            "status": "Open",
+            "description": "The main dashboard chart is not rendering.",
+            "created_at": "2023-10-26"
+          }
+        ],
+        "ticket_counter": 5,
+        "current_user": "John",
+        "notification_preferences": {
+          "email": "True",
+          "sms": "False"
+        }
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "subject": "Trade Execution Delay",
+            "created_by": "John",
+            "status": "Resolved",
+            "description": "My market order for GOOG took 30 seconds to fill.",
+            "created_at": "2023-10-18"
+          },
+          {
+            "id": 4,
+            "subject": "UI Glitch",
+            "created_by": "Jane",
+            "status": "Open",
+            "description": "The main dashboard chart is not rendering.",
+            "created_at": "2023-10-26"
+          },
+          {
+            "id": 5,
+            "title": "Slow API Response",
+            "description": "",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "John"
+          }
+        ],
+        "ticket_counter": 6,
+        "current_user": "John"
+      }
+    }
+  },
+  {
+    "id": "ticket_8",
+    "question": "Retrieve ticket #4 details. Update its description with: 'The issue was traced to a network-level firewall update.' Resolve the ticket with note: 'Resolved after firewall adjustment'.",
+    "ground_truth": [
+      "get_ticket(ticket_id=4)",
+      "edit_ticket(ticket_id=4, updates={'description': 'The issue was traced to a network-level firewall update.'})",
+      "resolve_ticket(ticket_id=4, resolution='Resolved after firewall adjustment')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 4,
+            "title": "Slow API Response",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "API endpoint /v1/data is very slow.",
+            "created_at": "2023-10-02",
+            "priority": 4
+          },
+          {
+            "id": 6,
+            "title": "UI Bug",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "Button is not clickable on the settings page.",
+            "created_at": "2023-10-05",
+            "priority": 2
+          }
+        ],
+        "ticket_counter": 7,
+        "current_user": "Charlie",
+        "api_version": "v2.1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 4,
+            "title": "Slow API Response",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "The issue was traced to a network-level firewall update.",
+            "created_at": "2023-10-02",
+            "priority": 4,
+            "resolution": "Resolved after firewall adjustment"
+          },
+          {
+            "id": 6,
+            "title": "UI Bug",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "Button is not clickable on the settings page.",
+            "created_at": "2023-10-05",
+            "priority": 2
+          }
+        ],
+        "ticket_counter": 7,
+        "current_user": "Charlie"
+      }
+    }
+  },
+  {
+    "id": "ticket_9",
+    "question": "I need to see all my tickets that are currently open. Then, please show me the complete details for ticket number 10 and proceed to close it.",
+    "ground_truth": [
+      "get_user_tickets(status='Open')",
+      "get_ticket(ticket_id=10)",
+      "close_ticket(ticket_id=10)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 9,
+            "subject": "Feature Request",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "Add dark mode.",
+            "created_at": "2023-09-20"
+          },
+          {
+            "id": 10,
+            "subject": "API Rate Limit Question",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "What are the rate limits for the public API?",
+            "created_at": "2023-10-04"
+          },
+          {
+            "id": 11,
+            "subject": "Billing Discrepancy",
+            "created_by": "David",
+            "status": "Open",
+            "description": "Overcharged on last month's invoice.",
+            "created_at": "2023-10-05"
+          }
+        ],
+        "ticket_counter": 12,
+        "current_user": "Charlie",
+        "last_login_ip": "192.168.1.100"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 9,
+            "subject": "Feature Request",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "Add dark mode.",
+            "created_at": "2023-09-20"
+          },
+          {
+            "id": 10,
+            "subject": "API Rate Limit Question",
+            "created_by": "Charlie",
+            "status": "Closed",
+            "description": "What are the rate limits for the public API?",
+            "created_at": "2023-10-04"
+          },
+          {
+            "id": 11,
+            "subject": "Billing Discrepancy",
+            "created_by": "David",
+            "status": "Open",
+            "description": "Overcharged on last month's invoice.",
+            "created_at": "2023-10-05"
+          }
+        ],
+        "ticket_counter": 12,
+        "current_user": "Charlie"
+      }
+    }
+  },
+  {
+    "id": "ticket_10",
+    "question": "Please open a ticket to request a 'New Sales Report'. After it's created, please raise its priority to 4. Then, show me the final ticket details to confirm the change.",
+    "ground_truth": [
+      "create_ticket(title='New Sales Report')",
+      "edit_ticket(ticket_id=15, updates={'priority': 4})",
+      "get_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 12,
+            "subject": "Billing Discrepancy",
+            "created_by": "David",
+            "status": "Resolved",
+            "description": "Overcharged on last month's invoice.",
+            "created_at": "2023-10-05"
+          },
+          {
+            "id": 13,
+            "subject": "Integration Help",
+            "created_by": "Charlie",
+            "status": "In Progress",
+            "description": "Need help with Python SDK.",
+            "created_at": "2023-10-06"
+          },
+          {
+            "id": 14,
+            "subject": "Performance Degradation",
+            "created_by": "David",
+            "status": "Open",
+            "description": "The app is running slow since yesterday's update.",
+            "created_at": "2023-10-07"
+          }
+        ],
+        "ticket_counter": 15,
+        "current_user": "David",
+        "available_report_templates": [
+          "Monthly Summary",
+          "User Activity Log",
+          "Performance Metrics"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 12,
+            "subject": "Billing Discrepancy",
+            "created_by": "David",
+            "status": "Resolved",
+            "description": "Overcharged on last month's invoice.",
+            "created_at": "2023-10-05"
+          },
+          {
+            "id": 13,
+            "subject": "Integration Help",
+            "created_by": "Charlie",
+            "status": "In Progress",
+            "description": "Need help with Python SDK.",
+            "created_at": "2023-10-06"
+          },
+          {
+            "id": 14,
+            "subject": "Performance Degradation",
+            "created_by": "David",
+            "status": "Open",
+            "description": "The app is running slow since yesterday's update.",
+            "created_at": "2023-10-07"
+          },
+          {
+            "id": 15,
+            "title": "New Sales Report",
+            "description": "",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "David"
+          }
+        ],
+        "ticket_counter": 16,
+        "current_user": "David"
+      }
+    }
+  },
+  {
+    "id": "ticket_11",
+    "question": "I'm facing a critical issue where the trading platform is completely down. Can you create a ticket titled 'CRITICAL: Trading Platform Down' with the highest priority and a description 'The trading platform is completely inaccessible.'? After creating it, fetch the new ticket's details so I have the ID for reference.",
+    "ground_truth": [
+      "create_ticket(title='CRITICAL: Trading Platform Down', priority=5, description='The trading platform is completely inaccessible.')",
+      "get_ticket(ticket_id=3)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "subject": "Login issue",
+            "created_by": "John",
+            "status": "Open",
+            "description": "Cannot log in to my account.",
+            "created_at": "2023-10-25"
+          },
+          {
+            "id": 2,
+            "subject": "Withdrawal failed",
+            "created_by": "Jane",
+            "status": "Open",
+            "description": "My withdrawal request is stuck in pending.",
+            "created_at": "2023-10-26"
+          }
+        ],
+        "ticket_counter": 3,
+        "current_user": "John",
+        "system_status": "online",
+        "api_version": "v2.1"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "subject": "Login issue",
+            "created_by": "John",
+            "status": "Open",
+            "description": "Cannot log in to my account.",
+            "created_at": "2023-10-25"
+          },
+          {
+            "id": 2,
+            "subject": "Withdrawal failed",
+            "created_by": "Jane",
+            "status": "Open",
+            "description": "My withdrawal request is stuck in pending.",
+            "created_at": "2023-10-26"
+          },
+          {
+            "id": 3,
+            "title": "CRITICAL: Trading Platform Down",
+            "description": "The trading platform is completely inaccessible.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "John"
+          }
+        ],
+        "ticket_counter": 4,
+        "current_user": "John"
+      }
+    }
+  },
+  {
+    "id": "ticket_12",
+    "question": "Username: 'pm_jane', password: 'projectMaster!'.\nCreate a highest-priority ticket titled 'Deployment Failure'.\nUpdate the ticket with the description: 'The latest build failed to deploy to the staging environment. See logs attached to the email.'",
+    "ground_truth": [
+      "ticket_login(username='pm_jane', password='projectMaster!')",
+      "create_ticket(title='Deployment Failure', priority=5)",
+      "edit_ticket(ticket_id=10, updates={'description': 'The latest build failed to deploy to the staging environment. See logs attached to the email.'})"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 10,
+            "title": "Task planning",
+            "description": "Initial project plan details.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "pm_jane"
+          }
+        ],
+        "ticket_counter": 10,
+        "current_user": null
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 10,
+            "title": "Task planning",
+            "description": "The latest build failed to deploy to the staging environment. See logs attached to the email.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "pm_jane"
+          },
+          {
+            "id": 10,
+            "title": "Deployment Failure",
+            "description": "",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "pm_jane"
+          }
+        ],
+        "ticket_counter": 11,
+        "current_user": "pm_jane"
+      }
+    }
+  },
+  {
+    "id": "ticket_13",
+    "question": "The issue in ticket #8, 'Login service unresponsive', is partially resolved. Please close it. Then, create a new highest-priority ticket titled 'Performance degradation in login service' with the description 'Follow-up to ticket #8.' Finally, show me all my currently open tickets.",
+    "ground_truth": [
+      "close_ticket(ticket_id=8)",
+      "create_ticket(title='Performance degradation in login service', description='Follow-up to ticket #8.', priority=5)",
+      "get_user_tickets(status='Open')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 8,
+            "title": "Login service unresponsive",
+            "created_by": "Bob",
+            "status": "Open",
+            "description": "Users are unable to log in.",
+            "created_at": "2023-11-01",
+            "priority": 4
+          },
+          {
+            "id": 9,
+            "title": "Email notification failed",
+            "created_by": "Bob",
+            "status": "Open",
+            "description": "Password reset emails are not being sent.",
+            "created_at": "2023-11-02",
+            "priority": 3
+          },
+          {
+            "id": 10,
+            "title": "Old resolved issue",
+            "created_by": "Bob",
+            "status": "Closed",
+            "description": "This was fixed last month.",
+            "created_at": "2023-10-05",
+            "priority": 2
+          }
+        ],
+        "ticket_counter": 11,
+        "current_user": "Bob"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 8,
+            "title": "Login service unresponsive",
+            "created_by": "Bob",
+            "status": "Closed",
+            "description": "Users are unable to log in.",
+            "created_at": "2023-11-01",
+            "priority": 4
+          },
+          {
+            "id": 9,
+            "title": "Email notification failed",
+            "created_by": "Bob",
+            "status": "Open",
+            "description": "Password reset emails are not being sent.",
+            "created_at": "2023-11-02",
+            "priority": 3
+          },
+          {
+            "id": 10,
+            "title": "Old resolved issue",
+            "created_by": "Bob",
+            "status": "Closed",
+            "description": "This was fixed last month.",
+            "created_at": "2023-10-05",
+            "priority": 2
+          },
+          {
+            "id": 11,
+            "title": "Performance degradation in login service",
+            "description": "Follow-up to ticket #8.",
+            "status": "Open",
+            "priority": 5,
+            "created_by": "Bob"
+          }
+        ],
+        "ticket_counter": 12,
+        "current_user": "Bob"
+      }
+    }
+  },
+  {
+    "id": "ticket_14",
+    "question": "I'm 'reviewer' and my password is 'rev_password'. Please log me in. For my end-of-week process, I need to first verify my login status, then pull up a list of all my tickets, no matter the status. After I get the list, please log me out of the system.",
+    "ground_truth": [
+      "ticket_login(username='reviewer', password='rev_password')",
+      "ticket_get_login_status()",
+      "get_user_tickets()",
+      "logout()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Completed Task",
+            "status": "closed",
+            "created_by": "reviewer"
+          },
+          {
+            "id": 2,
+            "title": "Pending Task",
+            "status": "open",
+            "created_by": "reviewer"
+          },
+          {
+            "id": 3,
+            "title": "Another User Task",
+            "status": "open",
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 3,
+        "current_user": null,
+        "last_system_check": "2023-10-27T10:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "title": "Completed Task",
+            "status": "closed",
+            "created_by": "reviewer"
+          },
+          {
+            "id": 2,
+            "title": "Pending Task",
+            "status": "open",
+            "created_by": "reviewer"
+          },
+          {
+            "id": 3,
+            "title": "Another User Task",
+            "status": "open",
+            "created_by": "admin"
+          }
+        ],
+        "ticket_counter": 3,
+        "current_user": null
+      }
+    }
+  },
+  {
+    "id": "ticket_15",
+    "question": "My username is 'analyst1' and password is 'secure_data_pass'. Please log me in and create a new ticket with the title 'Monthly Report Generation Failed' and a priority of 4. The description should be 'The automated script to generate the monthly report failed to execute.' After that, can you list all my open tickets to confirm it was created?",
+    "ground_truth": [
+      "ticket_login(username='analyst1', password='secure_data_pass')",
+      "create_ticket(title='Monthly Report Generation Failed', description='The automated script to generate the monthly report failed to execute.', priority=4)",
+      "get_user_tickets(status='open')"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Data export error",
+            "description": "Export to CSV is not working.",
+            "status": "open",
+            "priority": 3,
+            "created_by": "analyst1"
+          }
+        ],
+        "ticket_counter": 101,
+        "current_user": null,
+        "audit_log_enabled": true
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 101,
+            "title": "Data export error",
+            "description": "Export to CSV is not working.",
+            "status": "open",
+            "priority": 3,
+            "created_by": "analyst1"
+          },
+          {
+            "id": 101,
+            "title": "Monthly Report Generation Failed",
+            "description": "The automated script to generate the monthly report failed to execute.",
+            "status": "Open",
+            "priority": 4,
+            "created_by": "analyst1"
+          }
+        ],
+        "ticket_counter": 102,
+        "current_user": "analyst1"
+      }
+    }
+  },
+  {
+    "id": "ticket_16",
+    "question": "Hi, please create a ticket about a 'Documentation Typo' I found on the settings page. It's the lowest priority. Once that's done, can you fetch me a list of all my tickets, regardless of their status?",
+    "ground_truth": [
+      "create_ticket(title='Documentation Typo', description='Typo on the settings page', priority=1)",
+      "get_user_tickets()"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "subject": "Old resolved issue",
+            "created_by": "Frank",
+            "status": "Resolved",
+            "description": "This was fixed last year.",
+            "created_at": "2022-08-15"
+          }
+        ],
+        "ticket_counter": 2,
+        "current_user": "Frank",
+        "active_plugins": [
+          "SSO",
+          "Reporting"
+        ]
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 1,
+            "subject": "Old resolved issue",
+            "created_by": "Frank",
+            "status": "Resolved",
+            "description": "This was fixed last year.",
+            "created_at": "2022-08-15"
+          },
+          {
+            "id": 2,
+            "title": "Documentation Typo",
+            "description": "Typo on the settings page",
+            "status": "Open",
+            "priority": 1,
+            "created_by": "Frank"
+          }
+        ],
+        "ticket_counter": 3,
+        "current_user": "Frank"
+      }
+    }
+  },
+  {
+    "id": "ticket_17",
+    "question": "Please retrieve all my currently open tickets. From that list, I want to close ticket #8 about the 'UI Glitch' as it has been fixed.",
+    "ground_truth": [
+      "get_user_tickets(status='Open')",
+      "close_ticket(ticket_id=8)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 8,
+            "title": "UI Glitch",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "The main button is misaligned on the dashboard.",
+            "priority": 2
+          },
+          {
+            "id": 9,
+            "title": "API Latency",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "The user API is responding slowly.",
+            "priority": 4
+          },
+          {
+            "id": 10,
+            "title": "Old resolved ticket",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "This is an old ticket.",
+            "priority": 1
+          }
+        ],
+        "ticket_counter": 11,
+        "current_user": "Charlie",
+        "last_backup_time": "2023-10-27T04:00:00Z"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 8,
+            "title": "UI Glitch",
+            "created_by": "Charlie",
+            "status": "Closed",
+            "description": "The main button is misaligned on the dashboard.",
+            "priority": 2
+          },
+          {
+            "id": 9,
+            "title": "API Latency",
+            "created_by": "Charlie",
+            "status": "Open",
+            "description": "The user API is responding slowly.",
+            "priority": 4
+          },
+          {
+            "id": 10,
+            "title": "Old resolved ticket",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "This is an old ticket.",
+            "priority": 1
+          }
+        ],
+        "ticket_counter": 11,
+        "current_user": "Charlie"
+      }
+    }
+  },
+  {
+    "id": "ticket_18",
+    "question": "I need to update ticket #15. First, please raise its priority to 4. Next, change the description to 'The issue is reproducible on the staging server.' Lastly, retrieve the updated ticket details for my review.",
+    "ground_truth": [
+      "edit_ticket(ticket_id=15, updates={'priority': 4})",
+      "edit_ticket(ticket_id=15, updates={'description': 'The issue is reproducible on the staging server.'})",
+      "get_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 14,
+            "title": "Feature Request",
+            "created_by": "Diana",
+            "status": "Open",
+            "priority": 1,
+            "description": "Request for a dark mode theme.",
+            "created_at": "2023-10-10"
+          },
+          {
+            "id": 15,
+            "title": "Bug Report",
+            "created_by": "Diana",
+            "status": "Open",
+            "priority": 2,
+            "description": "Application crashes on startup.",
+            "created_at": "2023-10-11"
+          },
+          {
+            "id": 16,
+            "title": "Password Reset",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "User forgot password.",
+            "created_at": "2023-10-09"
+          }
+        ],
+        "ticket_counter": 17,
+        "current_user": "Diana",
+        "support_agent_on_duty": "Agent Smith"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 14,
+            "title": "Feature Request",
+            "created_by": "Diana",
+            "status": "Open",
+            "priority": 1,
+            "description": "Request for a dark mode theme.",
+            "created_at": "2023-10-10"
+          },
+          {
+            "id": 15,
+            "title": "Bug Report",
+            "created_by": "Diana",
+            "status": "Open",
+            "priority": 4,
+            "description": "The issue is reproducible on the staging server.",
+            "created_at": "2023-10-11"
+          },
+          {
+            "id": 16,
+            "title": "Password Reset",
+            "created_by": "Charlie",
+            "status": "Resolved",
+            "description": "User forgot password.",
+            "created_at": "2023-10-09"
+          }
+        ],
+        "ticket_counter": 17,
+        "current_user": "Diana"
+      }
+    }
+  },
+  {
+    "id": "ticket_19",
+    "question": "Username: 'test_user', password: 'test_password'. Update ticket ID 15 with resolution note 'The UI bug has been fixed in the latest patch.', then mark it as resolved and close it.",
+    "ground_truth": [
+      "ticket_login(username='test_user', password='test_password')",
+      "resolve_ticket(ticket_id=15, resolution='The UI bug has been fixed in the latest patch.')",
+      "close_ticket(ticket_id=15)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 15,
+            "title": "UI bug",
+            "description": "The button on the main page is not working.",
+            "status": "open",
+            "priority": 2,
+            "created_by": "test_user"
+          },
+          {
+            "id": 16,
+            "title": "Feature request",
+            "description": "Add a dark mode to the application.",
+            "status": "open",
+            "priority": 1,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 16,
+        "current_user": null,
+        "system_announcement": "Scheduled maintenance this Friday at 10 PM."
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 15,
+            "title": "UI bug",
+            "description": "The button on the main page is not working.",
+            "status": "Closed",
+            "priority": 2,
+            "created_by": "test_user",
+            "resolution": "The UI bug has been fixed in the latest patch."
+          },
+          {
+            "id": 16,
+            "title": "Feature request",
+            "description": "Add a dark mode to the application.",
+            "status": "open",
+            "priority": 1,
+            "created_by": "another_user"
+          }
+        ],
+        "ticket_counter": 16,
+        "current_user": "test_user"
+      }
+    }
+  },
+  {
+    "id": "ticket_20",
+    "question": "Hi, it's 'jane_doe' here, my password is 'jd_secure'. I need to clean up my old tickets from last quarter. Could you show me all my currently open support tickets? I'm looking for the one about a 'Printer Jam'. Please go ahead and close that one for me; the issue is no longer relevant.",
+    "ground_truth": [
+      "ticket_login(username='jane_doe', password='jd_secure')",
+      "get_user_tickets(status='Open')",
+      "close_ticket(ticket_id=4)"
+    ],
+    "initial_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 2,
+            "title": "Network slow",
+            "description": "Internet is slow in the east wing.",
+            "status": "Resolved",
+            "priority": 3,
+            "created_by": "jane_doe"
+          },
+          {
+            "id": 4,
+            "title": "Printer Jam",
+            "description": "The office printer is jammed again.",
+            "status": "Open",
+            "priority": 2,
+            "created_by": "jane_doe"
+          },
+          {
+            "id": 5,
+            "title": "Access Request",
+            "description": "Need access to the marketing folder.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "john_smith"
+          },
+          {
+            "id": 7,
+            "title": "Software Update",
+            "description": "Requesting new version of design software.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "jane_doe"
+          }
+        ],
+        "ticket_counter": 10,
+        "current_user": null,
+        "maintenance_window": "Sunday 2-4 AM PST"
+      }
+    },
+    "involved_classes": [
+      "TicketAPI"
+    ],
+    "final_config": {
+      "TicketAPI": {
+        "ticket_queue": [
+          {
+            "id": 2,
+            "title": "Network slow",
+            "description": "Internet is slow in the east wing.",
+            "status": "Resolved",
+            "priority": 3,
+            "created_by": "jane_doe"
+          },
+          {
+            "id": 4,
+            "title": "Printer Jam",
+            "description": "The office printer is jammed again.",
+            "status": "Closed",
+            "priority": 2,
+            "created_by": "jane_doe"
+          },
+          {
+            "id": 5,
+            "title": "Access Request",
+            "description": "Need access to the marketing folder.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "john_smith"
+          },
+          {
+            "id": 7,
+            "title": "Software Update",
+            "description": "Requesting new version of design software.",
+            "status": "Open",
+            "priority": 3,
+            "created_by": "jane_doe"
+          }
+        ],
+        "ticket_counter": 10,
+        "current_user": "jane_doe"
+      }
+    }
+  }
+]

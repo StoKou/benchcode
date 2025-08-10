@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "travel_0",
+    "question": "I'm ready to book my trip! Please reserve a first-class flight from Maplecrest to Crescent Hollow for me on December 1st, 2024. Charge it to my card, 1234-5678-9012-3456. Also, add the standard $100 travel insurance to this booking, using the same card. My access token is 'abc123token'.",
+    "ground_truth": [
+      "get_nearest_airport_by_city(location='Maplecrest')",
+      "get_nearest_airport_by_city(location='Crescent Hollow')",
+      "book_flight(access_token='abc123token', card_id='1234-5678-9012-3456', travel_date='2024-12-01', travel_from='MPC', travel_to='CRH', travel_class='first')",
+      "purchase_insurance(access_token='abc123token', insurance_type='standard', insurance_cost=100.0, booking_id='3426812', card_id='1234-5678-9012-3456')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "1234-5678-9012-3456": {
+            "card_type": "Visa",
+            "expiry_date": "12/25",
+            "balance": 50000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "abc123token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Evelyn",
+        "user_last_name": "Montgomery",
+        "budget_limit": 15400.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "1234-5678-9012-3456": {
+            "card_type": "Visa",
+            "expiry_date": "12/25",
+            "balance": 47300.0
+          }
+        },
+        "booking_record": {
+          "3426812": {
+            "card_id": "1234-5678-9012-3456",
+            "travel_date": "2024-12-01",
+            "travel_from": "MPC",
+            "travel_to": "CRH",
+            "travel_class": "first",
+            "travel_cost": 2600.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "abc123token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Evelyn",
+        "user_last_name": "Montgomery",
+        "budget_limit": 15400.0
+      }
+    }
+  },
+  {
+    "id": "travel_1",
+    "question": "I've had a change of plans. Could you please cancel my booking, reference 'BK901'? My access token is 'evelyn_token'. After that, I'd like to know the updated balance on my card, '1234-5678-9012-3456'.",
+    "ground_truth": [
+      "cancel_booking(access_token='evelyn_token', booking_id='BK901')",
+      "get_credit_card_balance(access_token='evelyn_token', card_id='1234-5678-9012-3456')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "1234-5678-9012-3456": {
+            "card_type": "Visa",
+            "expiry_date": "12/25",
+            "balance": 2500.0
+          }
+        },
+        "booking_record": {
+          "BK901": {
+            "transaction_id": "TRN456",
+            "travel_date": "2024-11-15",
+            "travel_from": "SFO",
+            "travel_to": "JFK",
+            "travel_class": "economy",
+            "travel_cost": 500.0,
+            "card_id": "1234-5678-9012-3456"
+          }
+        },
+        "access_token": "evelyn_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Evelyn",
+        "user_last_name": "Montgomery",
+        "budget_limit": 10000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "1234-5678-9012-3456": {
+            "card_type": "Visa",
+            "expiry_date": "12/25",
+            "balance": 3000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "evelyn_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Evelyn",
+        "user_last_name": "Montgomery",
+        "budget_limit": 10000.0
+      }
+    }
+  },
+  {
+    "id": "travel_2",
+    "question": "Update my travel budget to $750. Then check the price for a business class flight from Chicago to Los Angeles on November 20, 2024. If within budget, book it using my 'primary' card and access token 'eleanor_token_456'.",
+    "ground_truth": [
+      "set_budget_limit(access_token='eleanor_token_456', budget_limit=750.0)",
+      "get_nearest_airport_by_city(location='Chicago')",
+      "get_nearest_airport_by_city(location='Los Angeles')",
+      "get_flight_cost(travel_from='ORD', travel_to='LAX', travel_date='2024-11-20', travel_class='business')",
+      "book_flight(access_token='eleanor_token_456', card_id='primary', travel_date='2024-11-20', travel_from='ORD', travel_to='LAX', travel_class='business')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary": {
+            "card_number": "4242424242424242",
+            "expiry_date": "11/26",
+            "cvv": "242",
+            "cardholder_name": "Eleanor Vance",
+            "balance": 12000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "eleanor_token_456",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Eleanor",
+        "user_last_name": "Vance",
+        "budget_limit": 500.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary": {
+            "card_number": "4242424242424242",
+            "expiry_date": "11/26",
+            "cvv": "242",
+            "cardholder_name": "Eleanor Vance",
+            "balance": 11280.0
+          }
+        },
+        "booking_record": {
+          "3426812": {
+            "card_id": "primary",
+            "travel_date": "2024-11-20",
+            "travel_from": "ORD",
+            "travel_to": "LAX",
+            "travel_class": "business",
+            "travel_cost": 720.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "eleanor_token_456",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Eleanor",
+        "user_last_name": "Vance",
+        "budget_limit": 750.0
+      }
+    }
+  },
+  {
+    "id": "travel_3",
+    "question": "Check the price for a first-class flight from New York to Tokyo on December 20th, 2024. Update my budget limit to $5000, then book the flight using my 'primary_card' and access token 'eleanor_token_456'.",
+    "ground_truth": [
+      "get_nearest_airport_by_city(location='New York')",
+      "get_nearest_airport_by_city(location='Tokyo')",
+      "get_flight_cost(travel_from='JFK', travel_to='HND', travel_date='2024-12-20', travel_class='first')",
+      "set_budget_limit(access_token='eleanor_token_456', budget_limit=5000)",
+      "book_flight(access_token='eleanor_token_456', card_id='primary_card', travel_date='2024-12-20', travel_from='JFK', travel_to='HND', travel_class='first')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary_card": {
+            "card_number": "4111222233334444",
+            "expiry_date": "08/28",
+            "cvv": "456",
+            "cardholder_name": "Eleanor Vance",
+            "balance": 15000.0
+          },
+          "secondary_card": {
+            "card_number": "5100510051005100",
+            "expiry_date": "11/26",
+            "cvv": "789",
+            "cardholder_name": "Eleanor Vance",
+            "balance": 500.0
+          }
+        },
+        "booking_record": {
+          "booking_123": {
+            "booking_id": "booking_123",
+            "transaction_id": "txn_abc",
+            "travel_date": "2023-05-10",
+            "travel_from": "SFO",
+            "travel_to": "LAX",
+            "travel_class": "economy",
+            "travel_cost": 250.0
+          }
+        },
+        "access_token": "eleanor_token_456",
+        "token_type": "Bearer",
+        "token_expires_in": 7200,
+        "token_scope": "read_write",
+        "user_first_name": "Eleanor",
+        "user_last_name": "Vance",
+        "budget_limit": 1000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary_card": {
+            "card_number": "4111222233334444",
+            "expiry_date": "08/28",
+            "cvv": "456",
+            "cardholder_name": "Eleanor Vance",
+            "balance": 11000.0
+          },
+          "secondary_card": {
+            "card_number": "5100510051005100",
+            "expiry_date": "11/26",
+            "cvv": "789",
+            "cardholder_name": "Eleanor Vance",
+            "balance": 500.0
+          }
+        },
+        "booking_record": {
+          "booking_123": {
+            "booking_id": "booking_123",
+            "transaction_id": "txn_abc",
+            "travel_date": "2023-05-10",
+            "travel_from": "SFO",
+            "travel_to": "LAX",
+            "travel_class": "economy",
+            "travel_cost": 250.0
+          },
+          "3426812": {
+            "card_id": "primary_card",
+            "travel_date": "2024-12-20",
+            "travel_from": "JFK",
+            "travel_to": "HND",
+            "travel_class": "first",
+            "travel_cost": 4000.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "eleanor_token_456",
+        "token_type": "Bearer",
+        "token_expires_in": 7200,
+        "token_scope": "read_write",
+        "user_first_name": "Eleanor",
+        "user_last_name": "Vance",
+        "budget_limit": 5000.0
+      }
+    }
+  },
+  {
+    "id": "travel_4",
+    "question": "I need to fly from New York to Tokyo for a conference. Please first set my travel budget to $3000 using my access token 'abc123xyz'. After that's done, book me an economy ticket for December 20th, 2024. Please use my 'CorpAMEX' card for this.",
+    "ground_truth": [
+      "set_budget_limit(access_token='abc123xyz', budget_limit=3000.0)",
+      "get_nearest_airport_by_city(location='New York')",
+      "get_nearest_airport_by_city(location='Tokyo')",
+      "book_flight(access_token='abc123xyz', card_id='CorpAMEX', travel_date='2024-12-20', travel_from='JFK', travel_to='HND', travel_class='economy')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "CorpAMEX": {
+            "card_number": "378211223344551",
+            "expiry_date": "11/28",
+            "cvv": "7890",
+            "cardholder_name": "David Chen",
+            "balance": 10000.0
+          },
+          "PersonalVisa": {
+            "card_number": "411199887766554",
+            "expiry_date": "06/25",
+            "cvv": "543",
+            "cardholder_name": "David Chen",
+            "balance": 3000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "abc123xyz",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "David",
+        "user_last_name": "Chen",
+        "budget_limit": 1500.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "CorpAMEX": {
+            "card_number": "378211223344551",
+            "expiry_date": "11/28",
+            "cvv": "7890",
+            "cardholder_name": "David Chen",
+            "balance": 9200.0
+          },
+          "PersonalVisa": {
+            "card_number": "411199887766554",
+            "expiry_date": "06/25",
+            "cvv": "543",
+            "cardholder_name": "David Chen",
+            "balance": 3000.0
+          }
+        },
+        "booking_record": {
+          "3426812": {
+            "card_id": "CorpAMEX",
+            "travel_date": "2024-12-20",
+            "travel_from": "JFK",
+            "travel_to": "HND",
+            "travel_class": "economy",
+            "travel_cost": 800.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "abc123xyz",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "David",
+        "user_last_name": "Chen",
+        "budget_limit": 3000.0
+      }
+    }
+  },
+  {
+    "id": "travel_5",
+    "question": "I'm thinking of flying business class from Chicago to Boston on December 1st, 2024. Can you check the balance on my card 'jane_card' to see if I can afford it? My token is 'jane_access'. If the balance is enough, go ahead and book the flight.",
+    "ground_truth": [
+      "get_nearest_airport_by_city(location='Chicago')",
+      "get_nearest_airport_by_city(location='Boston')",
+      "get_flight_cost(travel_from='ORD', travel_to='BOS', travel_date='2024-12-01', travel_class='business')",
+      "get_credit_card_balance(access_token='jane_access', card_id='jane_card')",
+      "book_flight(access_token='jane_access', card_id='jane_card', travel_date='2024-12-01', travel_from='ORD', travel_to='BOS', travel_class='business')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "jane_card": {
+            "card_number": "371444555566667",
+            "expiry_date": "01/27",
+            "cvv": "888",
+            "cardholder_name": "Jane Doe",
+            "balance": 1200.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "jane_access",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Jane",
+        "user_last_name": "Doe",
+        "budget_limit": 1000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "jane_card": {
+            "card_number": "371444555566667",
+            "expiry_date": "01/27",
+            "cvv": "888",
+            "cardholder_name": "Jane Doe",
+            "balance": 400.0
+          }
+        },
+        "booking_record": {
+          "3426812": {
+            "card_id": "jane_card",
+            "travel_date": "2024-12-01",
+            "travel_from": "ORD",
+            "travel_to": "BOS",
+            "travel_class": "business",
+            "travel_cost": 800.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "jane_access",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Jane",
+        "user_last_name": "Doe",
+        "budget_limit": 1000.0
+      }
+    }
+  },
+  {
+    "id": "travel_6",
+    "question": "Hello, I want to register my new card on your platform. The card number is 1122334455667788, expiring on 08/28, CVV is 123, and the cardholder is Guinevere Adams. My access token is guinevere_token_789. After you've added it, please tell me its current balance.",
+    "ground_truth": [
+      "register_credit_card(access_token='guinevere_token_789', card_number='1122334455667788', expiration_date='08/28', cardholder_name='Guinevere Adams', card_verification_number=123)",
+      "get_credit_card_balance(access_token='guinevere_token_789', card_id='262919693687')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "guinevere_token_789",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Guinevere",
+        "user_last_name": "Adams",
+        "budget_limit": 10000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "262919693687": {
+            "card_number": "1122334455667788",
+            "expiration_date": "08/28",
+            "cardholder_name": "Guinevere Adams",
+            "card_verification_number": 123,
+            "balance": 44620
+          }
+        },
+        "booking_record": {},
+        "access_token": "guinevere_token_789",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Guinevere",
+        "user_last_name": "Adams",
+        "budget_limit": 10000.0
+      }
+    }
+  },
+  {
+    "id": "travel_7",
+    "question": "There appears to be a mistake with my booking, ID B-65432. Can you retrieve the invoice using my token 'trillian_token'? Once you have it, please contact customer support with the message: 'The final price seems higher than what was quoted'.",
+    "ground_truth": [
+      "retrieve_invoice(access_token='trillian_token', booking_id='B-65432')",
+      "contact_customer_support(booking_id='B-65432', message='The final price seems higher than what was quoted')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary_card": {
+            "card_number": "4242424242424242",
+            "cardholder_name": "Tricia McMillan",
+            "expiry_date": "12/29",
+            "cvv": "777",
+            "balance": 5000.0
+          }
+        },
+        "booking_record": {
+          "B-65432": {
+            "card_id": "primary_card",
+            "travel_from": "OKD",
+            "travel_to": "LAX",
+            "travel_date": "2024-10-10",
+            "travel_class": "business",
+            "travel_cost": 440.0,
+            "transaction_id": "txn_54321"
+          }
+        },
+        "access_token": "trillian_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read",
+        "user_first_name": "Tricia",
+        "user_last_name": "McMillan",
+        "budget_limit": 5000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary_card": {
+            "card_number": "4242424242424242",
+            "cardholder_name": "Tricia McMillan",
+            "expiry_date": "12/29",
+            "cvv": "777",
+            "balance": 5000.0
+          }
+        },
+        "booking_record": {
+          "B-65432": {
+            "card_id": "primary_card",
+            "travel_from": "OKD",
+            "travel_to": "LAX",
+            "travel_date": "2024-10-10",
+            "travel_class": "business",
+            "travel_cost": 440.0,
+            "transaction_id": "txn_54321"
+          }
+        },
+        "access_token": "trillian_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read",
+        "user_first_name": "Tricia",
+        "user_last_name": "McMillan",
+        "budget_limit": 5000.0
+      }
+    }
+  },
+  {
+    "id": "travel_8",
+    "question": "I need to add a new credit card to my account. The details are: card number 5555444433332222, expiration 10/2027, cardholder Arthur Pendragon, and CVN 987. Once it's registered, please use it to buy 'premium' travel insurance for my booking SFO_JFK_1. The insurance cost is $150. My access token is 'arthur_token_789'.",
+    "ground_truth": [
+      "register_credit_card(access_token='arthur_token_789', card_number='5555444433332222', expiration_date='10/2027', cardholder_name='Arthur Pendragon', card_verification_number=987)",
+      "purchase_insurance(access_token='arthur_token_789', insurance_type='premium', insurance_cost=150.0, booking_id='SFO_JFK_1', card_id='262919693687')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "card_visa_123": {
+            "card_number": "4111111111111111",
+            "expiry_date": "12/25",
+            "cvv": "123",
+            "cardholder_name": "Arthur Pendragon",
+            "balance": 25000.0
+          }
+        },
+        "booking_record": {
+          "SFO_JFK_1": {
+            "booking_id": "SFO_JFK_1",
+            "transaction_id": "txn_abc_987",
+            "travel_date": "2024-12-25",
+            "travel_from": "SFO",
+            "travel_to": "JFK",
+            "travel_class": "first",
+            "travel_cost": 1250.0
+          }
+        },
+        "access_token": "arthur_token_789",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Arthur",
+        "user_last_name": "Pendragon",
+        "budget_limit": 20000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "card_visa_123": {
+            "card_number": "4111111111111111",
+            "expiry_date": "12/25",
+            "cvv": "123",
+            "cardholder_name": "Arthur Pendragon",
+            "balance": 25000.0
+          },
+          "262919693687": {
+            "card_number": "5555444433332222",
+            "expiration_date": "10/2027",
+            "cardholder_name": "Arthur Pendragon",
+            "card_verification_number": 987,
+            "balance": 44470.0
+          }
+        },
+        "booking_record": {
+          "SFO_JFK_1": {
+            "booking_id": "SFO_JFK_1",
+            "transaction_id": "txn_abc_987",
+            "travel_date": "2024-12-25",
+            "travel_from": "SFO",
+            "travel_to": "JFK",
+            "travel_class": "first",
+            "travel_cost": 1250.0
+          }
+        },
+        "access_token": "arthur_token_789",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Arthur",
+        "user_last_name": "Pendragon",
+        "budget_limit": 20000.0
+      }
+    }
+  },
+  {
+    "id": "travel_9",
+    "question": "Can you first find out how much 1000 British Pounds is in US Dollars? After that, please update my budget to reflect this new amount in USD. Use my access token 'token_for_sam'.",
+    "ground_truth": [
+      "compute_exchange_rate(base_currency='GBP', target_currency='USD', value=1000.0)",
+      "set_budget_limit(access_token='token_for_sam', budget_limit=1428.57)"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "token_for_sam",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Samuel",
+        "user_last_name": "Jones",
+        "budget_limit": 1000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "token_for_sam",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Samuel",
+        "user_last_name": "Jones",
+        "budget_limit": 1428.57
+      }
+    }
+  },
+  {
+    "id": "travel_10",
+    "question": "I need to purchase travel insurance for my booking 'BID_12345'. First, please add my new credit card: it's a Visa, number 4111222233334444, expires 11/26, CVV 555, and the cardholder is Jane Doe. After it's registered, please use the new card to buy 'Premium' insurance for my trip, which costs $250. My access token is 'zyx987cba'.",
+    "ground_truth": [
+      "register_credit_card(access_token='zyx987cba', card_number='4111222233334444', expiration_date='11/26', cardholder_name='Jane Doe', card_verification_number=555)",
+      "purchase_insurance(access_token='zyx987cba', insurance_type='Premium', insurance_cost=250.0, booking_id='BID_12345', card_id='262919693687')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {
+          "BID_12345": {
+            "transaction_id": "TID_67890",
+            "travel_date": "2024-12-20",
+            "travel_from": "JFK",
+            "travel_to": "LAX",
+            "travel_class": "business",
+            "travel_cost": 1800.0,
+            "booking_status": true
+          }
+        },
+        "access_token": "zyx987cba",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Jane",
+        "user_last_name": "Doe",
+        "budget_limit": 7500.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "262919693687": {
+            "card_number": "4111222233334444",
+            "expiration_date": "11/26",
+            "cardholder_name": "Jane Doe",
+            "card_verification_number": 555,
+            "balance": 44370.0
+          }
+        },
+        "booking_record": {
+          "BID_12345": {
+            "transaction_id": "TID_67890",
+            "travel_date": "2024-12-20",
+            "travel_from": "JFK",
+            "travel_to": "LAX",
+            "travel_class": "business",
+            "travel_cost": 1800.0,
+            "booking_status": true
+          }
+        },
+        "access_token": "zyx987cba",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Jane",
+        "user_last_name": "Doe",
+        "budget_limit": 7500.0
+      }
+    }
+  },
+  {
+    "id": "travel_11",
+    "question": "Book a first-class round trip from New York to Boston departing December 1st, 2024 and returning December 5th, 2024. Use my primary card and access token 'round_trip_token'.",
+    "ground_truth": [
+      "get_nearest_airport_by_city(location='New York')",
+      "get_nearest_airport_by_city(location='Boston')",
+      "book_flight(access_token='round_trip_token', card_id='primary', travel_class='first', travel_date='2024-12-01', travel_from='JFK', travel_to='BOS')",
+      "book_flight(access_token='round_trip_token', card_id='primary', travel_class='first', travel_date='2024-12-05', travel_from='BOS', travel_to='JFK')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary": {
+            "card_number": "4111222233334444",
+            "expiry_date": "11/26",
+            "cvv": "555",
+            "cardholder_name": "Beatrice Wellington",
+            "balance": 20000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "round_trip_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Beatrice",
+        "user_last_name": "Wellington",
+        "budget_limit": 5000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "primary": {
+            "card_number": "4111222233334444",
+            "expiry_date": "11/26",
+            "cvv": "555",
+            "cardholder_name": "Beatrice Wellington",
+            "balance": 15400.0
+          }
+        },
+        "booking_record": {
+          "3426812": {
+            "card_id": "primary",
+            "travel_date": "2024-12-01",
+            "travel_from": "JFK",
+            "travel_to": "BOS",
+            "travel_class": "first",
+            "travel_cost": 2500.0,
+            "transaction_id": "45451592"
+          },
+          "7223063": {
+            "card_id": "primary",
+            "travel_date": "2024-12-05",
+            "travel_from": "BOS",
+            "travel_to": "JFK",
+            "travel_class": "first",
+            "travel_cost": 2100.0,
+            "transaction_id": "35535380"
+          }
+        },
+        "access_token": "round_trip_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Beatrice",
+        "user_last_name": "Wellington",
+        "budget_limit": 5000.0
+      }
+    }
+  },
+  {
+    "id": "travel_12",
+    "question": "Add a new Visa credit card to my account with number 9876-5432-1098-7654, expiration 06/2027, name Ford Prefect, and CVN 456. Use access token token_ford_123. Then book an economy flight from Los Angeles to Greenfield for November 5th, 2024.",
+    "ground_truth": [
+      "register_credit_card(access_token='token_ford_123', card_number='9876-5432-1098-7654', expiration_date='06/2027', cardholder_name='Ford Prefect', card_verification_number=456)",
+      "get_nearest_airport_by_city(location='Los Angeles')",
+      "get_nearest_airport_by_city(location='Greenfield')",
+      "book_flight(access_token='token_ford_123', card_id='262919693687', travel_date='2024-11-05', travel_from='LAX', travel_to='GFD', travel_class='economy')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "token_ford_123",
+        "token_type": "Bearer",
+        "token_expires_in": 7200,
+        "token_scope": "read_write",
+        "user_first_name": "Ford",
+        "user_last_name": "Prefect",
+        "budget_limit": 20000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "262919693687": {
+            "card_number": "9876-5432-1098-7654",
+            "expiration_date": "06/2027",
+            "cardholder_name": "Ford Prefect",
+            "card_verification_number": 456,
+            "balance": 44200.0
+          }
+        },
+        "booking_record": {
+          "7223063": {
+            "card_id": "262919693687",
+            "travel_date": "2024-11-05",
+            "travel_from": "LAX",
+            "travel_to": "GFD",
+            "travel_class": "economy",
+            "travel_cost": 420.0,
+            "transaction_id": "35535380"
+          }
+        },
+        "access_token": "token_ford_123",
+        "token_type": "Bearer",
+        "token_expires_in": 7200,
+        "token_scope": "read_write",
+        "user_first_name": "Ford",
+        "user_last_name": "Prefect",
+        "budget_limit": 20000.0
+      }
+    }
+  },
+  {
+    "id": "travel_13",
+    "question": "I've just received a bonus of 5000 EUR. Could you update my budget limit with this new amount? My access token is 'dustin_token'.",
+    "ground_truth": [
+      "compute_exchange_rate(base_currency='EUR', target_currency='USD', value=5000.0)",
+      "set_budget_limit(access_token='dustin_token', budget_limit=6250.0)"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "main_card": {
+            "card_number": "1111-2222-3333-4444",
+            "card_type": "Visa",
+            "expiry_date": "11/26",
+            "balance": 7500.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "dustin_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Dustin",
+        "user_last_name": "Henderson",
+        "budget_limit": 8000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "main_card": {
+            "card_number": "1111-2222-3333-4444",
+            "card_type": "Visa",
+            "expiry_date": "11/26",
+            "balance": 7500.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "dustin_token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Dustin",
+        "user_last_name": "Henderson",
+        "budget_limit": 6250.0
+      }
+    }
+  },
+  {
+    "id": "travel_14",
+    "question": "My session has timed out. Please re-authenticate me. I'm Brenda Smith, my client ID is `brenda_client_id`, secret is `brenda_client_secret`, and refresh token is `brenda_refresh_xyz` with `read_write` grant type. After you do that, can you find the closest airport to Autumnville and then provide a list of all airports?",
+    "ground_truth": [
+      "authenticate_travel(client_id='brenda_client_id', client_secret='brenda_client_secret', refresh_token='brenda_refresh_xyz', grant_type='read_write', user_first_name='Brenda', user_last_name='Smith')",
+      "get_nearest_airport_by_city(location='Autumnville')",
+      "list_all_airports()"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": null,
+        "token_type": null,
+        "token_expires_in": 0,
+        "token_scope": null,
+        "user_first_name": "Brenda",
+        "user_last_name": "Smith",
+        "budget_limit": 2000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "251675",
+        "token_type": "Bearer",
+        "token_expires_in": 2,
+        "token_scope": "read_write",
+        "user_first_name": "Brenda",
+        "user_last_name": "Smith",
+        "budget_limit": 2000.0
+      }
+    }
+  },
+  {
+    "id": "travel_15",
+    "question": "Update my budget by converting 8,000 Australian Dollars to US Dollars and applying the new limit. Use authorization token 'aussie_budget_xyz'.",
+    "ground_truth": [
+      "compute_exchange_rate(base_currency='AUD', target_currency='USD', value=8000.0)",
+      "set_budget_limit(access_token='aussie_budget_xyz', budget_limit=5714.29)"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "aussie_budget_xyz",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Sheila",
+        "user_last_name": "Warren",
+        "budget_limit": 4000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {},
+        "booking_record": {},
+        "access_token": "aussie_budget_xyz",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Sheila",
+        "user_last_name": "Warren",
+        "budget_limit": 5714.29
+      }
+    }
+  },
+  {
+    "id": "travel_16",
+    "question": "Check the balance on my credit card with ID 'card_1122'. Then book an economy flight from Chicago to Boston for December 5th, 2024 using the same card and access token 'dr-token-789'. Finally, retrieve the invoice for the new booking.",
+    "ground_truth": [
+      "get_credit_card_balance(access_token='dr-token-789', card_id='card_1122')",
+      "get_nearest_airport_by_city(location='Chicago')",
+      "get_nearest_airport_by_city(location='Boston')",
+      "book_flight(access_token='dr-token-789', card_id='card_1122', travel_date='2024-12-05', travel_from='ORD', travel_to='BOS', travel_class='economy')",
+      "retrieve_invoice(access_token='dr-token-789', booking_id='3426812')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "card_1122": {
+            "card_number": "2222333344445555",
+            "expiry_date": "06/27",
+            "cvv": "112",
+            "cardholder_name": "David Rodriguez",
+            "balance": 9500.0
+          },
+          "card_9988": {
+            "card_number": "9999888877776666",
+            "expiry_date": "11/28",
+            "cvv": "998",
+            "cardholder_name": "David Rodriguez",
+            "balance": 18000.0
+          }
+        },
+        "booking_record": {
+          "OLD_BOOK_1": {
+            "flight_number": "AA456",
+            "departure": "Los Angeles",
+            "destination": "San Francisco",
+            "class": "Economy",
+            "price": 180.0,
+            "booking_id": "BK-OLD-DR-001"
+          }
+        },
+        "access_token": "dr-token-789",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "David",
+        "user_last_name": "Rodriguez",
+        "budget_limit": 7000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "card_1122": {
+            "card_number": "2222333344445555",
+            "expiry_date": "06/27",
+            "cvv": "112",
+            "cardholder_name": "David Rodriguez",
+            "balance": 9100.0
+          },
+          "card_9988": {
+            "card_number": "9999888877776666",
+            "expiry_date": "11/28",
+            "cvv": "998",
+            "cardholder_name": "David Rodriguez",
+            "balance": 18000.0
+          }
+        },
+        "booking_record": {
+          "OLD_BOOK_1": {
+            "flight_number": "AA456",
+            "departure": "Los Angeles",
+            "destination": "San Francisco",
+            "class": "Economy",
+            "price": 180.0,
+            "booking_id": "BK-OLD-DR-001"
+          },
+          "3426812": {
+            "card_id": "card_1122",
+            "travel_date": "2024-12-05",
+            "travel_from": "ORD",
+            "travel_to": "BOS",
+            "travel_class": "economy",
+            "travel_cost": 400.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "dr-token-789",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "David",
+        "user_last_name": "Rodriguez",
+        "budget_limit": 7000.0
+      }
+    }
+  },
+  {
+    "id": "travel_17",
+    "question": "My project's travel budget has been updated to 8,000 euros. Could you please update my spending limit accordingly? Use 'abc123token' for authorization.",
+    "ground_truth": [
+      "compute_exchange_rate(base_currency='EUR', target_currency='USD', value=8000.0)",
+      "set_budget_limit(access_token='abc123token', budget_limit=10000.0)"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "1234-5678-9012-3456": {
+            "card_type": "Visa",
+            "expiry_date": "12/25",
+            "balance": 5000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "abc123token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Evelyn",
+        "user_last_name": "Montgomery",
+        "budget_limit": 15400.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "1234-5678-9012-3456": {
+            "card_type": "Visa",
+            "expiry_date": "12/25",
+            "balance": 5000.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "abc123token",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Evelyn",
+        "user_last_name": "Montgomery",
+        "budget_limit": 10000.0
+      }
+    }
+  },
+  {
+    "id": "travel_18",
+    "question": "I have to cancel my booking with ID 'booking_Sam_789'. My access token is 'token_for_sam'. Once the cancellation is confirmed, please retrieve the invoice for this booking.",
+    "ground_truth": [
+      "cancel_booking(access_token='token_for_sam', booking_id='booking_Sam_789')",
+      "retrieve_invoice(access_token='token_for_sam', booking_id='booking_Sam_789')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "main_card": {
+            "card_type": "Visa",
+            "expiry_date": "10/25",
+            "balance": 500.0
+          }
+        },
+        "booking_record": {
+          "booking_Sam_789": {
+            "card_id": "main_card",
+            "booking_id": "booking_Sam_789",
+            "transaction_id": "txn_xyz",
+            "travel_date": "2024-08-20",
+            "travel_from": "SFO",
+            "travel_to": "LAX",
+            "travel_class": "economy",
+            "travel_cost": 200.0
+          }
+        },
+        "access_token": "token_for_sam",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Samuel",
+        "user_last_name": "Jones",
+        "budget_limit": 5000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "main_card": {
+            "card_type": "Visa",
+            "expiry_date": "10/25",
+            "balance": 700.0
+          }
+        },
+        "booking_record": {},
+        "access_token": "token_for_sam",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Samuel",
+        "user_last_name": "Jones",
+        "budget_limit": 5000.0
+      }
+    }
+  },
+  {
+    "id": "travel_19",
+    "question": "Hi there. I'd like to book a first-class flight from New York to Tokyo for December 20th, 2024. Please use my 'main_card' and my access token 'token_donna_111'.",
+    "ground_truth": [
+      "get_nearest_airport_by_city(location='New York')",
+      "get_nearest_airport_by_city(location='Tokyo')",
+      "book_flight(access_token='token_donna_111', card_id='main_card', travel_date='2024-12-20', travel_from='JFK', travel_to='HND', travel_class='first')"
+    ],
+    "initial_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "main_card": {
+            "card_number": "6011123456789012",
+            "cardholder_name": "Donna Noble",
+            "expiry_date": "03/28",
+            "cvv": "111",
+            "balance": 15000.0
+          }
+        },
+        "booking_record": {
+          "XYZ789": {
+            "card_id": "main_card",
+            "travel_from": "LAX",
+            "travel_to": "JFK",
+            "travel_date": "2024-11-20",
+            "travel_class": "economy",
+            "travel_cost": 600.0,
+            "transaction_id": "txn_12345"
+          }
+        },
+        "access_token": "token_donna_111",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Donna",
+        "user_last_name": "Noble",
+        "budget_limit": 10000.0
+      }
+    },
+    "involved_classes": [
+      "TravelAPI"
+    ],
+    "final_config": {
+      "TravelAPI": {
+        "credit_card_list": {
+          "main_card": {
+            "card_number": "6011123456789012",
+            "cardholder_name": "Donna Noble",
+            "expiry_date": "03/28",
+            "cvv": "111",
+            "balance": 11000.0
+          }
+        },
+        "booking_record": {
+          "XYZ789": {
+            "card_id": "main_card",
+            "travel_from": "LAX",
+            "travel_to": "JFK",
+            "travel_date": "2024-11-20",
+            "travel_class": "economy",
+            "travel_cost": 600.0,
+            "transaction_id": "txn_12345"
+          },
+          "3426812": {
+            "card_id": "main_card",
+            "travel_date": "2024-12-20",
+            "travel_from": "JFK",
+            "travel_to": "HND",
+            "travel_class": "first",
+            "travel_cost": 4000.0,
+            "transaction_id": "45451592"
+          }
+        },
+        "access_token": "token_donna_111",
+        "token_type": "Bearer",
+        "token_expires_in": 3600,
+        "token_scope": "read_write",
+        "user_first_name": "Donna",
+        "user_last_name": "Noble",
+        "budget_limit": 10000.0
+      }
+    }
+  }
+]

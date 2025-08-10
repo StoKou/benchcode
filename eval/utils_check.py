@@ -1,0 +1,253 @@
+import ast
+import json
+from typing import List, Dict, Any
+import json
+import os
+from eval.utils import transform_func_to_json
+def is_subsequence(subsequence: List[Dict[str, Any]], sequence: List[Dict[str, Any]]) -> bool:
+    """
+    判断subsequence是否为sequence的子序列（保持顺序）
+    直接比较JSON格式的数据
+    
+    Args:
+        subsequence: 待检查的子序列，包含JSON格式的函数调用
+        sequence: 主序列，包含JSON格式的函数调用
+    
+    Returns:
+        如果subsequence是sequence的子序列则返回True，否则返回False
+    """
+    if not subsequence:
+        return True
+    if not sequence:
+        return False
+    
+    i = 0  # subsequence的指针
+    j = 0  # sequence的指针
+    
+    while i < len(subsequence) and j < len(sequence):
+        if subsequence[i] == sequence[j]:
+            i += 1
+        j += 1
+    
+    return i == len(subsequence)
+
+def is_subsequence_unordered(subset: List[Dict[str, Any]], full_set: List[Dict[str, Any]]) -> bool:
+    """
+    判断subset是否为full_set的无序子序列（不需要保持顺序，但subset中的每个元素都要在full_set中找到）
+    直接比较JSON格式的数据
+    
+    Args:
+        subset: 待检查的子集，包含JSON格式的函数调用
+        full_set: 完整集合，包含JSON格式的函数调用
+    
+    Returns:
+        如果subset的所有元素都在full_set中则返回True，否则返回False
+    """
+    if not subset:
+        return True
+    if not full_set:
+        return False
+    
+    # 创建full_set的副本，避免修改原列表
+    full_set_copy = full_set.copy()
+    
+    for item in subset:
+        if item in full_set_copy:
+            full_set_copy.remove(item)  # 移除匹配的元素，避免重复计算
+        else:
+            return False
+    
+    return True
+
+# TODO：不接入使用
+def check_execute_result(list1: List[Dict[str, Any]], list2: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    检查执行结果，比较两个JSON格式的函数调用列表
+    
+    Args:
+        list1: 第一个JSON格式的函数调用列表
+        list2: 第二个JSON格式的函数调用列表
+    
+    Returns:
+        检查结果字典
+    """
+    # 先检查无序子序列
+    unordered_result = is_subsequence_unordered(list1, list2)
+    if not unordered_result:
+        return {
+            'valid': False,
+            'valid_type': 'is_subsequence_unordered'
+        }
+    
+    # 再检查有序子序列
+    ordered_result = is_subsequence(list1, list2)
+    if not ordered_result:
+        return {
+            'valid': False,
+            'valid_type': 'is_subsequence'
+        }
+    
+    # 全部正确
+    return {'valid': True}
+
+def eval_extract_file_content(file_path):
+    """
+    输入一个文件路径，输出一个list
+    1. 读取文件路径下的config.json文件，读取model_name
+    2. 拼接成为新路径，读取新路径下面的result_valid.json文件
+    3. 读取items里面的所有内容，返回一个list
+    """
+    try:
+        # 读取config.json文件
+        config_path = os.path.join(file_path, 'config.json')
+        with open(config_path, 'r', encoding='utf-8') as f:
+            config = json.load(f)
+        
+        # 修改：从runner对象中读取model_name
+        model_name = config.get('runner', {}).get('model_name', '')
+        
+        # 拼接新路径
+        new_path = os.path.join(file_path, model_name, 'result_valid.json')
+        
+        # 读取result_valid.json文件
+        with open(new_path, 'r', encoding='utf-8') as f:
+            result_data = json.load(f)
+        
+        # 提取items里面的内容
+        items = result_data.get('items', [])
+        return items
+        
+    except Exception as e:
+        print(f"读取文件时出错: {e}")
+        return []
+
+def eval_extract_task_content(json_obj)->List[Dict[str, Any]]:
+    """
+    输入一个json对象，根据raw_data和valid_data提取相同id的内容
+    封装成为{id：id，ground_truth:ground_truth，model_response：current_model_response_extract，
+             initial_config: initial_config, involved_class: involved_classes[0]}
+    返回一个长度和raw_data相同长度的list
+    """
+    try:
+        valid_data = json_obj.get('valid', {})
+        raw_data = valid_data.get('raw_data', [])
+        current_model_response_extract = valid_data.get('valid_data', {}).get('current_model_response_extract', [])
+        
+        result_list = []
+        
+        # 创建model_response的映射字典，方便查找
+        model_response_dict = {}
+        for response_item in current_model_response_extract:
+            for key, value in response_item.items():
+                model_response_dict[key] = value
+        
+        # 遍历raw_data，提取对应的内容
+        for raw_item in raw_data:
+            item_id = raw_item.get('id', '')
+            ground_truth = raw_item.get('ground_truth', [])
+            model_response = model_response_dict.get(item_id, [])
+            
+            # 新增：提取initial_config和involved_classes的第一个元素
+            initial_config = raw_item.get('initial_config', {})
+            involved_classes = raw_item.get('involved_classes', [])
+            involved_class = involved_classes[0] if involved_classes else ''
+            
+            result_item = {
+                'id': item_id,
+                'ground_truth': ground_truth,
+                'model_response': model_response,
+                'initial_config': initial_config,
+                'involved_class': involved_class
+            }
+            result_list.append(result_item)
+        
+        return result_list
+        
+    except Exception as e:
+        print(f"处理JSON数据时出错: {e}")
+        return []
+
+def check_func_call(ground_truth: List[str], model_response: List[str]) -> Dict[str, Any]:
+    """
+    检查函数调用，判断ground_truth中的所有函数调用是否都在model_response中出现
+    
+    Args:
+        ground_truth: 真实答案的函数调用列表
+        model_response: 模型响应的函数调用列表
+    
+    Returns:
+        检查结果字典，包含valid字段和详细信息
+    """
+    # 导入transform_func_to_json函数
+    import sys
+    import os
+    sys.path.append(os.path.dirname(__file__))
+    # from utils import transform_func_to_json
+    
+    try:
+        # 首先调用transform_func_to_json进行转化
+        gt_json = transform_func_to_json(ground_truth)
+        mr_json = transform_func_to_json(model_response)
+        
+        # 如果ground_truth为空，直接返回True
+        if not gt_json:
+            return {'valid': True, 'reason': 'ground_truth为空'}
+        
+        # 如果model_response为空但ground_truth不为空，返回False
+        if not mr_json:
+            return {'valid': False, 'reason': 'model_response为空但ground_truth不为空'}
+        
+        # 使用双指针进行判断
+        i = 0  # ground_truth的指针
+        j = 0  # model_response的指针
+        matched_items = []
+        unmatched_items = []
+        
+        while i < len(gt_json):
+            gt_item = gt_json[i]
+            found = False
+            
+            # 从当前位置开始在model_response中查找匹配项
+            while j < len(mr_json):
+                mr_item = mr_json[j]
+                
+                # 检查func_name和params是否完全匹配
+                if (gt_item.get('func_name') == mr_item.get('func_name') and 
+                    gt_item.get('params') == mr_item.get('params')):
+                    matched_items.append(gt_item)
+                    found = True
+                    j += 1  # 移动model_response指针
+                    break
+                j += 1
+            
+            if not found:
+                unmatched_items.append(gt_item)
+                # 重置j指针，为下一个ground_truth项从头开始搜索
+                j = 0
+            
+            i += 1  # 移动ground_truth指针
+        
+        # 判断是否所有ground_truth中的项都找到了匹配
+        if len(unmatched_items) == 0:
+            return {
+                'valid': True,
+                'matched_count': len(matched_items),
+                'total_count': len(gt_json),
+                'matched_items': matched_items
+            }
+        else:
+            return {
+                'valid': False,
+                'matched_count': len(matched_items),
+                'total_count': len(gt_json),
+                'matched_items': matched_items,
+                'unmatched_items': unmatched_items,
+                'reason': f'有{len(unmatched_items)}个项未匹配'
+            }
+            
+    except Exception as e:
+        return {
+            'valid': False,
+            'error': str(e),
+            'reason': f'处理过程中出错: {e}'
+        }

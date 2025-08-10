@@ -1,0 +1,46 @@
+[
+  {
+    "success": false,
+    "index": 7,
+    "error": "can only concatenate str (not \"NoneType\") to str",
+    "thread_id": 129891353753152,
+    "original_data": {
+      "id": "async_6",
+      "question": "I need to fly from New York to Tokyo for a conference. Please set my travel budget to $3000 using my access token 'abc123xyz'. After that's done, book me an economy ticket for December 20th, 2024. Please use my 'CorpAMEX' card for this.",
+      "initial_config": {
+        "TravelAPI": {
+          "credit_card_list": {
+            "CorpAMEX": {
+              "card_number": "378211223344551",
+              "expiry_date": "11/28",
+              "cvv": "7890",
+              "cardholder_name": "David Chen",
+              "balance": 10000.0
+            },
+            "PersonalVisa": {
+              "card_number": "411199887766554",
+              "expiry_date": "06/25",
+              "cvv": "543",
+              "cardholder_name": "David Chen",
+              "balance": 3000.0
+            }
+          },
+          "booking_record": {},
+          "access_token": "abc123xyz",
+          "token_type": "Bearer",
+          "token_expires_in": 3600,
+          "token_scope": "read_write",
+          "user_first_name": "David",
+          "user_last_name": "Chen",
+          "budget_limit": 1500.0
+        }
+      },
+      "ground_truth": [
+        "set_budget_limit(access_token='abc123xyz', budget_limit=3000.0)",
+        "get_nearest_airport_by_city(location='New York')",
+        "get_nearest_airport_by_city(location='Tokyo')",
+        "book_flight(access_token='abc123xyz', card_id='CorpAMEX', travel_date='2024-12-20', travel_from='JFK', travel_to='HND', travel_class='economy')"
+      ]
+    }
+  }
+]

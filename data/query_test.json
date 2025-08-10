@@ -1,0 +1,4446 @@
+[
+  {
+    "id": "Data Structure & Collection Management_0#file_0",
+    "question": "{id:Data Structure & Collection Management_0,question:I have a list of integers [1, 2, 3, 4, 5]. I want to find the 3rd largest element. Then, I want to convert the result to a float if possible, or keep it as a string otherwise.}{id:file_0,question:Locate a file with \"ideas\" in its name within the 'documents' folder, display its contents, and create a backup copy named 'ideas_backup.txt' in the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_0",
+        "question": "I have a list of integers [1, 2, 3, 4, 5]. I want to find the 3rd largest element. Then, I want to convert the result to a float if possible, or keep it as a string otherwise.",
+        "ground_truth": [
+          "find_kth_largest(nums=[5, 4, 3, 2, 1], k=3)",
+          "convert_to_float_or_string(input_string=3)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 3,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_0",
+        "question": "Locate a file with \"ideas\" in its name within the 'documents' folder, display its contents, and create a backup copy named 'ideas_backup.txt' in the same directory.",
+        "ground_truth": [
+          "cd(folder='documents')",
+          "find(name='ideas')",
+          "cat(file_name='ideas.txt')",
+          "cp(source='ideas.txt', destination='ideas_backup.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "simona": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "ideas.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      },
+                      "Archived": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "past_projects": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "simona": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "ideas.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      },
+                      "Archived": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "past_projects": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "ideas_backup.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_1#file_1",
+    "question": "{id:Data Structure & Collection Management_1,question:Given a list of numbers [1.1, 2.2, 3.3, 4.4], convert them to integers and count the total number of elements.}{id:file_1,question:Calculate the disk usage of current directory, create a new directory named after the usage value, enter it, and generate a PDF file named using the total bytes in 'number.pdf' format.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_1",
+        "question": "Given a list of numbers [1.1, 2.2, 3.3, 4.4], convert them to integers and count the total number of elements.",
+        "ground_truth": [
+          "to_integer_list(float_list=[1.1, 2.2, 3.3, 4.4])",
+          "count_elements_in_object(obj=[1, 2, 3, 4])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 4,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_1",
+        "question": "Calculate the disk usage of current directory, create a new directory named after the usage value, enter it, and generate a PDF file named using the total bytes in 'number.pdf' format.",
+        "ground_truth": [
+          "du(human_readable=False)",
+          "mkdir(dir_name='79')",
+          "cd(folder='79')",
+          "touch(file_name='79.pdf')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Akab": {
+                "type": "directory",
+                "contents": {
+                  "VisionX": {
+                    "type": "directory",
+                    "contents": {
+                      "config_main.txt": {
+                        "type": "file",
+                        "content": "This is the main configuration file. Note: deprecated features are listed here."
+                      }
+                    }
+                  },
+                  "Archives": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Akab": {
+                "type": "directory",
+                "contents": {
+                  "VisionX": {
+                    "type": "directory",
+                    "contents": {
+                      "config_main.txt": {
+                        "type": "file",
+                        "content": "This is the main configuration file. Note: deprecated features are listed here."
+                      }
+                    }
+                  },
+                  "Archives": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "79": {
+                    "type": "directory",
+                    "contents": {
+                      "79.pdf": {
+                        "type": "file",
+                        "content": ""
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_2#file_2",
+    "question": "{id:Data Structure & Collection Management_2,question:Given a fraction 3/4, simplify it and then combine each character of the simplified fraction with the string 'hello'.}{id:file_2,question:Compare 'version_A.log' and 'version_B.log' in the 'archive' directory by generating a 'delta.log' file containing their differences, then relocate this file to the parent directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_2",
+        "question": "Given a fraction 3/4, simplify it and then combine each character of the simplified fraction with the string 'hello'.",
+        "ground_truth": [
+          "get_simplified_fraction(numerator=3, denominator=4)",
+          "combine_characters(a='3/4', b='hello')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "3h/e4llo",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_2",
+        "question": "Compare 'version_A.log' and 'version_B.log' in the 'archive' directory by generating a 'delta.log' file containing their differences, then relocate this file to the parent directory.",
+        "ground_truth": [
+          "cd(folder='archive')",
+          "diff(file_name1='version_A.log', file_name2='version_B.log')",
+          "echo(content='- 2024-04-01 09:12:34 INFO Service started on port 8080\\n+ 2024-04-01 09:12:34 INFO Service started on port 9090\\n- 2024-04-01 09:13:05 INFO User login: alice@example.com\\n+ 2024-04-01 09:13:05 INFO User login: bob@example.com\\n- 2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101\\n+ 2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101', file_name='delta.log')",
+          "mv(source='delta.log', destination='..')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "version_A.log": {
+                        "type": "file",
+                        "content": "2024-04-01 09:12:34 INFO Service started on port 8080\n2024-04-01 09:13:05 INFO User login: alice@example.com\n2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101"
+                      },
+                      "version_B.log": {
+                        "type": "file",
+                        "content": "2024-04-01 09:12:34 INFO Service started on port 9090\n2024-04-01 09:13:05 INFO User login: bob@example.com\n2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "version_A.log": {
+                        "type": "file",
+                        "content": "2024-04-01 09:12:34 INFO Service started on port 8080\n2024-04-01 09:13:05 INFO User login: alice@example.com\n2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101"
+                      },
+                      "version_B.log": {
+                        "type": "file",
+                        "content": "2024-04-01 09:12:34 INFO Service started on port 9090\n2024-04-01 09:13:05 INFO User login: bob@example.com\n2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101"
+                      },
+                      "..": {
+                        "type": "file",
+                        "content": "- 2024-04-01 09:12:34 INFO Service started on port 8080\n+ 2024-04-01 09:12:34 INFO Service started on port 9090\n- 2024-04-01 09:13:05 INFO User login: alice@example.com\n+ 2024-04-01 09:13:05 INFO User login: bob@example.com\n- 2024-04-01 09:14:12 DEBUG Cache miss for key: user_profile_101\n+ 2024-04-01 09:14:12 DEBUG Cache hit for key: user_profile_101"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_3#file_3",
+    "question": "{id:Data Structure & Collection Management_3,question:Flatten a nested list [[1, 2], [3, 4], [5, 6]] and then calculate the sum of the numbers.}{id:file_3,question:Add the following data to 'DataSet1.csv' in the current directory:\n'DataSet1.csv' in the 'project' directory: 'Student | Math | Computer Science\\nAlice | 5 | 9\\nBob | 10 | 7'\nVerify that 'Alice' is present in the file and count the total number of words.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_3",
+        "question": "Flatten a nested list [[1, 2], [3, 4], [5, 6]] and then calculate the sum of the numbers.",
+        "ground_truth": [
+          "flatten_nested_list(nested_list=[[1, 2], [3, 4], [5, 6]])",
+          "sum_or_average(numbers=[1, 2, 3, 4, 5, 6])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 21,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_3",
+        "question": "Add the following data to 'DataSet1.csv' in the current directory:\n'DataSet1.csv' in the 'project' directory: 'Student | Math | Computer Science\\nAlice | 5 | 9\\nBob | 10 | 7'\nVerify that 'Alice' is present in the file and count the total number of words.",
+        "ground_truth": [
+          "echo(content='Student | Math | Computer Science\\nAlice | 5 | 9\\nBob | 10 | 7', file_name='DataSet1.csv')",
+          "grep(file_name='DataSet1.csv', pattern='Alice')",
+          "wc(file_name='DataSet1.csv', mode='w')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "DataSet1.csv": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "DataSet1.csv": {
+                    "type": "file",
+                    "content": "Student | Math | Computer Science\nAlice | 5 | 9\nBob | 10 | 7"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_4#file_4",
+    "question": "{id:Data Structure & Collection Management_4,question:Given a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]], flatten the list and convert each integer to a string. Then, sort the list of strings in ascending order.}{id:file_4,question:Create an empty file 'DataSet1.csv' in the current 'project' directory with this header row:\nName,Metric1,Metric2\nThen display the entire file contents to verify proper creation.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_4",
+        "question": "Given a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]], flatten the list and convert each integer to a string. Then, sort the list of strings in ascending order.",
+        "ground_truth": [
+          "flatten_extend(list_of_lists=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "list_to_string_list(lst=[1, 2, 3, 4, 5, 6, 7, 8, 9])",
+          "in_place_sort(lst=['1', '2', '3', '4', '5', '6', '7', '8', '9'])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_4",
+        "question": "Create an empty file 'DataSet1.csv' in the current 'project' directory with this header row:\nName,Metric1,Metric2\nThen display the entire file contents to verify proper creation.",
+        "ground_truth": [
+          "touch(file_name='DataSet1.csv')",
+          "echo(content='Name,Metric1,Metric2', file_name='DataSet1.csv')",
+          "cat(file_name='DataSet1.csv')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "DataSet1.csv": {
+                    "type": "file",
+                    "content": "Name,Metric1,Metric2"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_5#file_5",
+    "question": "{id:Data Structure & Collection Management_5,question:Given an array of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], filter the array to include only those elements that fall within the range of 3 to 8, then create a list of tuples from the filtered array, and finally count the number of unique 2-grams in the list of tuples.}{id:file_5,question:I want to organize my archived ideas. First, create a new directory called `ArchivedIdeas`. Next, copy the `IdeasArchive.txt` file into this new directory. To finish, please navigate into the `ArchivedIdeas` directory and display the content of the copied file to confirm the backup.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_5",
+        "question": "Given an array of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], filter the array to include only those elements that fall within the range of 3 to 8, then create a list of tuples from the filtered array, and finally count the number of unique 2-grams in the list of tuples.",
+        "ground_truth": [
+          "filter_array_elements(arr=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], min_value=3, max_value=8)",
+          "create_tuple_list(original_list=[3, 4, 5, 6, 7, 8])",
+          "count_ngrams(words=[[3, 0], [4, 1], [5, 2], [6, 3], [7, 4], [8, 5]], n=2)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 5,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_5",
+        "question": "I want to organize my archived ideas. First, create a new directory called `ArchivedIdeas`. Next, copy the `IdeasArchive.txt` file into this new directory. To finish, please navigate into the `ArchivedIdeas` directory and display the content of the copied file to confirm the backup.",
+        "ground_truth": [
+          "mkdir(dir_name='ArchivedIdeas')",
+          "cp(source='IdeasArchive.txt', destination='ArchivedIdeas')",
+          "cd(folder='ArchivedIdeas')",
+          "cat(file_name='IdeasArchive.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "simona": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "ideas.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      },
+                      "Archived": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "past_projects": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "TeamNotes.txt": {
+                        "type": "file",
+                        "content": ""
+                      }
+                    }
+                  },
+                  "Archived": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "IdeasArchive.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "simona": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "ideas.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      },
+                      "Archived": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "past_projects": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "TeamNotes.txt": {
+                        "type": "file",
+                        "content": ""
+                      }
+                    }
+                  },
+                  "Archived": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "IdeasArchive.txt": {
+                    "type": "file",
+                    "content": "Collaboration leads to success. Innovation ignites growth."
+                  },
+                  "ArchivedIdeas": {
+                    "type": "directory",
+                    "contents": {
+                      "IdeasArchive.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_6#file_6",
+    "question": "{id:Data Structure & Collection Management_6,question:I have a dictionary `{'key1': 'value1', 'key2': 'value2'}`. I want to find the first key that contains 'value1' in its value. Then, I want to generate a UUID from the found key.}{id:file_6,question:Navigate to the 'tmp' directory, read 'file3.txt', and create a new 'file3.docx' file with identical content.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_6",
+        "question": "I have a dictionary `{'key1': 'value1', 'key2': 'value2'}`. I want to find the first key that contains 'value1' in its value. Then, I want to generate a UUID from the found key.",
+        "ground_truth": [
+          "find_value_in_nested_dictionary(dict={'key1': 'value1', 'key2': 'value2'}, value='value1')",
+          "generate_uuid_from_string(string='key1')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "6f724a22-9e5c-589e-bbc3-a8c0a8b95aae",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_6",
+        "question": "Navigate to the 'tmp' directory, read 'file3.txt', and create a new 'file3.docx' file with identical content.",
+        "ground_truth": [
+          "cd(folder='tmp')",
+          "cat(file_name='file3.txt')",
+          "echo(content='Nothing important here. Yet another line.', file_name='file3.docx')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "tmp": {
+                    "type": "directory",
+                    "contents": {
+                      "file1.txt": {
+                        "type": "file",
+                        "content": "This is some important data. Another line of text."
+                      },
+                      "file2.txt": {
+                        "type": "file",
+                        "content": "Just some random text. More important data here."
+                      },
+                      "file3.txt": {
+                        "type": "file",
+                        "content": "Nothing important here. Yet another line."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "tmp": {
+                    "type": "directory",
+                    "contents": {
+                      "file1.txt": {
+                        "type": "file",
+                        "content": "This is some important data. Another line of text."
+                      },
+                      "file2.txt": {
+                        "type": "file",
+                        "content": "Just some random text. More important data here."
+                      },
+                      "file3.txt": {
+                        "type": "file",
+                        "content": "Nothing important here. Yet another line."
+                      },
+                      "file3.docx": {
+                        "type": "file",
+                        "content": "Nothing important here. Yet another line."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_7#file_7",
+    "question": "{id:Data Structure & Collection Management_7,question:Given a string \"abcdefg\", find all substrings of length 3, then concatenate them into a single string separated by commas and spaces.}{id:file_7,question:Display the current directory path, list all visible files to locate a Python script, then calculate the total word count of that script.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_7",
+        "question": "Given a string \"abcdefg\", find all substrings of length 3, then concatenate them into a single string separated by commas and spaces.",
+        "ground_truth": [
+          "find_substrings(string='abcdefg', n=3)",
+          "concatenate_with_commas(my_list=['abc', 'bcd', 'cde', 'def', 'efg'])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "abc, bcd, cde, def, efg",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_7",
+        "question": "Display the current directory path, list all visible files to locate a Python script, then calculate the total word count of that script.",
+        "ground_truth": [
+          "pwd()",
+          "ls()",
+          "wc(file_name='deploy.py', mode='w')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "deploy.py": {
+                    "type": "file",
+                    "content": "def deploy():    # update the system    pass# update the database# update the server# final checks"
+                  }
+                }
+              },
+              "backup_scripts": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "deploy.py": {
+                    "type": "file",
+                    "content": "def deploy():    # update the system    pass# update the database# update the server# final checks"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_8#file_8",
+    "question": "{id:Data Structure & Collection Management_8,question:I have a 3D vector [1, 2, 3]. I want to create a 3x3 skew-symmetric matrix from it. Then, I want to find the first documented method in the class hierarchy of this matrix.}{id:file_8,question:Create a file named 'Notes2023.txt' containing 'Initial notes for 2023' in the current directory and verify its contents.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_8",
+        "question": "I have a 3D vector [1, 2, 3]. I want to create a 3x3 skew-symmetric matrix from it. Then, I want to find the first documented method in the class hierarchy of this matrix.",
+        "ground_truth": [
+          "skew_symmetric_matrix(vector=[1, 2, 3])",
+          "find_documented_method(obj=[[0, -3, 2], [3, 0, -1], [-2, 1, 0]])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "__new__",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_8",
+        "question": "Create a file named 'Notes2023.txt' containing 'Initial notes for 2023' in the current directory and verify its contents.",
+        "ground_truth": [
+          "touch(file_name='Notes2023.txt')",
+          "echo(content='Initial notes for 2023.', file_name='Notes2023.txt')",
+          "cat(file_name='Notes2023.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Lectures": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Lectures": {
+                "type": "directory",
+                "contents": {
+                  "Notes2023.txt": {
+                    "type": "file",
+                    "content": "Initial notes for 2023."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_9#file_9",
+    "question": "{id:Data Structure & Collection Management_9,question:Replace consecutive repeated characters in the string 'input_string'. Then, retrieve 5 elements from the resulting string in a cyclic order.}{id:file_9,question:Verify the current directory is 'reports', count the lines in 'weekly_report.txt', then create 'line_total.txt' containing the line count.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_9",
+        "question": "Replace consecutive repeated characters in the string 'input_string'. Then, retrieve 5 elements from the resulting string in a cyclic order.",
+        "ground_truth": [
+          "replace_consecutive_characters(input_string='input_string')",
+          "retrieve_cyclic_elements(ls='input_string', limit=5)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          "i",
+          "n",
+          "p",
+          "u",
+          "t"
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_9",
+        "question": "Verify the current directory is 'reports', count the lines in 'weekly_report.txt', then create 'line_total.txt' containing the line count.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='weekly_report.txt', mode='l')",
+          "echo(content='4', file_name='line_total.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "reports": {
+                "type": "directory",
+                "contents": {
+                  "weekly_report.txt": {
+                    "type": "file",
+                    "content": "Week 1: Kickoff complete\nWeek 2: Planning phase\nWeek 3: Development started\nWeek 4: Initial testing"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "reports": {
+                "type": "directory",
+                "contents": {
+                  "weekly_report.txt": {
+                    "type": "file",
+                    "content": "Week 1: Kickoff complete\nWeek 2: Planning phase\nWeek 3: Development started\nWeek 4: Initial testing"
+                  },
+                  "line_total.txt": {
+                    "type": "file",
+                    "content": "4"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_10#file_10",
+    "question": "{id:Data Structure & Collection Management_10,question:Given a 2D list [[1, 2, 3], [4, 5, 6], [7, 8, 9]], extract all the elements into a single list, then split the list into two parts.}{id:file_10,question:Create an 'Archive' directory with a 'todo.txt' file containing the task \"Complete project documentation\", then display the file's content for verification.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_10",
+        "question": "Given a 2D list [[1, 2, 3], [4, 5, 6], [7, 8, 9]], extract all the elements into a single list, then split the list into two parts.",
+        "ground_truth": [
+          "extract_matrix_elements(matrix=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "split_into_parts(lst=[1, 2, 3, 4, 5, 6, 7, 8, 9])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_10",
+        "question": "Create an 'Archive' directory with a 'todo.txt' file containing the task \"Complete project documentation\", then display the file's content for verification.",
+        "ground_truth": [
+          "mkdir(dir_name='Archive')",
+          "cd(folder='Archive')",
+          "touch(file_name='todo.txt')",
+          "echo(content='Complete project documentation', file_name='todo.txt')",
+          "cat(file_name='todo.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "report.pdf": {
+                    "type": "file",
+                    "content": "Quarterly report"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "report.pdf": {
+                    "type": "file",
+                    "content": "Quarterly report"
+                  },
+                  "Archive": {
+                    "type": "directory",
+                    "contents": {
+                      "todo.txt": {
+                        "type": "file",
+                        "content": "Complete project documentation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_11#file_11",
+    "question": "{id:Data Structure & Collection Management_11,question:For the list [1, 2, 3], calculate the square root of each number. Then, check if the resulting list is disjoint with the list [4, 5, 6].}{id:file_11,question:Hey, can you set up a new directory named 'Projects' right in workspace folder?}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_11",
+        "question": "For the list [1, 2, 3], calculate the square root of each number. Then, check if the resulting list is disjoint with the list [4, 5, 6].",
+        "ground_truth": [
+          "square_root_list(numbers=[1, 2, 3])",
+          "disjoint(list1=[1.0, 1.4142135623730951, 1.7320508075688772], list2=[4, 5, 6])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": true,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_11",
+        "question": "Hey, can you set up a new directory named 'Projects' right in workspace folder?",
+        "ground_truth": [
+          "cd(folder='workspace')",
+          "mkdir(dir_name='Projects')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "proposal.docx": {
+                        "type": "file",
+                        "content": "Initial project proposal document content."
+                      },
+                      "notes.md": {
+                        "type": "file",
+                        "content": "Meeting highlights and notes."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "proposal.docx": {
+                        "type": "file",
+                        "content": "Initial project proposal document content."
+                      },
+                      "notes.md": {
+                        "type": "file",
+                        "content": "Meeting highlights and notes."
+                      },
+                      "Projects": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_12#file_12",
+    "question": "{id:Data Structure & Collection Management_12,question:Given a URI string 'http://example.com/path?param1=value1&param2=value2', extract the value of 'param1' and split it using ',' as a separator and '\\\\' as an escape character.}{id:file_12,question:I want you to rename the file 'Project_Guide.md' to 'New_Guide.md' and then check how many words are in the renamed file.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_12",
+        "question": "Given a URI string 'http://example.com/path?param1=value1&param2=value2', extract the value of 'param1' and split it using ',' as a separator and '\\\\' as an escape character.",
+        "ground_truth": [
+          "get_param_from_uri(uri='http://example.com/path?param1=value1&param2=value2', param='param1')",
+          "split_with_escape(s='value1', sep=',', escape_char='\\\\')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          "value1"
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_12",
+        "question": "I want you to rename the file 'Project_Guide.md' to 'New_Guide.md' and then check how many words are in the renamed file.",
+        "ground_truth": [
+          "mv(source='Project_Guide.md', destination='New_Guide.md')",
+          "wc(file_name='New_Guide.md', mode='w')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "Project_Guide.md": {
+                    "type": "file",
+                    "content": "Comprehensive guide for the new initiative."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "New_Guide.md": {
+                    "type": "file",
+                    "content": "Comprehensive guide for the new initiative."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_13#file_13",
+    "question": "{id:Data Structure & Collection Management_13,question:Given a sequence [1, 2, 3, 4, 5], pad it to length 10 with a padding token of 0. Then, calculate the standard deviation of the padded sequence.}{id:file_13,question:Compare 'academic_venture/goals.txt' with 'academic_venture/reference_goals.txt' to verify if they are identical, then rename 'goals.txt' to 'master_goals.txt' in the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_13",
+        "question": "Given a sequence [1, 2, 3, 4, 5], pad it to length 10 with a padding token of 0. Then, calculate the standard deviation of the padded sequence.",
+        "ground_truth": [
+          "pad_sequence(seq=[1, 2, 3, 4, 5], seq_len=10, pad_token=0)",
+          "get_standard_deviation(array=[1, 2, 3, 4, 5, 0, 0, 0, 0, 0])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 1.8027756377319946,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_13",
+        "question": "Compare 'academic_venture/goals.txt' with 'academic_venture/reference_goals.txt' to verify if they are identical, then rename 'goals.txt' to 'master_goals.txt' in the same directory.",
+        "ground_truth": [
+          "cd(folder='academic_venture')",
+          "diff(file_name1='goals.txt', file_name2='reference_goals.txt')",
+          "mv(source='goals.txt', destination='master_goals.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "academic_venture": {
+                    "type": "directory",
+                    "contents": {
+                      "goals.txt": {
+                        "type": "file",
+                        "content": "Research topic selection\nLiterature review\nData collection\nData analysis\nDraft writing\nFinal submission"
+                      },
+                      "reference_goals.txt": {
+                        "type": "file",
+                        "content": "Data analysis\nData collection\nDraft writing\nFinal submission\nLiterature review\nResearch topic selection"
+                      },
+                      "submissions": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "old": {
+                        "type": "directory",
+                        "contents": {
+                          "legacy_goals.txt": {
+                            "type": "file",
+                            "content": "Legacy content"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "academic_venture": {
+                    "type": "directory",
+                    "contents": {
+                      "reference_goals.txt": {
+                        "type": "file",
+                        "content": "Data analysis\nData collection\nDraft writing\nFinal submission\nLiterature review\nResearch topic selection"
+                      },
+                      "submissions": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "old": {
+                        "type": "directory",
+                        "contents": {
+                          "legacy_goals.txt": {
+                            "type": "file",
+                            "content": "Legacy content"
+                          }
+                        }
+                      },
+                      "master_goals.txt": {
+                        "type": "file",
+                        "content": "Research topic selection\nLiterature review\nData collection\nData analysis\nDraft writing\nFinal submission"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_14#file_14",
+    "question": "{id:Data Structure & Collection Management_14,question:Given a dictionary {'a': 1, 'b': 2, 'c': 10, 'd': 11, 'e': 12}, select the key-value pairs where the values are greater than or equal to 10. Then, construct a string from the selected key-value pairs in the format key=value, separated by commas and enclosed in curly braces.}{id:file_14,question:Move 'document/final_report.pdf' to 'document/temp/', creating the 'temp' directory if it doesn't already exist.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_14",
+        "question": "Given a dictionary {'a': 1, 'b': 2, 'c': 10, 'd': 11, 'e': 12}, select the key-value pairs where the values are greater than or equal to 10. Then, construct a string from the selected key-value pairs in the format key=value, separated by commas and enclosed in curly braces.",
+        "ground_truth": [
+          "select_pairs(dictionary={'a': 1, 'b': 2, 'c': 10, 'd': 11, 'e': 12})",
+          "string_from_dict(dictionary={'c': 10, 'd': 11, 'e': 12})"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "{'c'='10', 'd'='11', 'e'='12'}",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_14",
+        "question": "Move 'document/final_report.pdf' to 'document/temp/', creating the 'temp' directory if it doesn't already exist.",
+        "ground_truth": [
+          "cd(folder='document')",
+          "mkdir(dir_name='temp')",
+          "mv(source='final_report.pdf', destination='temp')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "document": {
+                    "type": "directory",
+                    "contents": {
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "Year2024 This is the final report content including budget analysis and other sections."
+                      },
+                      "previous_report.pdf": {
+                        "type": "file",
+                        "content": "Year203 This is the previous report content with different budget analysis."
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "document": {
+                    "type": "directory",
+                    "contents": {
+                      "previous_report.pdf": {
+                        "type": "file",
+                        "content": "Year203 This is the previous report content with different budget analysis."
+                      },
+                      "temp": {
+                        "type": "directory",
+                        "contents": {
+                          "final_report.pdf": {
+                            "type": "file",
+                            "content": "Year2024 This is the final report content including budget analysis and other sections."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_15#file_15",
+    "question": "{id:Data Structure & Collection Management_15,question:I have a list of integers [1, 2, 3, 4, 5]. I want to shift the first 3 elements to the end of the list, then remove any duplicates and sort the remaining elements in ascending order.}{id:file_15,question:Create a subdirectory named 'Analysis' in the current workspace, copy 'results.csv' into it, then verify the copy by listing the directory contents and checking the last 5 lines of 'results.csv' in the new location.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_15",
+        "question": "I have a list of integers [1, 2, 3, 4, 5]. I want to shift the first 3 elements to the end of the list, then remove any duplicates and sort the remaining elements in ascending order.",
+        "ground_truth": [
+          "shift_elements(lst=[1, 2, 3, 4, 5], n=3)",
+          "unique_and_sorted(lst=[4, 5, 1, 2, 3])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_15",
+        "question": "Create a subdirectory named 'Analysis' in the current workspace, copy 'results.csv' into it, then verify the copy by listing the directory contents and checking the last 5 lines of 'results.csv' in the new location.",
+        "ground_truth": [
+          "mkdir(dir_name='Analysis')",
+          "cp(source='results.csv', destination='Analysis')",
+          "cd(folder='Analysis')",
+          "ls(a='False')",
+          "tail(file_name='results.csv', lines=5)"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "results.csv": {
+                    "type": "file",
+                    "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                  },
+                  "logs": {
+                    "type": "directory",
+                    "contents": {
+                      "debug.log": {
+                        "type": "file",
+                        "content": "[2024-01-01 09:00:00] INFO: Starting process\n[2024-01-01 09:01:15] DEBUG: Variable x=42\n[2024-01-01 09:02:30] WARN: Low memory\n[2024-01-01 09:03:45] ERROR: Null pointer exception"
+                      }
+                    }
+                  },
+                  "readme.txt": {
+                    "type": "file",
+                    "content": "This workspace contains research data. Please handle with care."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "results.csv": {
+                    "type": "file",
+                    "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                  },
+                  "logs": {
+                    "type": "directory",
+                    "contents": {
+                      "debug.log": {
+                        "type": "file",
+                        "content": "[2024-01-01 09:00:00] INFO: Starting process\n[2024-01-01 09:01:15] DEBUG: Variable x=42\n[2024-01-01 09:02:30] WARN: Low memory\n[2024-01-01 09:03:45] ERROR: Null pointer exception"
+                      }
+                    }
+                  },
+                  "readme.txt": {
+                    "type": "file",
+                    "content": "This workspace contains research data. Please handle with care."
+                  },
+                  "Analysis": {
+                    "type": "directory",
+                    "contents": {
+                      "results.csv": {
+                        "type": "file",
+                        "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_16#file_16",
+    "question": "{id:Data Structure & Collection Management_16,question:Given a base of 2 and an exponent of 10, compute 2^10 using the square-and-multiply approach. Then, find the build stage corresponding to the result.}{id:file_16,question:Change to the 'workspace' directory, create a 'backups' subfolder, and copy 'notes.txt' into it. Then display the last three lines of the file to verify its contents.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_16",
+        "question": "Given a base of 2 and an exponent of 10, compute 2^10 using the square-and-multiply approach. Then, find the build stage corresponding to the result.",
+        "ground_truth": [
+          "exp_v2(x=2, n=10)",
+          "get_build_stage(build_number=1024)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "Unknown",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_16",
+        "question": "Change to the 'workspace' directory, create a 'backups' subfolder, and copy 'notes.txt' into it. Then display the last three lines of the file to verify its contents.",
+        "ground_truth": [
+          "cd(folder='workspace')",
+          "mkdir(dir_name='backups')",
+          "cp(source='notes.txt', destination='backups')",
+          "tail(file_name='notes.txt', lines=3)"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability\nAdditional note: review security protocols\nReminder: update dependencies before release"
+                      },
+                      "archive": {
+                        "type": "directory",
+                        "contents": {
+                          "old_notes.txt": {
+                            "type": "file",
+                            "content": "Meeting notes from 2024-03-15\nAction items: refactor database\nNext review scheduled for March"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability\nAdditional note: review security protocols\nReminder: update dependencies before release"
+                      },
+                      "archive": {
+                        "type": "directory",
+                        "contents": {
+                          "old_notes.txt": {
+                            "type": "file",
+                            "content": "Meeting notes from 2024-03-15\nAction items: refactor database\nNext review scheduled for March"
+                          }
+                        }
+                      },
+                      "backups": {
+                        "type": "directory",
+                        "contents": {
+                          "notes.txt": {
+                            "type": "file",
+                            "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability\nAdditional note: review security protocols\nReminder: update dependencies before release"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_17#file_17",
+    "question": "{id:Data Structure & Collection Management_17,question:Group a list of numbers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] into random 3-sized subsets. Then, construct a URL to the 'main' branch of the 'my_repo' GitHub repo. Finally, decode the URL as a string.}{id:file_17,question:Create a copy of 'summary_draft.docx' named 'ultimate_draft.docx' in the 'ResearchDocs' directory and verify the files are identical by comparing their contents.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_17",
+        "question": "Group a list of numbers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] into random 3-sized subsets. Then, construct a URL to the 'main' branch of the 'my_repo' GitHub repo. Finally, decode the URL as a string.",
+        "ground_truth": [
+          "group_random_subsets(numbers=[8, 4, 3, 9, 6, 7, 10, 5, 1, 2], k=3)",
+          "get_branch_url(repo='my_repo', branch='main')",
+          "decode_string_or_bytes(input_value='https://github.com/my_repo/tree/main')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "https://github.com/my_repo/tree/main",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_17",
+        "question": "Create a copy of 'summary_draft.docx' named 'ultimate_draft.docx' in the 'ResearchDocs' directory and verify the files are identical by comparing their contents.",
+        "ground_truth": [
+          "cd(folder='ResearchDocs')",
+          "cp(source='summary_draft.docx', destination='ultimate_draft.docx')",
+          "diff(file_name1='summary_draft.docx', file_name2='ultimate_draft.docx')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "shared_workspace": {
+                "type": "directory",
+                "contents": {
+                  "ResearchDocs": {
+                    "type": "directory",
+                    "contents": {
+                      "draft_notes.txt": {
+                        "type": "file",
+                        "content": "This is a draft document for research purposes. It contains preliminary findings and notes."
+                      },
+                      "summary_draft.docx": {
+                        "type": "file",
+                        "content": "Draft summary of the research project."
+                      },
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "This is the final report of the research project."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "shared_workspace": {
+                "type": "directory",
+                "contents": {
+                  "ResearchDocs": {
+                    "type": "directory",
+                    "contents": {
+                      "draft_notes.txt": {
+                        "type": "file",
+                        "content": "This is a draft document for research purposes. It contains preliminary findings and notes."
+                      },
+                      "summary_draft.docx": {
+                        "type": "file",
+                        "content": "Draft summary of the research project."
+                      },
+                      "final_report.pdf": {
+                        "type": "file",
+                        "content": "This is the final report of the research project."
+                      },
+                      "ultimate_draft.docx": {
+                        "type": "file",
+                        "content": "Draft summary of the research project."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_18#file_18",
+    "question": "{id:Data Structure & Collection Management_18,question:Given a list of points [[1, 2], [3, 4], [5, 6]], calculate the average point. Then, find the index of the first occurrence of the average point in the original list.}{id:file_18,question:Find all JavaScript files in the 'WebDevProjects' directory and copy them into a newly created 'backup' subdirectory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_18",
+        "question": "Given a list of points [[1, 2], [3, 4], [5, 6]], calculate the average point. Then, find the index of the first occurrence of the average point in the original list.",
+        "ground_truth": [
+          "average_point(points=[[1, 2], [3, 4], [5, 6]])",
+          "find_element(array=[[1, 2], [3, 4], [5, 6]], element=[3, 4])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          -1,
+          -1
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_18",
+        "question": "Find all JavaScript files in the 'WebDevProjects' directory and copy them into a newly created 'backup' subdirectory.",
+        "ground_truth": [
+          "cd(folder='WebDevProjects')",
+          "find(name='.js')",
+          "mkdir(dir_name='backup')",
+          "cp(source='script.js', destination='backup')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "current_working_directory": {
+                "type": "directory",
+                "contents": {
+                  "WebDevProjects": {
+                    "type": "directory",
+                    "contents": {
+                      "styles.css": {
+                        "type": "file",
+                        "content": "Hello World!"
+                      },
+                      "index.html": {
+                        "type": "file",
+                        "content": "Hi World!"
+                      },
+                      "script.js": {
+                        "type": "file",
+                        "content": "Halo World!"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "current_working_directory": {
+                "type": "directory",
+                "contents": {
+                  "WebDevProjects": {
+                    "type": "directory",
+                    "contents": {
+                      "styles.css": {
+                        "type": "file",
+                        "content": "Hello World!"
+                      },
+                      "index.html": {
+                        "type": "file",
+                        "content": "Hi World!"
+                      },
+                      "script.js": {
+                        "type": "file",
+                        "content": "Halo World!"
+                      },
+                      "backup": {
+                        "type": "directory",
+                        "contents": {
+                          "script.js": {
+                            "type": "file",
+                            "content": "Halo World!"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_19#file_19",
+    "question": "{id:Data Structure & Collection Management_19,question:Given a list of integers [1, 2, 3, 4, 5], filter out the even numbers without using loops. Then, calculate the maximum change between any two integers in the filtered list.}{id:file_19,question:Go to the 'Projects' directory, create 'Q3_Analysis', copy 'quarter3_data.csv' into it, and display its final three lines verify the transfer.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_19",
+        "question": "Given a list of integers [1, 2, 3, 4, 5], filter out the even numbers without using loops. Then, calculate the maximum change between any two integers in the filtered list.",
+        "ground_truth": [
+          "filter_list_without_loops(num_list=[1, 2, 3, 4, 5])",
+          "max_change(numbers=[1, 3, 5])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 4,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_19",
+        "question": "Go to the 'Projects' directory, create 'Q3_Analysis', copy 'quarter3_data.csv' into it, and display its final three lines verify the transfer.",
+        "ground_truth": [
+          "cd(folder='Projects')",
+          "mkdir(dir_name='Q3_Analysis')",
+          "cp(source='quarter3_data.csv', destination='Q3_Analysis')",
+          "cd(folder='Q3_Analysis')",
+          "tail(file_name='quarter3_data.csv', lines=3)"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "Projects": {
+                    "type": "directory",
+                    "contents": {
+                      "quarter3_data.csv": {
+                        "type": "file",
+                        "content": "Month,Revenue,Expenses\nJuly,120000,95000\nAugust,135000,102000\nSeptember,150000,110000\nOctober,160000,115000\nNovember,145000,105000\nDecember,155000,120000"
+                      },
+                      "legacy": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "Projects": {
+                    "type": "directory",
+                    "contents": {
+                      "quarter3_data.csv": {
+                        "type": "file",
+                        "content": "Month,Revenue,Expenses\nJuly,120000,95000\nAugust,135000,102000\nSeptember,150000,110000\nOctober,160000,115000\nNovember,145000,105000\nDecember,155000,120000"
+                      },
+                      "legacy": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "Q3_Analysis": {
+                        "type": "directory",
+                        "contents": {
+                          "quarter3_data.csv": {
+                            "type": "file",
+                            "content": "Month,Revenue,Expenses\nJuly,120000,95000\nAugust,135000,102000\nSeptember,150000,110000\nOctober,160000,115000\nNovember,145000,105000\nDecember,155000,120000"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_20#file_20",
+    "question": "{id:Data Structure & Collection Management_20,question:Simulate 10 coin tosses and find the first occurrence of the substring \"01\" in the resulting string.}{id:file_20,question:I need you to draft a comprehensive guide for our new initiative, and let's name it 'Project_Guide_1.md'. Put 'Comprehensive guide for the new initiative.' in it.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_20",
+        "question": "Simulate 10 coin tosses and find the first occurrence of the substring \"01\" in the resulting string.",
+        "ground_truth": [
+          "simulate_coin_toss(n=10)",
+          "find_first_substring(string=[0, 0, 1, 0, 0, 0, 0, 0, 1, 0], substring='01')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": -1,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_20",
+        "question": "I need you to draft a comprehensive guide for our new initiative, and let's name it 'Project_Guide_1.md'. Put 'Comprehensive guide for the new initiative.' in it.",
+        "ground_truth": [
+          "touch(file_name='Project_Guide_1.md')",
+          "echo(content='Comprehensive guide for the new initiative.',file_name='Project_Guide_1.md')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alpha": {
+                "type": "directory",
+                "contents": {
+                  "Project_Guide.md": {
+                    "type": "file",
+                    "content": "Comprehensive guide for the new initiative."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alpha": {
+                "type": "directory",
+                "contents": {
+                  "Project_Guide.md": {
+                    "type": "file",
+                    "content": "Comprehensive guide for the new initiative."
+                  },
+                  "Project_Guide_1.md": {
+                    "type": "file",
+                    "content": "Comprehensive guide for the new initiative."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_21#file_21",
+    "question": "{id:Data Structure & Collection Management_21,question:Given a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]], select the first and last elements of each sub-list and then sort the elements in each list within the new list.}{id:file_21,question:Create an 'Analysis' subdirectory, copy 'results.csv' into it, verify the copy by listing the directory contents, then display the last 5 lines of 'results.csv' to check data integrity.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_21",
+        "question": "Given a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]], select the first and last elements of each sub-list and then sort the elements in each list within the new list.",
+        "ground_truth": [
+          "select_first_and_last(rectangular_data=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "sort_and_add(lst_of_lst=[[1, 3], [4, 6], [7, 9]])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_21",
+        "question": "Create an 'Analysis' subdirectory, copy 'results.csv' into it, verify the copy by listing the directory contents, then display the last 5 lines of 'results.csv' to check data integrity.",
+        "ground_truth": [
+          "mkdir(dir_name='Analysis')",
+          "cp(source='results.csv', destination='Analysis')",
+          "cd(folder='Analysis')",
+          "ls(a='False')",
+          "tail(file_name='results.csv', lines=5)"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "results.csv": {
+                    "type": "file",
+                    "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "results.csv": {
+                    "type": "file",
+                    "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                  },
+                  "Analysis": {
+                    "type": "directory",
+                    "contents": {
+                      "results.csv": {
+                        "type": "file",
+                        "content": "id,value,date\n1,100.5,2024-01-01\n2,150.2,2024-01-02\n3,200.7,2024-01-03\n4,175.3,2024-01-04\n5,220.8,2024-01-05"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_22#file_22",
+    "question": "{id:Data Structure & Collection Management_22,question:I want to append even numbers from a list [1, 2, 3, 4, 5] to a new list, then find the index of the number 4 in the new list, and finally convert the number 10 to a binary string representation.}{id:file_22,question:Go into document folder and Could you draft up a create a document titled 'TeamNotes.txt' for keeping track of all the fresh ideas?}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_22",
+        "question": "I want to append even numbers from a list [1, 2, 3, 4, 5] to a new list, then find the index of the number 4 in the new list, and finally convert the number 10 to a binary string representation.",
+        "ground_truth": [
+          "append_even(numbers=[1, 2, 3, 4, 5])",
+          "find_object_index(array=[2, 4], object=4)",
+          "convert_positive_int_to_binary_string(number=10)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "1010",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_22",
+        "question": "Go into document folder and Could you draft up a create a document titled 'TeamNotes.txt' for keeping track of all the fresh ideas?",
+        "ground_truth": [
+          "cd(folder='documents')",
+          "touch(file_name='TeamNotes.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "simona": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "ideas.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      },
+                      "Archived": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "past_projects": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "simona": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "ideas.txt": {
+                        "type": "file",
+                        "content": "Collaboration leads to success. Innovation ignites growth."
+                      },
+                      "Archived": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "past_projects": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "TeamNotes.txt": {
+                        "type": "file",
+                        "content": ""
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_23#file_23",
+    "question": "{id:Data Structure & Collection Management_23,question:Given a dictionary {'a': 1, 'b': 2, 'c': 3}, find the first key and then transform it using the transform_attribute_name API.}{id:file_23,question:Create a 'todo.md' file in the 'notes' directory containing 'Finish Q4 analysis', count its characters, and display the alphabetically sorted contents of 'notes.md'.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_23",
+        "question": "Given a dictionary {'a': 1, 'b': 2, 'c': 3}, find the first key and then transform it using the transform_attribute_name API.",
+        "ground_truth": [
+          "get_first_key(data={'a': 1, 'b': 2, 'c': 3})",
+          "transform_attribute_name(attribute_name='a')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "a",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_23",
+        "question": "Create a 'todo.md' file in the 'notes' directory containing 'Finish Q4 analysis', count its characters, and display the alphabetically sorted contents of 'notes.md'.",
+        "ground_truth": [
+          "cd(folder='notes')",
+          "touch(file_name='todo.md')",
+          "echo(content='Finish Q4 analysis', file_name='todo.md')",
+          "wc(file_name='todo.md', mode='c')",
+          "sort(file_name='notes.md')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "notes": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.md": {
+                        "type": "file",
+                        "content": "Project updates\nMeeting notes\nAction items"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "notes": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.md": {
+                        "type": "file",
+                        "content": "Project updates\nMeeting notes\nAction items"
+                      },
+                      "todo.md": {
+                        "type": "file",
+                        "content": "Finish Q4 analysis"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_24#file_24",
+    "question": "{id:Data Structure & Collection Management_24,question:I want to convert the string \"Hello, World!\" to HTML entities and then get the initials of the resulting string.}{id:file_24,question:Process the 'final_report.pdf' in 'document/temp' by sorting its contents into 'sorted_report.pdf' and verifying the result by comparing both files.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_24",
+        "question": "I want to convert the string \"Hello, World!\" to HTML entities and then get the initials of the resulting string.",
+        "ground_truth": [
+          "html_entities(text='Hello, World!')",
+          "get_initials(s='Hello, World!')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "HW",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_24",
+        "question": "Process the 'final_report.pdf' in 'document/temp' by sorting its contents into 'sorted_report.pdf' and verifying the result by comparing both files.",
+        "ground_truth": [
+          "cd(folder='document')",
+          "cd(folder='temp')",
+          "sort(file_name='final_report.pdf')",
+          "echo(content='Year2024 This is the final report content including budget analysis and other sections.', file_name='sorted_report.pdf')",
+          "diff(file_name1='final_report.pdf', file_name2='sorted_report.pdf')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "document": {
+                    "type": "directory",
+                    "contents": {
+                      "previous_report.pdf": {
+                        "type": "file",
+                        "content": "Year203 This is the previous report content with different budget analysis."
+                      },
+                      "temp": {
+                        "type": "directory",
+                        "contents": {
+                          "final_report.pdf": {
+                            "type": "file",
+                            "content": "Year2024 This is the final report content including budget analysis and other sections."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "document": {
+                    "type": "directory",
+                    "contents": {
+                      "previous_report.pdf": {
+                        "type": "file",
+                        "content": "Year203 This is the previous report content with different budget analysis."
+                      },
+                      "temp": {
+                        "type": "directory",
+                        "contents": {
+                          "final_report.pdf": {
+                            "type": "file",
+                            "content": "Year2024 This is the final report content including budget analysis and other sections."
+                          },
+                          "sorted_report.pdf": {
+                            "type": "file",
+                            "content": "Year2024 This is the final report content including budget analysis and other sections."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_25#file_25",
+    "question": "{id:Data Structure & Collection Management_25,question:Given a list of numbers [1, 2, 3, 4, 5], shift the first 3 elements to the end of the list, then calculate the sum of every other element in the resulting list.}{id:file_25,question:Locate and remove both the file 'findings_report' and its containing directory 'SuperResearch' from your system.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_25",
+        "question": "Given a list of numbers [1, 2, 3, 4, 5], shift the first 3 elements to the end of the list, then calculate the sum of every other element in the resulting list.",
+        "ground_truth": [
+          "shift_elements(lst=[1, 2, 3, 4, 5], n=3)",
+          "sum_every_other(nums=[4, 5, 1, 2, 3])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 8,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_25",
+        "question": "Locate and remove both the file 'findings_report' and its containing directory 'SuperResearch' from your system.",
+        "ground_truth": [
+          "cd(folder='SuperResearch')",
+          "rm(file_name='findings_report')",
+          "cd(folder='..')",
+          "rmdir(dir_name='SuperResearch')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "researcher": {
+                "type": "directory",
+                "contents": {
+                  "SuperResearch": {
+                    "type": "directory",
+                    "contents": {
+                      "findings_report": {
+                        "type": "file",
+                        "content": "This document contains a breakthrough in our research. Further analysis is required to understand the full implications of this breakthrough."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "researcher": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_26#file_26",
+    "question": "{id:Data Structure & Collection Management_26,question:I want to create a list of even numbers from 0 to 10, compute the square roots of all positive numbers in the list, and format the resulting list as a C++ initializer list.}{id:file_26,question:Display the last 2 lines of a sorted version of 'report_final.csv' to check for duplicates, then replace the original file with an empty version using the same filename.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_26",
+        "question": "I want to create a list of even numbers from 0 to 10, compute the square roots of all positive numbers in the list, and format the resulting list as a C++ initializer list.",
+        "ground_truth": [
+          "create_list_of_even_numbers(n=10)",
+          "compute_square_roots(numbers=[0, 2, 4, 6, 8, 10])",
+          "format_initializer_list(numbers=[1.4142135623730951, 2.0, 2.449489742783178, 2.8284271247461903, 3.1622776601683795])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "{1.4142135623730951, 2.0, 2.449489742783178, 2.8284271247461903, 3.1622776601683795}",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_26",
+        "question": "Display the last 2 lines of a sorted version of 'report_final.csv' to check for duplicates, then replace the original file with an empty version using the same filename.",
+        "ground_truth": [
+          "sort(file_name='report_final.csv')",
+          "tail(file_name='report_final.csv', lines=2)",
+          "rm(file_name='report_final.csv')",
+          "touch(file_name='report_final.csv')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "report_final.csv": {
+                    "type": "file",
+                    "content": "header\nrow1\nrow2\nrow1\nrow3\nrow2\nfooter"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "report_final.csv": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_27#file_27",
+    "question": "{id:Data Structure & Collection Management_27,question:I want to simulate a coin toss experiment 10 times and then determine the variable type of the result.}{id:file_27,question:Verify if the current directory is 'temp', then count the lines in 'dev_summary.txt' and save the result in a new file named 'dev_linecount.txt' within the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_27",
+        "question": "I want to simulate a coin toss experiment 10 times and then determine the variable type of the result.",
+        "ground_truth": [
+          "coin_toss_experiment(n=10)",
+          "get_variable_type(value=[0, 1, 1, 1, 0, 0, 0, 1, 1, 1])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "other",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_27",
+        "question": "Verify if the current directory is 'temp', then count the lines in 'dev_summary.txt' and save the result in a new file named 'dev_linecount.txt' within the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='dev_summary.txt', mode='l')",
+          "echo(content='1', file_name='dev_linecount.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+                  },
+                  "dev_linecount.txt": {
+                    "type": "file",
+                    "content": "1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_28#file_28",
+    "question": "{id:Data Structure & Collection Management_28,question:I have a list of numbers [1, 2, 3, 4, 5] and I want to increment each number by one, then check if the resulting list contains only even numbers.}{id:file_28,question:Please confirm the current folder is 'temp' folder. Then, count the total number of lines in the 'dev_summary.txt' file. ly, create a new file named 'summary_lines.txt' and write the line count into it.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_28",
+        "question": "I have a list of numbers [1, 2, 3, 4, 5] and I want to increment each number by one, then check if the resulting list contains only even numbers.",
+        "ground_truth": [
+          "increment_list(numbers=[1, 2, 3, 4, 5])",
+          "only_even(numbers=[2, 3, 4, 5, 6])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          2,
+          4,
+          6
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_28",
+        "question": "Please confirm the current folder is 'temp' folder. Then, count the total number of lines in the 'dev_summary.txt' file. ly, create a new file named 'summary_lines.txt' and write the line count into it.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='dev_summary.txt', mode='l')",
+          "echo(content='10', file_name='summary_lines.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process. No server error occurred during the initial phase. However, a server error was detected in the final testing phase. The team is working on resolving the server error. The server error is expected to be fixed by next week. Additional testing will be conducted to ensure no further server errors. The project is on track for completion. The final report will be submitted by the end of the month. The server error has been a major focus. The team is confident in resolving the server error soon."
+                  },
+                  "summary_lines.txt": {
+                    "type": "file",
+                    "content": "10"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_29#file_29",
+    "question": "{id:Data Structure & Collection Management_29,question:I have a list of strings ['apple', 'banana', 'cherry']. I want to replace `_` with `-` and vice versa in the list. Then, I want to find the first index at which the string 'banana' appears in the modified list.}{id:file_29,question:Create a 'docs' directory, copy 'notes.txt' into it, and display the current directory's disk usage in a human-readable format.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_29",
+        "question": "I have a list of strings ['apple', 'banana', 'cherry']. I want to replace `_` with `-` and vice versa in the list. Then, I want to find the first index at which the string 'banana' appears in the modified list.",
+        "ground_truth": [
+          "replace_separators(input_list=['apple', 'banana', 'cherry'])",
+          "find_first_index(strings=['apple', 'banana', 'cherry'], target='banana')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 1,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_29",
+        "question": "Create a 'docs' directory, copy 'notes.txt' into it, and display the current directory's disk usage in a human-readable format.",
+        "ground_truth": [
+          "mkdir(dir_name='docs')",
+          "cp(source='notes.txt', destination='docs')",
+          "du(human_readable=True)"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from Q1 planning session. Key decisions and action items documented here."
+                  },
+                  "report.pdf": {
+                    "type": "file",
+                    "content": "PDF content here"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "project": {
+                "type": "directory",
+                "contents": {
+                  "notes.txt": {
+                    "type": "file",
+                    "content": "Meeting notes from Q1 planning session. Key decisions and action items documented here."
+                  },
+                  "report.pdf": {
+                    "type": "file",
+                    "content": "PDF content here"
+                  },
+                  "docs": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from Q1 planning session. Key decisions and action items documented here."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_30#file_30",
+    "question": "{id:Data Structure & Collection Management_30,question:Given a 2D list [[1, 2, 3], [4, 5, 6], [7, 8, 9]], extract the main diagonal elements and apply a unary operator to them.}{id:file_30,question:Compare the contents of file1.txt and file2.txt in the documents directory, then save the differences in a new file named comparison.txt in the same location.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_30",
+        "question": "Given a 2D list [[1, 2, 3], [4, 5, 6], [7, 8, 9]], extract the main diagonal elements and apply a unary operator to them.",
+        "ground_truth": [
+          "get_main_diagonal(matrix=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "unary_operator(x=[1, 5, 9])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          3,
+          11,
+          19
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_30",
+        "question": "Compare the contents of file1.txt and file2.txt in the documents directory, then save the differences in a new file named comparison.txt in the same location.",
+        "ground_truth": [
+          "cd(folder='documents')",
+          "diff(file_name1='file1.txt', file_name2='file2.txt')",
+          "touch(file_name='comparison.txt')",
+          "echo(content='- The quick brown fox jumps over the lazy dog.\\n+ Lorem ipsum dolor sit amet, consectetur adipiscing elit.', file_name='comparison.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "file1.txt": {
+                        "type": "file",
+                        "content": "The quick brown fox jumps over the lazy dog."
+                      },
+                      "file2.txt": {
+                        "type": "file",
+                        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                      },
+                      "file3.txt": {
+                        "type": "file",
+                        "content": "To be or not to be, that is the question."
+                      },
+                      "file4.txt": {
+                        "type": "file",
+                        "content": "All that glitters is not gold."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "file1.txt": {
+                        "type": "file",
+                        "content": "The quick brown fox jumps over the lazy dog."
+                      },
+                      "file2.txt": {
+                        "type": "file",
+                        "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                      },
+                      "file3.txt": {
+                        "type": "file",
+                        "content": "To be or not to be, that is the question."
+                      },
+                      "file4.txt": {
+                        "type": "file",
+                        "content": "All that glitters is not gold."
+                      },
+                      "comparison.txt": {
+                        "type": "file",
+                        "content": "- The quick brown fox jumps over the lazy dog.\n+ Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_31#file_31",
+    "question": "{id:Data Structure & Collection Management_31,question:Given a matrix [[1, 2, 3], [4, 5, 6], [7, 8, 9]], rotate it clockwise by 90 degrees and then count the number of elements in the rotated matrix.}{id:file_31,question:Create a copy of 'report_final.pdf' as 'report_backup.pdf' and delete the original file. Then count the total number of characters in 'log.txt'.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_31",
+        "question": "Given a matrix [[1, 2, 3], [4, 5, 6], [7, 8, 9]], rotate it clockwise by 90 degrees and then count the number of elements in the rotated matrix.",
+        "ground_truth": [
+          "rotate_cells_clockwise(matrix=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "count_elements_in_object(obj=[[7, 4, 1], [8, 5, 2], [9, 6, 3]])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 3,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_31",
+        "question": "Create a copy of 'report_final.pdf' as 'report_backup.pdf' and delete the original file. Then count the total number of characters in 'log.txt'.",
+        "ground_truth": [
+          "cp(source='report_final.pdf', destination='report_backup.pdf')",
+          "rm(file_name='report_final.pdf')",
+          "cat(file_name='log.txt')",
+          "wc(file_name='log.txt', mode='c')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "report_final.pdf": {
+                    "type": "file",
+                    "content": "PDF content placeholder"
+                  },
+                  "log.txt": {
+                    "type": "file",
+                    "content": "Error: disk full\\nWarning: temp high\\nInfo: reboot ok"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "log.txt": {
+                    "type": "file",
+                    "content": "Error: disk full\\nWarning: temp high\\nInfo: reboot ok"
+                  },
+                  "report_backup.pdf": {
+                    "type": "file",
+                    "content": "PDF content placeholder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_32#file_32",
+    "question": "{id:Data Structure & Collection Management_32,question:Given a string \"123-456-789\", replace all hyphens with underscores and then find the first occurrence of the search term \"789\" in the resulting string.}{id:file_32,question:Display the last 15 lines of 'sales.log', count its total words, search for lines containing 'ERROR', and then remove the file.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_32",
+        "question": "Given a string \"123-456-789\", replace all hyphens with underscores and then find the first occurrence of the search term \"789\" in the resulting string.",
+        "ground_truth": [
+          "replace_hyphens(string='123-456-789')",
+          "find_search_term(content='123_456_789', term='789')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "789",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_32",
+        "question": "Display the last 15 lines of 'sales.log', count its total words, search for lines containing 'ERROR', and then remove the file.",
+        "ground_truth": [
+          "tail(file_name='sales.log', lines=15)",
+          "wc(file_name='sales.log', mode='w')",
+          "grep(pattern='ERROR', file_name='sales.log')",
+          "rm(file_name='sales.log')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "sales.log": {
+                    "type": "file",
+                    "content": "2024-01-01 10:00:00 INFO Sale 100\n2024-01-01 11:00:00 INFO Sale 200\n2024-01-01 12:00:00 ERROR Invalid discount code\n2024-01-01 13:00:00 INFO Sale 150\n2024-01-01 14:00:00 ERROR Payment declined\n2024-01-01 15:00:00 INFO Sale 300\n2024-01-02 09:00:00 INFO Sale 250\n2024-01-02 10:30:00 INFO Sale 175\n2024-01-02 11:45:00 ERROR Database connection timeout\n2024-01-02 13:15:00 INFO Sale 400\n2024-01-02 14:20:00 ERROR Invalid product ID\n2024-01-02 15:30:00 INFO Sale 325\n2024-01-03 08:00:00 INFO Sale 200\n2024-01-03 09:45:00 INFO Sale 150\n2024-01-03 11:00:00 ERROR Insufficient inventory\n2024-01-03 12:30:00 INFO Sale 275\n2024-01-03 14:00:00 INFO Sale 350\n2024-01-03 15:15:00 ERROR Credit card processing failed\n2024-01-03 16:30:00 INFO Sale 225\nEnd of log"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_33#file_33",
+    "question": "{id:Data Structure & Collection Management_33,question:I want to retrieve the value of a command-line parameter named 'param1'. If the value is not available, I want to use the default value 'default1'. Then, I want to format the number of minutes as a string with a 1-unit suffix.}{id:file_33,question:Navigate to the 'workspace' directory, create a 'backups' folder, copy 'notes.txt' into it, and display the last three lines of the file.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_33",
+        "question": "I want to retrieve the value of a command-line parameter named 'param1'. If the value is not available, I want to use the default value 'default1'. Then, I want to format the number of minutes as a string with a 1-unit suffix.",
+        "ground_truth": [
+          "get_param_value(param_name='param1', default_value='default1')",
+          "format_diff_minutes(diff_minutes=None)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "None minutes ago",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_33",
+        "question": "Navigate to the 'workspace' directory, create a 'backups' folder, copy 'notes.txt' into it, and display the last three lines of the file.",
+        "ground_truth": [
+          "cd(folder='workspace')",
+          "mkdir(dir_name='backups')",
+          "cp(source='notes.txt', destination='backups')",
+          "tail(file_name='notes.txt', lines=3)"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability"
+                      },
+                      "backups": {
+                        "type": "directory",
+                        "contents": {
+                          "notes.txt": {
+                            "type": "file",
+                            "content": "Meeting notes from 2024-04-01\nAction items: finalize budget\nNext review scheduled for next week\nKey takeaway: prioritize scalability"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_34#file_34",
+    "question": "{id:Data Structure & Collection Management_34,question:I want to find the 10th Fibonacci number using memoization, then convert it to a string with base 16.}{id:file_34,question:Count the words in 'Annual_Report_2023.docx' within the current directory, save the wordcount in a new file named 'report_word_count.txt' inside the 'shared' directory, then verify the file contents.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_34",
+        "question": "I want to find the 10th Fibonacci number using memoization, then convert it to a string with base 16.",
+        "ground_truth": [
+          "find_nth_fibonacci_memoized(n=10)",
+          "convert_int_to_string_with_base(num=55, base=16)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "37",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_34",
+        "question": "Count the words in 'Annual_Report_2023.docx' within the current directory, save the wordcount in a new file named 'report_word_count.txt' inside the 'shared' directory, then verify the file contents.",
+        "ground_truth": [
+          "wc(file_name='Annual_Report_2023.docx', mode='w')",
+          "cd(folder='shared')",
+          "echo(content='9', file_name='report_word_count.txt')",
+          "cat(file_name='report_word_count.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "gorilla": {
+                "type": "directory",
+                "contents": {
+                  "communal": {
+                    "type": "directory",
+                    "contents": {
+                      "Annual_Report_2023.docx": {
+                        "type": "file",
+                        "content": ""
+                      }
+                    }
+                  },
+                  "reserve": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "shared": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "archives": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "Annual_Report_2023.docx": {
+                    "type": "file",
+                    "content": "Company Earning: 2000 Company Expenditure: 500 Company Name: Gorilla"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "gorilla": {
+                "type": "directory",
+                "contents": {
+                  "communal": {
+                    "type": "directory",
+                    "contents": {
+                      "Annual_Report_2023.docx": {
+                        "type": "file",
+                        "content": ""
+                      }
+                    }
+                  },
+                  "reserve": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "shared": {
+                    "type": "directory",
+                    "contents": {
+                      "report_word_count.txt": {
+                        "type": "file",
+                        "content": "9"
+                      }
+                    }
+                  },
+                  "archives": {
+                    "type": "directory",
+                    "contents": {}
+                  },
+                  "Annual_Report_2023.docx": {
+                    "type": "file",
+                    "content": "Company Earning: 2000 Company Expenditure: 500 Company Name: Gorilla"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_35#file_35",
+    "question": "{id:Data Structure & Collection Management_35,question:Trim the trailing period from the string \"Hello, world.\" and then find the start and end indices of the first occurrence of the sub-string \"world\" in the trimmed string.}{id:file_35,question:In the 'archives' directory, find the first file with 'report' in its name, show its final three lines, then remove that file.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_35",
+        "question": "Trim the trailing period from the string \"Hello, world.\" and then find the start and end indices of the first occurrence of the sub-string \"world\" in the trimmed string.",
+        "ground_truth": [
+          "trim_trailing_dot(string='Hello, world.')",
+          "find_start_end_indices(input_str='Hello, world', sub_str='world')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          7,
+          11
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_35",
+        "question": "In the 'archives' directory, find the first file with 'report' in its name, show its final three lines, then remove that file.",
+        "ground_truth": [
+          "cd(folder='archives')",
+          "find(name='report')",
+          "tail(file_name='report_2023.txt', lines=3)",
+          "rm(file_name='report_2023.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "data": {
+                "type": "directory",
+                "contents": {
+                  "archives": {
+                    "type": "directory",
+                    "contents": {
+                      "report_2023.txt": {
+                        "type": "file",
+                        "content": "January: OK\nFebruary: OK\nMarch: Warning\nApril: Error\nMay: Critical\nJune: Resolved"
+                      },
+                      "summary.txt": {
+                        "type": "file",
+                        "content": "Overall status: Good"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "data": {
+                "type": "directory",
+                "contents": {
+                  "archives": {
+                    "type": "directory",
+                    "contents": {
+                      "summary.txt": {
+                        "type": "file",
+                        "content": "Overall status: Good"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_36#file_36",
+    "question": "{id:Data Structure & Collection Management_36,question:Given a list of integers [1, 2, 3, -4, -5, 6, -7], move all negative numbers to the back of the list, then shift the elements of the list by 2 indexes to the right.}{id:file_36,question:Verify the current directory is 'analytics', count the words in 'metrics.csv', then save that exact word count into a new file 'metrics_wordcount.txt' in the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_36",
+        "question": "Given a list of integers [1, 2, 3, -4, -5, 6, -7], move all negative numbers to the back of the list, then shift the elements of the list by 2 indexes to the right.",
+        "ground_truth": [
+          "move_negatives(lst=[1, 2, 3, -4, -5, 6, -7])",
+          "shift_list(lst=[1, 2, 3, 6, -4, -5, -7], n=2)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          3,
+          6,
+          -4,
+          -5,
+          -7,
+          1,
+          2
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_36",
+        "question": "Verify the current directory is 'analytics', count the words in 'metrics.csv', then save that exact word count into a new file 'metrics_wordcount.txt' in the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='metrics.csv', mode='w')",
+          "echo(content='10', file_name='metrics_wordcount.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "analytics": {
+                "type": "directory",
+                "contents": {
+                  "metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "2023_metrics.csv": {
+                        "type": "file",
+                        "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "analytics": {
+                "type": "directory",
+                "contents": {
+                  "metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "2023_metrics.csv": {
+                        "type": "file",
+                        "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                      }
+                    }
+                  },
+                  "metrics_wordcount.txt": {
+                    "type": "file",
+                    "content": "10"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_37#file_37",
+    "question": "{id:Data Structure & Collection Management_37,question:Given a list of integers [1, 4, 9, 16, 25], calculate the square root of each integer and then sum all the square roots.}{id:file_37,question:Navigate from 'Alpha' to 'Alpha/Beta/Gamma', verify 'secret.log' exists by listing contents, append \"Timestamp: 2023-11-14\" to the file, then create a copy in the parent 'Beta' directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_37",
+        "question": "Given a list of integers [1, 4, 9, 16, 25], calculate the square root of each integer and then sum all the square roots.",
+        "ground_truth": [
+          "square_root_list(numbers=[1, 4, 9, 16, 25])",
+          "sum_of_positive(numbers=[1.0, 2.0, 3.0, 4.0, 5.0])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 15.0,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_37",
+        "question": "Navigate from 'Alpha' to 'Alpha/Beta/Gamma', verify 'secret.log' exists by listing contents, append \"Timestamp: 2023-11-14\" to the file, then create a copy in the parent 'Beta' directory.",
+        "ground_truth": [
+          "cd(folder='Beta')",
+          "cd(folder='Gamma')",
+          "ls()",
+          "echo(content='Timestamp: 2023-11-14', file_name='secret.log')",
+          "cp(source='secret.log', destination='..')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Alpha": {
+                "type": "directory",
+                "contents": {
+                  "Beta": {
+                    "type": "directory",
+                    "contents": {
+                      "config.yml": {
+                        "type": "file",
+                        "content": "debug: true\nport: 8080"
+                      },
+                      "Gamma": {
+                        "type": "directory",
+                        "contents": {
+                          "secret.log": {
+                            "type": "file",
+                            "content": "INFO: Service started.\nWARN: Low disk space.\nERROR: Connection timeout."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Alpha": {
+                "type": "directory",
+                "contents": {
+                  "Beta": {
+                    "type": "directory",
+                    "contents": {
+                      "config.yml": {
+                        "type": "file",
+                        "content": "debug: true\nport: 8080"
+                      },
+                      "Gamma": {
+                        "type": "directory",
+                        "contents": {
+                          "secret.log": {
+                            "type": "file",
+                            "content": "Timestamp: 2023-11-14"
+                          },
+                          "..": {
+                            "type": "file",
+                            "content": "Timestamp: 2023-11-14"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_38#file_38",
+    "question": "{id:Data Structure & Collection Management_38,question:Generate a list of Pythagorean triples where the sum of the entries in the triples is less than or equal to 100. Then, find the index of the first element in the list that is greater or equal to the maximum value in the list.}{id:file_38,question:List the current directory contents, ensure an 'Archive' folder exists (creating it if needed) and navigate inside. Create a file named 'notes.txt' containing \"Archived notes\" and display its content for verification.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_38",
+        "question": "Generate a list of Pythagorean triples where the sum of the entries in the triples is less than or equal to 100. Then, find the index of the first element in the list that is greater or equal to the maximum value in the list.",
+        "ground_truth": [
+          "pythagorean_triples(n=100)",
+          "find_first_geq(nums=[[3, 4, 5], [4, 3, 5], [5, 12, 13], [6, 8, 10], [7, 24, 25], [8, 6, 10], [8, 15, 17], [9, 12, 15], [9, 40, 41], [10, 24, 26], [12, 5, 13], [12, 9, 15], [12, 16, 20], [12, 35, 37], [15, 8, 17], [15, 20, 25], [15, 36, 39], [16, 12, 20], [16, 30, 34], [18, 24, 30], [20, 15, 25], [20, 21, 29], [21, 20, 29], [21, 28, 35], [24, 7, 25], [24, 10, 26], [24, 18, 30], [24, 32, 40], [28, 21, 35], [30, 16, 34], [32, 24, 40], [35, 12, 37], [36, 15, 39], [40, 9, 41]])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 33,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_38",
+        "question": "List the current directory contents, ensure an 'Archive' folder exists (creating it if needed) and navigate inside. Create a file named 'notes.txt' containing \"Archived notes\" and display its content for verification.",
+        "ground_truth": [
+          "ls()",
+          "cd(folder='Archive')",
+          "echo(content='Archived notes', file_name='notes.txt')",
+          "cat(file_name='notes.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "current_working_directory": {
+                "type": "directory",
+                "contents": {
+                  "temp_docs": {
+                    "type": "file",
+                    "content": "Temporary documentation placeholder.\n"
+                  },
+                  "Archive": {
+                    "type": "directory",
+                    "contents": {
+                      "old_notes.txt": {
+                        "type": "file",
+                        "content": "Old notes from last quarter.\n"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "current_working_directory": {
+                "type": "directory",
+                "contents": {
+                  "temp_docs": {
+                    "type": "file",
+                    "content": "Temporary documentation placeholder.\n"
+                  },
+                  "Archive": {
+                    "type": "directory",
+                    "contents": {
+                      "old_notes.txt": {
+                        "type": "file",
+                        "content": "Old notes from last quarter.\n"
+                      },
+                      "notes.txt": {
+                        "type": "file",
+                        "content": "Archived notes"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_39#file_39",
+    "question": "{id:Data Structure & Collection Management_39,question:Given a list of integers [1, 2, -3, 4, 5], find the index of the first negative value. Then, format the index with a prefix \\\"num\\\" and a suffix 0.}{id:file_39,question:Verify the current directory is 'logs', count the lines in 'system.log', then save the line count in 'log_linecount.txt' within the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_39",
+        "question": "Given a list of integers [1, 2, -3, 4, 5], find the index of the first negative value. Then, format the index with a prefix \\\"num\\\" and a suffix 0.",
+        "ground_truth": [
+          "find_negative(x=[1, 2, -3, 4, 5])",
+          "format_number(number=2)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "num20",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_39",
+        "question": "Verify the current directory is 'logs', count the lines in 'system.log', then save the line count in 'log_linecount.txt' within the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='system.log', mode='l')",
+          "echo(content='7', file_name='log_linecount.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "2024-01-01 10:00:00 [INFO] System startup initiated\n2024-01-01 10:00:15 [DEBUG] Loading configuration files\n2024-01-01 10:00:30 [INFO] Database connection established\n2024-01-01 10:00:45 [WARN] Low disk space detected\n2024-01-01 10:01:00 [ERROR] Failed to write to log file\n2024-01-01 10:01:15 [INFO] Attempting to rotate logs\n2024-01-01 10:01:30 [INFO] Log rotation completed successfully"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "old.log": {
+                        "type": "file",
+                        "content": "2023-12-31 23:59:00 [INFO] System shutdown\n"
+                      }
+                    }
+                  }
+                }
+              },
+              "config": {
+                "type": "directory",
+                "contents": {
+                  "settings.json": {
+                    "type": "file",
+                    "content": "{\"port\": 8080, \"debug\": true}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "logs": {
+                "type": "directory",
+                "contents": {
+                  "system.log": {
+                    "type": "file",
+                    "content": "2024-01-01 10:00:00 [INFO] System startup initiated\n2024-01-01 10:00:15 [DEBUG] Loading configuration files\n2024-01-01 10:00:30 [INFO] Database connection established\n2024-01-01 10:00:45 [WARN] Low disk space detected\n2024-01-01 10:01:00 [ERROR] Failed to write to log file\n2024-01-01 10:01:15 [INFO] Attempting to rotate logs\n2024-01-01 10:01:30 [INFO] Log rotation completed successfully"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "old.log": {
+                        "type": "file",
+                        "content": "2023-12-31 23:59:00 [INFO] System shutdown\n"
+                      }
+                    }
+                  },
+                  "log_linecount.txt": {
+                    "type": "file",
+                    "content": "7"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_40#file_40",
+    "question": "{id:Data Structure & Collection Management_40,question:Given a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], return the sum of the first 5 elements.}{id:file_40,question:Update 'Notes2023.txt' with the text:\n\"Study diligently, practice programming, master algorithms.\"\nThen display the file's content and count the total number of words.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_40",
+        "question": "Given a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], return the sum of the first 5 elements.",
+        "ground_truth": [
+          "first_k(L=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], k=5)",
+          "sum_of_elements(lst=[1, 2, 3, 4, 5])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 15,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_40",
+        "question": "Update 'Notes2023.txt' with the text:\n\"Study diligently, practice programming, master algorithms.\"\nThen display the file's content and count the total number of words.",
+        "ground_truth": [
+          "echo(content='Study diligently, practice programming, master algorithms.', file_name='Notes2023.txt')",
+          "cat(file_name='Notes2023.txt')",
+          "wc(file_name='Notes2023.txt', mode='w')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Lectures": {
+                "type": "directory",
+                "contents": {
+                  "Notes2023.txt": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "Lectures": {
+                "type": "directory",
+                "contents": {
+                  "Notes2023.txt": {
+                    "type": "file",
+                    "content": "Study diligently, practice programming, master algorithms."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_41#file_41",
+    "question": "{id:Data Structure & Collection Management_41,question:Given a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]], select the first element of each list and then create a bulleted list with the selected elements.}{id:file_41,question:Check if the current directory is 'analytics', then count and save the number of lines in 'metrics.csv' to a new file named 'rows_count.txt' in the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_41",
+        "question": "Given a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]], select the first element of each list and then create a bulleted list with the selected elements.",
+        "ground_truth": [
+          "select_first_element_of_each_list(lst=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "create_bulleted_list(items=[1, 4, 7])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "<ul><li>1</li><li>4</li><li>7</li></ul>",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_41",
+        "question": "Check if the current directory is 'analytics', then count and save the number of lines in 'metrics.csv' to a new file named 'rows_count.txt' in the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='metrics.csv', mode='l')",
+          "echo(content='7', file_name='rows_count.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "analytics": {
+                "type": "directory",
+                "contents": {
+                  "metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "analytics": {
+                "type": "directory",
+                "contents": {
+                  "metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87"
+                  },
+                  "rows_count.txt": {
+                    "type": "file",
+                    "content": "7"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_42#file_42",
+    "question": "{id:Data Structure & Collection Management_42,question:I have a list of 2D coordinates [[1, 2], [3, 4], [5, 6]]. I want to find the minimum distance between any two points, then calculate the square root of this distance rounded up to the nearest integer.}{id:file_42,question:Create a modified copy of 'report.txt' named 'report_copy.txt' in the 'documents' directory with content 'This is a new version', then display the differences between the original and modified files.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_42",
+        "question": "I have a list of 2D coordinates [[1, 2], [3, 4], [5, 6]]. I want to find the minimum distance between any two points, then calculate the square root of this distance rounded up to the nearest integer.",
+        "ground_truth": [
+          "find_minimum_distance(points=[[1, 2], [3, 4], [5, 6]])",
+          "sqrt_rounded_up(x=2.8284271247461903)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": 2,
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_42",
+        "question": "Create a modified copy of 'report.txt' named 'report_copy.txt' in the 'documents' directory with content 'This is a new version', then display the differences between the original and modified files.",
+        "ground_truth": [
+          "cd(folder='documents')",
+          "cp(source='report.txt', destination='report_copy.txt')",
+          "echo(content='This is a new version', file_name='report_copy.txt')",
+          "diff(file_name1='report.txt', file_name2='report_copy.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "report.txt": {
+                        "type": "file",
+                        "content": "Zebra Apple Orange"
+                      },
+                      "summary.txt": {
+                        "type": "file",
+                        "content": "Banana Grape Lemon"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "report.txt": {
+                        "type": "file",
+                        "content": "Zebra Apple Orange"
+                      },
+                      "summary.txt": {
+                        "type": "file",
+                        "content": "Banana Grape Lemon"
+                      },
+                      "report_copy.txt": {
+                        "type": "file",
+                        "content": "This is a new version"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_43#file_43",
+    "question": "{id:Data Structure & Collection Management_43,question:Given a string \"Hello   World\", remove all consecutive spaces and then return only the meaningful characters.}{id:file_43,question:Perform a comparative review of the files project_analysis.txt and old_project_analysis.txt in the \"workspace\" directory, then save the differences in a new file named diff_report.txt.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_43",
+        "question": "Given a string \"Hello   World\", remove all consecutive spaces and then return only the meaningful characters.",
+        "ground_truth": [
+          "remove_consecutive_spaces(s='Hello   World')",
+          "get_meaningful_chars(string='Hello World')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "Hello World",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_43",
+        "question": "Perform a comparative review of the files project_analysis.txt and old_project_analysis.txt in the \"workspace\" directory, then save the differences in a new file named diff_report.txt.",
+        "ground_truth": [
+          "cd(folder='workspace')",
+          "diff(file_name1='project_analysis.txt', file_name2='old_project_analysis.txt')",
+          "touch(file_name='diff_report.txt')",
+          "echo(content='- Initial analysis content.\\n+ Old analysis content.', file_name='diff_report.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "project_analysis.txt": {
+                        "type": "file",
+                        "content": "Initial analysis content."
+                      },
+                      "old_project_analysis.txt": {
+                        "type": "file",
+                        "content": "Old analysis content."
+                      },
+                      "project_archive": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "project_analysis.txt": {
+                        "type": "file",
+                        "content": "Initial analysis content."
+                      },
+                      "old_project_analysis.txt": {
+                        "type": "file",
+                        "content": "Old analysis content."
+                      },
+                      "project_archive": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "diff_report.txt": {
+                        "type": "file",
+                        "content": "- Initial analysis content.\n+ Old analysis content."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_44#file_44",
+    "question": "{id:Data Structure & Collection Management_44,question:Given a list of strings ['apple', 'banana', 'cherry', 'date', 'elderberry'], reverse the order of the list and then return the first and last two elements of the reversed list.}{id:file_44,question:Navigate from '/alex' to '/alex/documents', extract all lines containing \"progress\" from 'project.txt', and append them to '/reports/progress_extract.txt'.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_44",
+        "question": "Given a list of strings ['apple', 'banana', 'cherry', 'date', 'elderberry'], reverse the order of the list and then return the first and last two elements of the reversed list.",
+        "ground_truth": [
+          "reverse_string_list(string_list=['apple', 'banana', 'cherry', 'date', 'elderberry'])",
+          "get_first_and_last_items(input_list=['elderberry', 'date', 'cherry', 'banana', 'apple'])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          "elderberry",
+          "date",
+          "banana",
+          "apple"
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_44",
+        "question": "Navigate from '/alex' to '/alex/documents', extract all lines containing \"progress\" from 'project.txt', and append them to '/reports/progress_extract.txt'.",
+        "ground_truth": [
+          "cd(folder='documents')",
+          "grep(file_name='project.txt', pattern='progress')",
+          "cd(folder='reports')",
+          "echo(content='Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion.', file_name='progress_extract.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "project.txt": {
+                        "type": "file",
+                        "content": "Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion."
+                      },
+                      "archive": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "reports": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "documents": {
+                    "type": "directory",
+                    "contents": {
+                      "project.txt": {
+                        "type": "file",
+                        "content": "Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion."
+                      },
+                      "archive": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "reports": {
+                        "type": "directory",
+                        "contents": {
+                          "progress_extract.txt": {
+                            "type": "file",
+                            "content": "Project progress is on track. The team has completed the initial phase. Progress is being monitored closely. Final adjustments are underway. The project is nearing completion."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_45#file_45",
+    "question": "{id:Data Structure & Collection Management_45,question:I want to compute the result of (a * b) + (a + b) using the multiply_and_add API, where a is 5 and b is 3. Then, I want to convert the result to a string in the format of 'hh:mm:ss' using the encode_time API.}{id:file_45,question:Compare 'final_report.pdf' and 'previous_report.pdf' in the 'document/temp' directory after moving 'previous_report.pdf' from 'document' to 'temp'. Identify any differences between the two reports.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_45",
+        "question": "I want to compute the result of (a * b) + (a + b) using the multiply_and_add API, where a is 5 and b is 3. Then, I want to convert the result to a string in the format of 'hh:mm:ss' using the encode_time API.",
+        "ground_truth": [
+          "multiply_and_add(a=5, b=3)",
+          "encode_time(timestamp=23)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "00:00:23",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_45",
+        "question": "Compare 'final_report.pdf' and 'previous_report.pdf' in the 'document/temp' directory after moving 'previous_report.pdf' from 'document' to 'temp'. Identify any differences between the two reports.",
+        "ground_truth": [
+          "cd(folder='document')",
+          "mv(source='previous_report.pdf', destination='temp')",
+          "cd(folder='temp')",
+          "diff(file_name1='final_report.pdf', file_name2='previous_report.pdf')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "document": {
+                    "type": "directory",
+                    "contents": {
+                      "previous_report.pdf": {
+                        "type": "file",
+                        "content": "Year203 This is the previous report content with different budget analysis."
+                      },
+                      "temp": {
+                        "type": "directory",
+                        "contents": {
+                          "final_report.pdf": {
+                            "type": "file",
+                            "content": "Year2024 This is the final report content including budget analysis and other sections."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "document": {
+                    "type": "directory",
+                    "contents": {
+                      "temp": {
+                        "type": "directory",
+                        "contents": {
+                          "final_report.pdf": {
+                            "type": "file",
+                            "content": "Year2024 This is the final report content including budget analysis and other sections."
+                          },
+                          "previous_report.pdf": {
+                            "type": "file",
+                            "content": "Year203 This is the previous report content with different budget analysis."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_46#file_46",
+    "question": "{id:Data Structure & Collection Management_46,question:I want to create a list of integers of length 10 that starts with 1 and increments by 1 each time. Then, I want to find integers that are in the first list but not in the second list, where the second list is [1, 2, 3, 4, 5].}{id:file_46,question:Go to workspace directory.Then, create a file named 'summary.txt' and write 'Hello' into it. After that, do a quick comparison between this one and 'notes.md' to spot any disparities in information.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_46",
+        "question": "I want to create a list of integers of length 10 that starts with 1 and increments by 1 each time. Then, I want to find integers that are in the first list but not in the second list, where the second list is [1, 2, 3, 4, 5].",
+        "ground_truth": [
+          "create_list(n=10)",
+          "find_integers(list1=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], list2=[1, 2, 3, 4, 5])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_46",
+        "question": "Go to workspace directory.Then, create a file named 'summary.txt' and write 'Hello' into it. After that, do a quick comparison between this one and 'notes.md' to spot any disparities in information.",
+        "ground_truth": [
+          "cd(folder='workspace')",
+          "touch(file_name='summary.txt')",
+          "echo(content='Hello',file_name='summary.txt')",
+          "diff(file_name1='notes.md',file_name2='summary.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "proposal.docx": {
+                        "type": "file",
+                        "content": "Initial project proposal document content."
+                      },
+                      "notes.md": {
+                        "type": "file",
+                        "content": "Meeting highlights and notes."
+                      },
+                      "Projects": {
+                        "type": "directory",
+                        "contents": {}
+                      }
+                    }
+                  },
+                  "note.md": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "proposal.docx": {
+                        "type": "file",
+                        "content": "Initial project proposal document content."
+                      },
+                      "notes.md": {
+                        "type": "file",
+                        "content": "Meeting highlights and notes."
+                      },
+                      "Projects": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      "summary.txt": {
+                        "type": "file",
+                        "content": "Hello"
+                      }
+                    }
+                  },
+                  "note.md": {
+                    "type": "file",
+                    "content": ""
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_47#file_47",
+    "question": "{id:Data Structure & Collection Management_47,question:Flatten the list [[1, 2], [3, 4]]. Then, find the sum of all possible combinations of the flattened list and the list [5, 6].}{id:file_47,question:List the contents of the 'Drafts' directory, delete 'DylanProject.txt', then remove the empty 'Drafts' directory after returning to its parent folder.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_47",
+        "question": "Flatten the list [[1, 2], [3, 4]]. Then, find the sum of all possible combinations of the flattened list and the list [5, 6].",
+        "ground_truth": [
+          "flatten_list_dynamic(input_list=[[1, 2], [3, 4]])",
+          "find_sum_of_all_combinations(array1=[1, 2, 3, 4], array2=[5, 6])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          9,
+          10
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_47",
+        "question": "List the contents of the 'Drafts' directory, delete 'DylanProject.txt', then remove the empty 'Drafts' directory after returning to its parent folder.",
+        "ground_truth": [
+          "cd(folder='Drafts')",
+          "ls()",
+          "rm(file_name='DylanProject.txt')",
+          "cd(folder='..')",
+          "rmdir(dir_name='Drafts')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "dylan": {
+                "type": "directory",
+                "contents": {
+                  "Drafts": {
+                    "type": "directory",
+                    "contents": {
+                      "DylanProject.txt": {
+                        "type": "file",
+                        "content": "Initial outline of the Dylan project."
+                      }
+                    }
+                  },
+                  "ArchivedProjects": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "dylan": {
+                "type": "directory",
+                "contents": {
+                  "ArchivedProjects": {
+                    "type": "directory",
+                    "contents": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_48#file_48",
+    "question": "{id:Data Structure & Collection Management_48,question:Given a list of integers [1, 2, 3, 4, 5], shift the first three elements to the end of the list. Then, convert the resulting list into a hex string representation.}{id:file_48,question:Create a new file named 'ProjectLog2024.txt' and add the text:\n\"Starting new project log for 2024\"\nThen display the file's content to verify successful creation.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_48",
+        "question": "Given a list of integers [1, 2, 3, 4, 5], shift the first three elements to the end of the list. Then, convert the resulting list into a hex string representation.",
+        "ground_truth": [
+          "shift_elements(lst=[1, 2, 3, 4, 5], n=3)",
+          "int_list_to_hex(int_list=[4, 5, 1, 2, 3])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "0x40x50x10x20x3",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_48",
+        "question": "Create a new file named 'ProjectLog2024.txt' and add the text:\n\"Starting new project log for 2024\"\nThen display the file's content to verify successful creation.",
+        "ground_truth": [
+          "touch(file_name='ProjectLog2024.txt')",
+          "echo(content='Starting new project log for 2024', file_name='ProjectLog2024.txt')",
+          "cat(file_name='ProjectLog2024.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {}
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "workspace": {
+                "type": "directory",
+                "contents": {
+                  "ProjectLog2024.txt": {
+                    "type": "file",
+                    "content": "Starting new project log for 2024"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_49#file_49",
+    "question": "{id:Data Structure & Collection Management_49,question:Generate a random character, remove any non-alphanumeric characters from it, and then get the UTF-8 encoding of the resulting character.}{id:file_49,question:Check if the current directory is 'temp', count the lines in 'dev_summary.txt', and save the result in a new file named 'dev_linecount.txt' within the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_49",
+        "question": "Generate a random character, remove any non-alphanumeric characters from it, and then get the UTF-8 encoding of the resulting character.",
+        "ground_truth": [
+          "generate_char()",
+          "remove_nonalnum(s='h')",
+          "get_unicode_character_info(char='h')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "LATIN SMALL LETTER H (U+0068, UTF-8: 68)",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_49",
+        "question": "Check if the current directory is 'temp', count the lines in 'dev_summary.txt', and save the result in a new file named 'dev_linecount.txt' within the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='dev_summary.txt', mode='l')",
+          "echo(content='10', file_name='dev_linecount.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process. \nNo server error occurred during the initial phase. \nHowever, a server error was detected in the final testing phase. \nThe team is working on resolving the server error.\n The server error is expected to be fixed by next week.\n Additional testing will be conducted to ensure no further server errors. \nThe project is on track for completion. \nThe final report will be submitted by the end of the month. \nThe server error has been a major focus. \nThe team is confident in resolving the server error soon."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process. \nNo server error occurred during the initial phase. \nHowever, a server error was detected in the final testing phase. \nThe team is working on resolving the server error.\n The server error is expected to be fixed by next week.\n Additional testing will be conducted to ensure no further server errors. \nThe project is on track for completion. \nThe final report will be submitted by the end of the month. \nThe server error has been a major focus. \nThe team is confident in resolving the server error soon."
+                  },
+                  "dev_linecount.txt": {
+                    "type": "file",
+                    "content": "10"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_50#file_50",
+    "question": "{id:Data Structure & Collection Management_50,question:I have a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] and I want to find the non-overlapping intervals that cover all of them. Then, I want to remove the timezone information from the date string \"2022-01-01T00:00:00+00:00\". Finally, I want to skip the first character of the resulting string.}{id:file_50,question:Go to workspace directory and move one of the 'log.txt' files into a new directory 'archive'.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_50",
+        "question": "I have a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] and I want to find the non-overlapping intervals that cover all of them. Then, I want to remove the timezone information from the date string \"2022-01-01T00:00:00+00:00\". Finally, I want to skip the first character of the resulting string.",
+        "ground_truth": [
+          "find_intervals(numbers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10])",
+          "strip_timezone_info(date_str='2022-01-01T00:00:00+00:00')",
+          "skip_first(string='2022-01-01T00:00:00')"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "022-01-01T00:00:00",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_50",
+        "question": "Go to workspace directory and move one of the 'log.txt' files into a new directory 'archive'.",
+        "ground_truth": [
+          "cd(folder='workspace')",
+          "mv(source='log.txt',destination='archive')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "log.txt": {
+                        "type": "file",
+                        "content": "This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line."
+                      },
+                      "archive": {
+                        "type": "directory",
+                        "contents": {}
+                      },
+                      ".hidden_file": {
+                        "type": "file",
+                        "content": "This is a hidden file."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "alex": {
+                "type": "directory",
+                "contents": {
+                  "workspace": {
+                    "type": "directory",
+                    "contents": {
+                      "archive": {
+                        "type": "directory",
+                        "contents": {
+                          "log.txt": {
+                            "type": "file",
+                            "content": "This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line."
+                          }
+                        }
+                      },
+                      ".hidden_file": {
+                        "type": "file",
+                        "content": "This is a hidden file."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_51#file_51",
+    "question": "{id:Data Structure & Collection Management_51,question:I have a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]]. I want to flatten it, then find the 2 largest elements from the flattened list.}{id:file_51,question:Verify the current directory is 'analytics', count the characters in 'metrics.csv', then save that exact character count into a new file 'metrics_charcount.txt' in the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_51",
+        "question": "I have a list of lists [[1, 2, 3], [4, 5, 6], [7, 8, 9]]. I want to flatten it, then find the 2 largest elements from the flattened list.",
+        "ground_truth": [
+          "flatten_list_with_type_validation(x=[[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+          "find_k_max(nums=[1, 2, 3, 4, 5, 6, 7, 8, 9], k=2)"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": [
+          9,
+          8
+        ],
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_51",
+        "question": "Verify the current directory is 'analytics', count the characters in 'metrics.csv', then save that exact character count into a new file 'metrics_charcount.txt' in the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='metrics.csv', mode='c')",
+          "echo(content='120', file_name='metrics_charcount.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "analytics": {
+                "type": "directory",
+                "contents": {
+                  "metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "2023_metrics.csv": {
+                        "type": "file",
+                        "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                      },
+                      "2022_metrics.csv": {
+                        "type": "file",
+                        "content": "user_id,login_count,score\n8001,7,82\n8002,9,90\n8003,11,87"
+                      }
+                    }
+                  },
+                  "readme.txt": {
+                    "type": "file",
+                    "content": "This directory contains all historical analytics data. Please do not modify the files directly."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "analytics": {
+                "type": "directory",
+                "contents": {
+                  "metrics.csv": {
+                    "type": "file",
+                    "content": "user_id,login_count,score\n1001,12,89\n1002,9,95\n1003,7,78\n1004,15,91\n1005,8,83\n1006,11,87\n1007,13,92\n1008,6,79\n1009,14,90"
+                  },
+                  "archive": {
+                    "type": "directory",
+                    "contents": {
+                      "2023_metrics.csv": {
+                        "type": "file",
+                        "content": "user_id,login_count,score\n9001,10,85\n9002,8,88"
+                      },
+                      "2022_metrics.csv": {
+                        "type": "file",
+                        "content": "user_id,login_count,score\n8001,7,82\n8002,9,90\n8003,11,87"
+                      }
+                    }
+                  },
+                  "readme.txt": {
+                    "type": "file",
+                    "content": "This directory contains all historical analytics data. Please do not modify the files directly."
+                  },
+                  "metrics_charcount.txt": {
+                    "type": "file",
+                    "content": "120"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "Data Structure & Collection Management_52#file_52",
+    "question": "{id:Data Structure & Collection Management_52,question:I have a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]. I want to find the first occurrence of the number 5 in the list and then encode the result as a JSON string.}{id:file_52,question:Verify the current directory is 'temp', count the lines in 'dev_summary.txt', then store the line count in 'dev_linecount.txt' within the same directory.}",
+    "raw_data": [
+      {
+        "id": "Data Structure & Collection Management_52",
+        "question": "I have a list of integers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]. I want to find the first occurrence of the number 5 in the list and then encode the result as a JSON string.",
+        "ground_truth": [
+          "find_index_and_value(lst=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], value=5)",
+          "json_encode(string=[4, 5])"
+        ],
+        "involved_classes": [
+          "Data Structure & Collection Management"
+        ],
+        "result": "[4, 5]",
+        "initial_config": {},
+        "final_config": {}
+      },
+      {
+        "id": "file_52",
+        "question": "Verify the current directory is 'temp', count the lines in 'dev_summary.txt', then store the line count in 'dev_linecount.txt' within the same directory.",
+        "ground_truth": [
+          "pwd()",
+          "wc(file_name='dev_summary.txt', mode='l')",
+          "echo(content='10', file_name='dev_linecount.txt')"
+        ],
+        "initial_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process.\nNo server error occurred during the initial phase.\nHowever, a server error was detected in the final testing phase.\nThe team is working on resolving the server error.\nThe server error is expected to be fixed by next week.\nAdditional testing will be conducted to ensure no further server errors.\nThe project is on track for completion.\nThe final report will be submitted by the end of the month.\nThe server error has been a major focus.\nThe team is confident in resolving the server error soon."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "involved_classes": [
+          "GorillaFileSystem"
+        ],
+        "final_config": {
+          "GorillaFileSystem": {
+            "root": {
+              "temp": {
+                "type": "directory",
+                "contents": {
+                  "dev_summary.txt": {
+                    "type": "file",
+                    "content": "This is a summary of the development process.\nNo server error occurred during the initial phase.\nHowever, a server error was detected in the final testing phase.\nThe team is working on resolving the server error.\nThe server error is expected to be fixed by next week.\nAdditional testing will be conducted to ensure no further server errors.\nThe project is on track for completion.\nThe final report will be submitted by the end of the month.\nThe server error has been a major focus.\nThe team is confident in resolving the server error soon."
+                  },
+                  "dev_linecount.txt": {
+                    "type": "file",
+                    "content": "10"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+]

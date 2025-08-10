@@ -1,0 +1,588 @@
+[
+  {
+    "id": "Type & Format Conversion_0",
+    "question": "Given a list of integers [1, 2, 3, 4, 5], calculate the maximum sum of all non-empty sublists. Then, convert the result to its decimal representation as a string, starting from the least significant digit.",
+    "ground_truth": [
+      "maxSubarraySum(nums=[1, 2, 3, 4, 5])",
+      "convert_reversed(n=15)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "51"
+  },
+  {
+    "id": "Type & Format Conversion_1",
+    "question": "I want to find the elastic modulus of a material with a Young's modulus of 200 GPa and a Poisson's ratio of 0.3. Then, I want to round this value to the nearest 10 GPa.",
+    "ground_truth": [
+      "calculate_elastic_modulus(E_Y=200, v=0.3)",
+      "round_to_value(x=219.78021978021977, y=10, strategy='nearest')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 220
+  },
+  {
+    "id": "Type & Format Conversion_2",
+    "question": "Convert 1000000000 nanoseconds to microseconds, then format the result as a string with the format \"HH:MM:SS\".",
+    "ground_truth": [
+      "convert_nanosecond_to_microsecond(nanosecond=1000000000)",
+      "duration_to_string(duration=1000000)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "277:46:40"
+  },
+  {
+    "id": "Type & Format Conversion_3",
+    "question": "Convert a duration of 12345 seconds into a string with the format `HH:MM:SS`, and then convert the string into a list of characters using the `charmap` encoding.",
+    "ground_truth": [
+      "convert_to_HHMMSS(t=12345)",
+      "convert_string_to_charmap(string='03:25:45')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "03:25:45"
+  },
+  {
+    "id": "Type & Format Conversion_4",
+    "question": "Convert the binary string '10101010' to decimal, then compare it with 170 with a tolerance of 0.01.",
+    "ground_truth": [
+      "convert_bin_to_dec(binary_string='10101010')",
+      "almost_equal(number1=170, number2=170, tolerance=0.01)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": true
+  },
+  {
+    "id": "Type & Format Conversion_5",
+    "question": "I have a temperature of 25 degrees Celsius. I want to convert it to Fahrenheit and then compute the MD5 digest of the resulting string.",
+    "ground_truth": [
+      "scale_temperature_C_to_F(C=25)",
+      "compute_md5(string='77.00')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "34946a2a2f34d8fc92b69751d2d83dda"
+  },
+  {
+    "id": "Type & Format Conversion_6",
+    "question": "Round the number 12.3456 to the nearest whole number, then multiply the result by 10 without using the `*` operator.",
+    "ground_truth": [
+      "round_to_ceiling(number=12.3456)",
+      "multiply_without_star(a=13, b=10)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 130
+  },
+  {
+    "id": "Type & Format Conversion_7",
+    "question": "I want to construct a service name with cluster_name 'cluster1' and service_id 'service1'. Then, I want to convert the service name to a URL slug.",
+    "ground_truth": [
+      "construct_service_name(cluster_name='cluster1', service_id='service1')",
+      "convert_to_url_slug(text='cluster1.service1.456')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "cluster1service1456"
+  },
+  {
+    "id": "Type & Format Conversion_8",
+    "question": "Given a percentage of 50, convert it to a decimal, then multiply the result by 2.",
+    "ground_truth": [
+      "percentage_to_decimal(percentage=50)",
+      "multiply_by_2(x=0.5)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 1.0
+  },
+  {
+    "id": "Type & Format Conversion_9",
+    "question": "I want to convert the positive integer 10 to a binary string representation, then serialize it into a URL-safe string using base64, pickle, and zlib.",
+    "ground_truth": [
+      "convert_positive_int_to_binary_string(number=10)",
+      "serialize_base64_pickle_zlib(data='1010')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "eJxrYJnKwQABPSyGBoYGU_QAHXwDNg=="
+  },
+  {
+    "id": "Type & Format Conversion_10",
+    "question": "I want to generate all possible 3-mers from the DNA string \"ATCG\". Then, I want to convert the resulting list of 3-mers into a flat list.",
+    "ground_truth": [
+      "kmers(dna_string='ATCG', k=3)",
+      "convert_lists(input_list=['ATC', 'TCG'])"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      "A",
+      "T",
+      "C",
+      "T",
+      "C",
+      "G"
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_11",
+    "question": "Convert the radian value of 3.14 to degrees, then find the type of the result.",
+    "ground_truth": [
+      "convert_radian_to_degree(radian=3.14)",
+      "type_checker(arg=179.90874767107852)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "unknown"
+  },
+  {
+    "id": "Type & Format Conversion_12",
+    "question": "I have a heap [10, 20, 30, 40, 50]. Please find the largest element in the heap. Then, convert the largest element to a decibel value.",
+    "ground_truth": [
+      "largest_element_in_heap(heap=[10, 20, 30, 40, 50])",
+      "convert_decibel_to_linear(x_decibel=50)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 316.22776601683796
+  },
+  {
+    "id": "Type & Format Conversion_13",
+    "question": "I want to convert the processor architecture 'x86_64' to the equivalent Debian package (DPKG) architecture. Then, I want to check if the resulting architecture ends with the suffix '64'.",
+    "ground_truth": [
+      "convert_arch(arch='x86_64')",
+      "ends_with_suffix(string='x86_64', suffix='64')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": true
+  },
+  {
+    "id": "Type & Format Conversion_14",
+    "question": "Add two integers 5 and 7. Then convert the sum from meters to feet.",
+    "ground_truth": [
+      "add_two_integers(a=5, b=7)",
+      "convert_length_meters_to_feet(meters=12)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 39.37
+  },
+  {
+    "id": "Type & Format Conversion_15",
+    "question": "Given a boolean value True, map it to its binary representation and then convert it to its string representation.",
+    "ground_truth": [
+      "map_boolean_to_binary_representation(boolean_value=True)",
+      "boolean_to_string(value=True)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "true"
+  },
+  {
+    "id": "Type & Format Conversion_16",
+    "question": "Given a string \"Hello World\", convert it to a URL slug and then count the frequencies of each character in the resulting URL slug.",
+    "ground_truth": [
+      "convert_to_url_slug(text='Hello World')",
+      "count_frequencies(string='Hello-World')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": {
+      "H": 1,
+      "e": 1,
+      "l": 3,
+      "o": 2,
+      "-": 1,
+      "W": 1,
+      "r": 1,
+      "d": 1
+    }
+  },
+  {
+    "id": "Type & Format Conversion_17",
+    "question": "I want to generate a random character and then convert it to a string, replacing any non-numeric characters with '0'.",
+    "ground_truth": [
+      "generate_char()",
+      "convert_lossy(a='h', b='0')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "0"
+  },
+  {
+    "id": "Type & Format Conversion_18",
+    "question": "Round the number 3.14159 to 2 decimal places. Then, remove all characters in the resulting string that appear in the string \"aeiouAEIOU\".",
+    "ground_truth": [
+      "round_to_specific_precision(number=3.14159, precision=2)",
+      "remove_aeiou(s='3.14')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "3.14"
+  },
+  {
+    "id": "Type & Format Conversion_19",
+    "question": "Convert the string \"Hello, World!\" to its UTF-8 hexadecimal representation and then replace all occurrences of \"48\" with \"68\".",
+    "ground_truth": [
+      "string_to_utf8_hex(s='Hello, World!')",
+      "replace_substring_regex(string='48656c6c6f2c20576f726c6421', regex='48', replacement='68')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "68656c6c6f2c20576f726c6421"
+  },
+  {
+    "id": "Type & Format Conversion_20",
+    "question": "Given a string \"hello world\", fix the TeX maths expressions in the string and then convert the fixed string to fixed-length records of length 10.",
+    "ground_truth": [
+      "fix_tex_maths(text='hello world')",
+      "convert_to_fixed_length_records(text='hello world', record_length=10)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      "hello     ",
+      "world     "
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_21",
+    "question": "Given a signed integer -10, convert it to its two's complement representation. Then, convert a list of ascii codes [75, 77, 80] to the corresponding text. Finally, count the number of non-overlapping instances of the string \\\"KMP\\\" in the input string.",
+    "ground_truth": [
+      "convert_to_twos_complement(signed_int=-10)",
+      "ascii_to_text(ascii_codes=[75, 77, 80])",
+      "count_kmp(s='KMP')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 1
+  },
+  {
+    "id": "Type & Format Conversion_22",
+    "question": "Simulate a die roll, then convert the resulting number to hours, minutes, and seconds.",
+    "ground_truth": [
+      "die_roll()",
+      "convert_to_hms(seconds=2)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      0,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_23",
+    "question": "Find the maximum of 10 and 20, then convert the result to a Roman numeral string.",
+    "ground_truth": [
+      "find_max_of_two_numbers(a=10, b=20)",
+      "convert_to_roman_numeral(number=20)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "XX"
+  },
+  {
+    "id": "Type & Format Conversion_24",
+    "question": "Calculate the value of the special formula P(x, y) = arctan(x / y) with x = 3 and y = 4. Then, convert the result to a piano key number.",
+    "ground_truth": [
+      "special_formula(x=3, y=4)",
+      "midi_to_piano(midi_note=0.6435011087932844)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": -21
+  },
+  {
+    "id": "Type & Format Conversion_25",
+    "question": "Given a rectangle with width 10 and height 20, compute its area using the compute_area API. Then, round up the area to the nearest multiple of 5 using the round_to_multiple API.",
+    "ground_truth": [
+      "compute_area(width=10, height=20)",
+      "round_to_multiple(number=200, multiple=5)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 200
+  },
+  {
+    "id": "Type & Format Conversion_26",
+    "question": "I have a string 'a,b,c'. I want to transform it into a tab-separated string and then extract a nested data structure from it.",
+    "ground_truth": [
+      "transform_to_tsv(csv_string='a,b,c')",
+      "extract_nested_data(input_string='a\\tb\\tc')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": {
+      "a": [
+        "\t",
+        "b",
+        "\t"
+      ],
+      "c": []
+    }
+  },
+  {
+    "id": "Type & Format Conversion_27",
+    "question": "I have a regular polygon with 5 sides and a radius of 10. Calculate the side length. Then, extract the components of the step name from the string \"user.stepname.parameter\". Finally, convert the extracted components to a JSON string.",
+    "ground_truth": [
+      "polygon(n=5, r=10)",
+      "extract_step_components(input_string='user.stepname.parameter')",
+      "python_to_json(obj={'user': 'user', 'step': 'stepname', 'parameter': 'parameter'})"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "{\"user\": \"user\", \"step\": \"stepname\", \"parameter\": \"parameter\"}"
+  },
+  {
+    "id": "Type & Format Conversion_28",
+    "question": "Convert the binary string \"1010\" to an integer, then check if the result is a perfect square of 10.",
+    "ground_truth": [
+      "convert_binary_to_integer(binary_string='1010')",
+      "is_square_root(n=10, m=10)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": true
+  },
+  {
+    "id": "Type & Format Conversion_29",
+    "question": "I want to replace the first occurrence of a `*` in the string 'stack_project_name/stack_name' with 'new_name' and then convert the resulting string to a sequence of integers representing the Unicode values of the characters in the string.",
+    "ground_truth": [
+      "calculate_stack_name(stack_path='stack_project_name/stack_name')",
+      "replace_first_star(s1='stack_name', s2='new_name')",
+      "str_to_unicode(s='stack_name')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      115,
+      116,
+      97,
+      99,
+      107,
+      95,
+      110,
+      97,
+      109,
+      101
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_30",
+    "question": "I want to calculate the elastic modulus of a material with a Young's modulus of 200 and a Poisson's ratio of 0.3. Then, I want to convert the elastic modulus to millimeters of mercury.",
+    "ground_truth": [
+      "calculate_elastic_modulus(E_Y=200, v=0.3)",
+      "convert_to_mmhg(pressure_in_psi=219.78021978021977)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 11365.9
+  },
+  {
+    "id": "Type & Format Conversion_31",
+    "question": "Calculate the area of a rectangle with a width of 5 and a length of 10, then convert the area to RGBA color components.",
+    "ground_truth": [
+      "calculate_area(length=10, width=5)",
+      "int_to_rgba(value=50)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      0,
+      0,
+      50,
+      0
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_32",
+    "question": "I have a list of numbers [1, 2, 3, 4, 5]. I want to scale them to have zero mean and unit variance, then calculate the product of the scaled numbers with another vector [6, 7, 8, 9, 10].",
+    "ground_truth": [
+      "scale_to_zero_mean_and_unit_variance(x=[1, 2, 3, 4, 5])",
+      "product_of_vectors(vector1=[-1.414213562373095, -0.7071067811865475, 0.0, 0.7071067811865475, 1.414213562373095], vector2=[6, 7, 8, 9, 10])"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 7.0710678118654755
+  },
+  {
+    "id": "Type & Format Conversion_33",
+    "question": "I want to convert the 2D location (5, 5) on a 10 x 10 grid to a 1D index, then normalise the resulting index.",
+    "ground_truth": [
+      "grid_location_to_index(x=5, y=5)",
+      "normalise_coordinates(x=55, y=0)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_34",
+    "question": "Given a list of strings ['1', '2', '3', '4', '5'], convert them to integers and then find the harmonic mean of the resulting list.",
+    "ground_truth": [
+      "convert_strings_to_integers(strings=['1', '2', '3', '4', '5'])",
+      "harmonic_mean(nums=[1, 2, 3, 4, 5])"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 2.18978102189781
+  },
+  {
+    "id": "Type & Format Conversion_35",
+    "question": "Add the suffix '_edited' to the filename 'image.jpg'. Then, align the resulting filename to the left within a string of length 20.",
+    "ground_truth": [
+      "add_suffix_to_filename(filename='image.jpg', suffix='_edited')",
+      "align_left(s='image._edited.jpg', length=20)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "image._edited.jpg   "
+  },
+  {
+    "id": "Type & Format Conversion_36",
+    "question": "Convert a temperature of 293 degrees Kelvin to Fahrenheit and Celsius, then swap the left and right halves of the list [1, 2, 3, 4, 5].",
+    "ground_truth": [
+      "kelvin_to_fahrenheit_celsius(temperature=293)",
+      "swap_left_right(lst=[1, 2, 3, 4, 5])",
+      "swap_left_right(lst=[67.73000000000005, 19.850000000000023])"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      19.850000000000023,
+      67.73000000000005
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_37",
+    "question": "I want to find the maximum distance of any point on the line with slope 3 and y-intercept 2 from the x-axis, and then convert this distance to dBm.",
+    "ground_truth": [
+      "max_dist_from_x_axis(m=3, b=2)",
+      "convert_metric_to_dbm(metric=0.6666666666666666)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": -1.7609125905568126
+  },
+  {
+    "id": "Type & Format Conversion_38",
+    "question": "Given a list of numbers [2, 4, 6, 8], check if all numbers are even. If they are, convert the list to a list of bits.",
+    "ground_truth": [
+      "is_all_even(numbers=[2, 4, 6, 8])",
+      "convert_bits(n=True)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": [
+      1
+    ]
+  },
+  {
+    "id": "Type & Format Conversion_39",
+    "question": "Convert the string \"Hello World\" to a URL slug. Then generate a boilerplate numpy code snippet for a variable named \"my_var\" with the data type \"float64\" and the shape of the URL slug.",
+    "ground_truth": [
+      "convert_to_url_slug(text='Hello World')",
+      "generate_numpy_boilerplate(name='my_var', dtype='float64', shape='Hello-World')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "import numpy as np\nmy_var = np.ndarray(shape=Hello-World, dtype=float64)"
+  },
+  {
+    "id": "Type & Format Conversion_40",
+    "question": "Convert 10000 seconds into a formatted string of the form `HH:MM:SS`, then encode the resulting string into a string containing the ASCII values of each character in the string.",
+    "ground_truth": [
+      "convert_seconds_to_formatted_string(seconds=10000)",
+      "encode_ascii(s='02:46:40')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "4850585254585248"
+  },
+  {
+    "id": "Type & Format Conversion_41",
+    "question": "Split the sentence 'Hello, World!' into words, then check if the list of words is sorted in alphabetical order.",
+    "ground_truth": [
+      "sentence_to_words(sentence='Hello, World!')",
+      "is_alphabetically_sorted(list_of_strings=['Hello', 'World'])"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": true
+  },
+  {
+    "id": "Type & Format Conversion_42",
+    "question": "I have a string 'HelloWorld'. I want to convert it to snake case and then replace all instances of 'o' with 'a'.",
+    "ground_truth": [
+      "camel_to_snake(text='HelloWorld')",
+      "replace_dogs_with_cats(input_string='Hello_world')"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": "Hello_world"
+  },
+  {
+    "id": "Type & Format Conversion_43",
+    "question": "I have a value of 10. I want to round it to the nearest bin edge using the bin edges [0, 5, 10, 15]. Then, I want to calculate the number of bits required to represent the rounded value in binary.",
+    "ground_truth": [
+      "round_to_bin_edge(value=10, bin_edges=[0, 5, 10, 15])",
+      "bit_length(n=10)"
+    ],
+    "involved_classes": [
+      "Type & Format Conversion"
+    ],
+    "result": 4
+  }
+]
