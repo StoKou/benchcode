@@ -1,5 +1,7 @@
 import os
 import time
+import json
+import ast
 from openai import OpenAI, RateLimitError
 from handler.base_handler import BaseHandler
 
@@ -44,8 +46,35 @@ class DeepSeekHandler(BaseHandler):
 
     def _parse_query_response(self, api_response) -> dict:
         """解析DeepSeek API响应"""
+        raw_data = api_response.choices[0].message.content
+        if type(raw_data) != str:
+            # the data has been evaluated
+            return raw_data
+        if "```json" in raw_data:
+            raw_data = raw_data[raw_data.find("```json") + len("```json"):]
+            raw_data = raw_data.strip("`")
+        successful_parse = False
+        try:
+            data = ast.literal_eval(raw_data)
+            successful_parse = True
+        except Exception as e:
+            pass
+        try:
+            if not successful_parse:
+                data = json.loads(raw_data)
+            successful_parse = True
+        except Exception as e:
+            pass
+        try:
+            if not successful_parse:
+                data = json.loads(raw_data.replace("\'", "\""))
+            successful_parse = True
+        except Exception as e:
+            pass
+        if not successful_parse:
+            raise Exception("Cannot parse raw data")
         return {
-            "model_responses": api_response.choices[0].message.content,
+            "model_responses": data,
             "input_token": api_response.usage.prompt_tokens,
             "output_token": api_response.usage.completion_tokens,
         }

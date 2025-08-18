@@ -276,7 +276,7 @@ class DataConstruction:
 if __name__ == "__main__":
     # 创建DataConstruction实例
     data_constructor = DataConstruction(
-        input_folder_path='/home/sk/code02/data/data01',
+        input_folder_path='/home/sk/code02/data/test',
         parallel_num=2,
         is_cross=True
     )

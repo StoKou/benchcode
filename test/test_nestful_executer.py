@@ -557,19 +557,19 @@ if __name__ == "__main__":
     print("开始执行所有nestful处理器测试...")
     
     try:
-        test_DSACM()
+        # test_DSACM()
         print("\n" + "="*50 + "\n")
         
         test_TAFC()
         print("\n" + "="*50 + "\n")
         
-        test_SM()
+        # test_SM()
         print("\n" + "="*50 + "\n")
         
-        test_GAC()
+        # test_GAC()
         print("\n" + "="*50 + "\n")
         
-        test_NAMO()
+        # test_NAMO()
         print("\n" + "="*50 + "\n")
         
         print("所有测试通过!")

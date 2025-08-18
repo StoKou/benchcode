@@ -14,8 +14,8 @@ class PostingApiHandler(BaseExecuter):
             func_call_list: 函数调用字符串列表
             initial_config: 初始配置字典
         """
-        super().__init__(func_call_list, initial_config)
         self.class_instance = None
+        super().__init__(func_call_list, initial_config)
     
     def _init_config(self):
         """

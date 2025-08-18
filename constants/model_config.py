@@ -7,6 +7,8 @@ from handler.api.gemini import GeminiHandler
 from handler.api.openrouter import OpenRouterHandler
 from handler.api.ds import DeepSeekHandler
 from handler.local.qwen import QwenLocalHandler
+from handler.local.llama_3_1 import LlamaHandler_3_1
+from handler.local.glm import GLMHandler
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -143,16 +145,34 @@ OPENROUTER_MODEL_CONFIG_MAPPING = {
 }
 
 LOCAL_MODEL_CONFIG_MAPPING = {
-    "Qwen/Qwen2.5-7B-Instruct": ModelConfig(
+    "Qwen/Qwen2.5-7B": ModelConfig(
         model_name="Qwen/Qwen2.5-7B-Instruct",
-        model_handler=QwenLocalHandler,  # 使用字符串，避免循环导入
+        model_handler=QwenLocalHandler, 
         base_url="http://localhost:8000/v1",  # vllm默认地址
         api_key="EMPTY"
     ),
-    "Qwen/Qwen2.5-14B-Instruct": ModelConfig(
+    "Qwen/Qwen2.5-14B": ModelConfig(
         model_name="Qwen/Qwen2.5-14B-Instruct",
         model_handler=QwenLocalHandler,
         base_url="http://localhost:8000/v1",
         api_key="EMPTY"
     ),
+    "Qwen/Qwen2.5-72B": ModelConfig(
+        model_name="Qwen/Qwen2.5-72B-Instruct",
+        model_handler=QwenLocalHandler,
+        base_url="http://localhost:8000/v1",
+        api_key="EMPTY"
+    ),
+    "LLM-Research/Meta-Llama-3.1-8B": ModelConfig(
+        model_name="LLM-Research/Meta-Llama-3.1-8B",
+        model_handler=LlamaHandler_3_1,
+        base_url="http://localhost:8000/v1",
+        api_key="EMPTY"
+    ),
+    "ZhipuAI/glm-4-9b-chat": ModelConfig(
+        model_name="ZhipuAI/glm-4-9b-chat",
+        model_handler=GLMHandler,
+        base_url="http://localhost:8000/v1",
+        api_key="EMPTY"
+    )
 }

@@ -14,8 +14,8 @@ class NAMOHandler(BaseExecuter):
             func_call_list: 函数调用字符串列表
             initial_config: 初始配置字典
         """
-        super().__init__(func_call_list, initial_config)
         self.class_instance = None
+        super().__init__(func_call_list, initial_config)
     
     def _init_config(self):
         """
@@ -102,6 +102,11 @@ class NAMOHandler(BaseExecuter):
                 
             except Exception as e:
                 execution_results.append(f"Error during execution: {str(e)}")
+
+        # 添加处理逻辑：将最后一个执行结果添加到config中
+        if execution_results:
+            last_result = execution_results[-1]
+            self.class_instance.config["result"] = last_result
         
         return execution_results
     
@@ -114,10 +119,9 @@ class NAMOHandler(BaseExecuter):
         """
         if self.class_instance is None:
             raise RuntimeError("数值和数学操作实例尚未初始化")
-        
-        # 按用户要求直接pass，返回空字典
-        pass
-        return {}
+
+        # 调用class_instance的export_config方法导出配置
+        return self.class_instance.export_config()
 
 
 def test_namo():

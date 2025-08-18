@@ -59,37 +59,134 @@ def is_subsequence_unordered(subset: List[Dict[str, Any]], full_set: List[Dict[s
     
     return True
 
-# TODO：不接入使用
-def check_execute_result(list1: List[Dict[str, Any]], list2: List[Dict[str, Any]]) -> Dict[str, Any]:
+def check_execute_result(ground_truth: List[Dict[str, Any]], model_response: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
-    检查执行结果，比较两个JSON格式的函数调用列表
+    检查执行结果，参考response_coverage的逻辑计算ground_truth在model_response中的覆盖率
     
     Args:
-        list1: 第一个JSON格式的函数调用列表
-        list2: 第二个JSON格式的函数调用列表
+        ground_truth: 真实答案的JSON格式函数调用列表
+        model_response: 模型响应的JSON格式函数调用列表
     
     Returns:
-        检查结果字典
+        检查结果字典，包含valid字段和详细信息
     """
-    # 先检查无序子序列
-    unordered_result = is_subsequence_unordered(list1, list2)
-    if not unordered_result:
+    try:
+        # 如果ground_truth为空，直接返回True
+        if not ground_truth:
+            return {
+                'valid': True,
+                'matched_count': 0,
+                'total_count': 0,
+                'coverage': 1.0,
+                'reason': 'ground_truth为空'
+            }
+        
+        # 如果model_response为空但ground_truth不为空，返回False
+        if not model_response:
+            return {
+                'valid': False,
+                'matched_count': 0,
+                'total_count': len(ground_truth),
+                'coverage': 0.0,
+                'unmatched_items': ground_truth,
+                'reason': 'model_response为空但ground_truth不为空'
+            }
+        
+        # 参考response_coverage的逻辑，检查ground_truth是否为model_response的子序列
+        model_idx = 0
+        matched_count = 0
+        matched_items = []
+        unmatched_items = []
+        
+        for gt_item in ground_truth:
+            found = False
+            # 从当前位置开始在model_response中查找匹配项
+            while model_idx < len(model_response):
+                if model_response[model_idx] == gt_item:
+                    matched_count += 1
+                    matched_items.append(gt_item)
+                    found = True
+                    model_idx += 1
+                    break
+                model_idx += 1
+            
+            if not found:
+                unmatched_items.append(gt_item)
+        
+        # 计算覆盖率
+        coverage = matched_count / len(ground_truth)
+        
+        # 判断是否完全覆盖
+        if matched_count == len(ground_truth):
+            return {
+                'valid': True,
+                'matched_count': matched_count,
+                'total_count': len(ground_truth),
+                'coverage': coverage,
+                'matched_items': matched_items
+            }
+        else:
+            return {
+                'valid': False,
+                'matched_count': matched_count,
+                'total_count': len(ground_truth),
+                'coverage': coverage,
+                'matched_items': matched_items,
+                'unmatched_items': unmatched_items,
+                'reason': f'覆盖率为{coverage:.2f}，有{len(unmatched_items)}个项未匹配'
+            }
+            
+    except Exception as e:
         return {
             'valid': False,
-            'valid_type': 'is_subsequence_unordered'
+            'error': str(e),
+            'reason': f'处理过程中出错: {e}'
         }
+def classify_result(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    对items进行分类，根据involved_class进行分组
+    如果raw_data里面有多个元素，则将所有元素的involved_class拼接作为分类键
     
-    # 再检查有序子序列
-    ordered_result = is_subsequence(list1, list2)
-    if not ordered_result:
-        return {
-            'valid': False,
-            'valid_type': 'is_subsequence'
-        }
+    Args:
+        items: 包含各个item的列表
     
-    # 全部正确
-    return {'valid': True}
-
+    Returns:
+        分类结果列表，每个元素包含class和list字段
+    """
+    # 用于存储分类结果的字典
+    classification_dict = {}
+    
+    # 遍历所有items
+    for item in items:
+        # 获取valid.raw_data
+        valid_data = item.get('valid', {})
+        raw_data = valid_data.get('raw_data', [])
+        
+        # 收集raw_data中所有元素的involved_classes
+        all_involved_classes = []
+        for raw_item in raw_data:
+            involved_classes = raw_item.get('involved_classes', [])
+            all_involved_classes.extend(involved_classes)
+        
+        # 使用#拼接所有involved_classes作为分类键
+        class_key = '#'.join(all_involved_classes)
+        
+        # 如果这个分类还不存在，创建新的分类
+        if class_key not in classification_dict:
+            classification_dict[class_key] = []
+        
+        # 将整个item添加到对应分类中（而不是raw_data）
+        classification_dict[class_key].append(item)
+    
+    # 转换为所需的格式
+    result = []
+    for class_name, class_items in classification_dict.items():
+        result.append({
+            'class': class_name,
+            'list': class_items
+        })
+    
+    return result
 def eval_extract_file_content(file_path):
     """
     输入一个文件路径，输出一个list

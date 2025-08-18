@@ -18,6 +18,34 @@ import zlib
 random.seed(42)
 
 class TypeAndFormatConversion:
+    def __init__(self):
+        """初始化数据结构和集合管理类"""
+        self.config = {}  # 初始化为空json
+
+    def __eq__(self, value: object) -> bool:
+        if not isinstance(value, TypeAndFormatConversion):
+            return False
+
+        for attr_name in vars(self):
+            if attr_name.startswith("_"):
+                continue
+            model_attr = getattr(self, attr_name)
+            ground_truth_attr = getattr(value, attr_name)
+
+            if model_attr != ground_truth_attr:
+                return False
+
+        return True
+
+    def export_config(self) -> dict:
+        """
+        导出当前配置
+
+        Returns:
+            dict: 当前配置字典
+        """
+        return self.config.copy()
+
     def maxSubarraySum(self, nums: List[int]) -> int:
         
             """Calculates the maximum sum of all non-empty sublists in a list of integers.

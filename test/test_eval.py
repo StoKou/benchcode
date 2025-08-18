@@ -10,93 +10,8 @@ from typing import List, Dict, Any, Optional
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from eval.utils import extract_func, compute_f1score_func, extract_params, compute_f1score_params, check_config
-
+from eval.utils_check import check_execute_result
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-def is_subsequence(subsequence: List[Dict[str, Any]], sequence: List[Dict[str, Any]]) -> bool:
-    """
-    判断subsequence是否为sequence的子序列（保持顺序）
-    直接比较JSON格式的数据
-    
-    Args:
-        subsequence: 待检查的子序列，包含JSON格式的函数调用
-        sequence: 主序列，包含JSON格式的函数调用
-    
-    Returns:
-        如果subsequence是sequence的子序列则返回True，否则返回False
-    """
-    if not subsequence:
-        return True
-    if not sequence:
-        return False
-    
-    i = 0  # subsequence的指针
-    j = 0  # sequence的指针
-    
-    while i < len(subsequence) and j < len(sequence):
-        if subsequence[i] == sequence[j]:
-            i += 1
-        j += 1
-    
-    return i == len(subsequence)
-
-def is_subsequence_unordered(subset: List[Dict[str, Any]], full_set: List[Dict[str, Any]]) -> bool:
-    """
-    判断subset是否为full_set的无序子序列（不需要保持顺序，但subset中的每个元素都要在full_set中找到）
-    直接比较JSON格式的数据
-    
-    Args:
-        subset: 待检查的子集，包含JSON格式的函数调用
-        full_set: 完整集合，包含JSON格式的函数调用
-    
-    Returns:
-        如果subset的所有元素都在full_set中则返回True，否则返回False
-    """
-    if not subset:
-        return True
-    if not full_set:
-        return False
-    
-    # 创建full_set的副本，避免修改原列表
-    full_set_copy = full_set.copy()
-    
-    for item in subset:
-        if item in full_set_copy:
-            full_set_copy.remove(item)  # 移除匹配的元素，避免重复计算
-        else:
-            return False
-    
-    return True
-
-def check_execute_result(list1: List[Dict[str, Any]], list2: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """
-    检查执行结果，比较两个JSON格式的函数调用列表
-    
-    Args:
-        list1: 第一个JSON格式的函数调用列表
-        list2: 第二个JSON格式的函数调用列表
-    
-    Returns:
-        检查结果字典
-    """
-    # 先检查无序子序列
-    unordered_result = is_subsequence_unordered(list1, list2)
-    if not unordered_result:
-        return {
-            'valid': False,
-            'valid_type': 'is_subsequence_unordered'
-        }
-    
-    # 再检查有序子序列
-    ordered_result = is_subsequence(list1, list2)
-    if not ordered_result:
-        return {
-            'valid': False,
-            'valid_type': 'is_subsequence'
-        }
-    
-    # 全部正确
-    return {'valid': True}
 
 def test_functions():
     # 测试数据
@@ -302,13 +217,14 @@ def test_check_execute_result():
     from eval.utils_check import check_execute_result
     
     # 测试案例1：完全匹配的有序子序列
-    list1 = [
+    print("测试案例1 - 完全匹配的有序子序列:")
+    ground_truth_1 = [
         {"func_name": "connect", "params": {"server": "db1"}},
         {"func_name": "query", "params": {"sql": "SELECT * FROM users"}},
         {"func_name": "disconnect", "params": {}}
     ]
     
-    list2 = [
+    model_response_1 = [
         {"func_name": "init", "params": {"config": "default"}},
         {"func_name": "connect", "params": {"server": "db1"}},
         {"func_name": "authenticate", "params": {"token": "abc123"}},
@@ -318,53 +234,184 @@ def test_check_execute_result():
         {"func_name": "cleanup", "params": {}}
     ]
     
-    print("测试案例1 - 有序子序列:")
-    print("list1:", list1)
-    print("list2:", list2)
-    result1 = check_execute_result(list1, list2)
+    print("ground_truth:", ground_truth_1)
+    print("model_response:", model_response_1)
+    result1 = check_execute_result(ground_truth_1, model_response_1)
     print(f"结果: {result1}")
+    print(f"期望: valid=True, coverage=1.0")
     
-    # 测试案例2：无序匹配但不是有序子序列
-    list3 = [
-        {"func_name": "disconnect", "params": {}},
-        {"func_name": "connect", "params": {"server": "db1"}},
-        {"func_name": "query", "params": {"sql": "SELECT * FROM users"}}
+    # 测试案例2：部分匹配的情况
+    print(f"\n测试案例2 - 部分匹配:")
+    ground_truth_2 = [
+        {"func_name": "login", "params": {"username": "user1"}},
+        {"func_name": "get_data", "params": {"id": 123}},
+        {"func_name": "process_data", "params": {"data": "test"}},
+        {"func_name": "logout", "params": {}}
     ]
     
-    print(f"\n测试案例2 - 无序匹配但不是有序子序列:")
-    print("list3:", list3)
-    print("list2:", list2)
-    result2 = check_execute_result(list3, list2)
+    model_response_2 = [
+        {"func_name": "login", "params": {"username": "user1"}},
+        {"func_name": "get_data", "params": {"id": 123}},
+        {"func_name": "save_data", "params": {"path": "/tmp"}},  # 不匹配
+        {"func_name": "cleanup", "params": {}}
+    ]
+    
+    print("ground_truth:", ground_truth_2)
+    print("model_response:", model_response_2)
+    result2 = check_execute_result(ground_truth_2, model_response_2)
     print(f"结果: {result2}")
+    print(f"期望: valid=False, coverage=0.5")
     
     # 测试案例3：完全不匹配
-    list4 = [
-        {"func_name": "unknown_function", "params": {"param": "test"}},
-        {"func_name": "another_function", "params": {"value": 999}}
-    ]
-    
     print(f"\n测试案例3 - 完全不匹配:")
-    print("list4:", list4)
-    print("list2:", list2)
-    result3 = check_execute_result(list4, list2)
+    ground_truth_3 = [
+        {"func_name": "function_a", "params": {"param1": "value1"}},
+        {"func_name": "function_b", "params": {"param2": "value2"}}
+    ]
+    
+    model_response_3 = [
+        {"func_name": "function_x", "params": {"param1": "value1"}},
+        {"func_name": "function_y", "params": {"param2": "value2"}}
+    ]
+    
+    print("ground_truth:", ground_truth_3)
+    print("model_response:", model_response_3)
+    result3 = check_execute_result(ground_truth_3, model_response_3)
     print(f"结果: {result3}")
-
-    # 测试您提供的具体案例
-    print(f"\n测试案例4 - 您提供的示例:")
-    test_list1 = [
-        {"status": "Navigating to 123 Main St, Anytown, USA"},
-        {"cruiseStatus": "active", "currentSpeed": 70.0, "distanceToNextVehicle": 60.0}
+    print(f"期望: valid=False, coverage=0.0")
+    
+    # 测试案例4：空 ground_truth
+    print(f"\n测试案例4 - 空 ground_truth:")
+    ground_truth_4 = []
+    model_response_4 = [
+        {"func_name": "some_function", "params": {"param": "value"}}
     ]
     
-    test_list2 = [
-        {"booking_id": "3426812", "transaction_id": "45451592", "booking_status": True, "booking_history": {}},
-        {"card_balance": 3100.0}
-    ]
-    
-    print("test_list1:", test_list1)
-    print("test_list2:", test_list2)
-    result4 = check_execute_result(test_list1, test_list2)
+    print("ground_truth:", ground_truth_4)
+    print("model_response:", model_response_4)
+    result4 = check_execute_result(ground_truth_4, model_response_4)
     print(f"结果: {result4}")
+    print(f"期望: valid=True, coverage=1.0 (空ground_truth)")
+    
+    # 测试案例5：空 model_response
+    print(f"\n测试案例5 - 空 model_response:")
+    ground_truth_5 = [
+        {"func_name": "required_function", "params": {"param": "value"}}
+    ]
+    model_response_5 = []
+    
+    print("ground_truth:", ground_truth_5)
+    print("model_response:", model_response_5)
+    result5 = check_execute_result(ground_truth_5, model_response_5)
+    print(f"结果: {result5}")
+    print(f"期望: valid=False, coverage=0.0")
+    
+    # 测试案例6：顺序错误但包含所有元素
+    print(f"\n测试案例6 - 顺序错误但包含所有元素:")
+    ground_truth_6 = [
+        {"func_name": "step1", "params": {"param": "a"}},
+        {"func_name": "step2", "params": {"param": "b"}},
+        {"func_name": "step3", "params": {"param": "c"}}
+    ]
+    
+    model_response_6 = [
+        {"func_name": "step2", "params": {"param": "b"}},
+        {"func_name": "step1", "params": {"param": "a"}},
+        {"func_name": "step3", "params": {"param": "c"}}
+    ]
+    
+    print("ground_truth:", ground_truth_6)
+    print("model_response:", model_response_6)
+    result6 = check_execute_result(ground_truth_6, model_response_6)
+    print(f"结果: {result6}")
+    print(f"期望: valid=False (顺序不对), coverage < 1.0")
+    
+    # 测试案例7：重复元素
+    print(f"\n测试案例7 - 重复元素:")
+    ground_truth_7 = [
+        {"func_name": "process", "params": {"data": "item1"}},
+        {"func_name": "process", "params": {"data": "item1"}},
+        {"func_name": "finalize", "params": {}}
+    ]
+    
+    model_response_7 = [
+        {"func_name": "process", "params": {"data": "item1"}},
+        {"func_name": "other_step", "params": {}},
+        {"func_name": "process", "params": {"data": "item1"}},
+        {"func_name": "finalize", "params": {}}
+    ]
+    
+    print("ground_truth:", ground_truth_7)
+    print("model_response:", model_response_7)
+    result7 = check_execute_result(ground_truth_7, model_response_7)
+    print(f"结果: {result7}")
+    print(f"期望: valid=True, coverage=1.0")
+    
+    # 测试案例8：参数不同但函数名相同
+    print(f"\n测试案例8 - 参数不同但函数名相同:")
+    ground_truth_8 = [
+        {"func_name": "get_user", "params": {"id": 123}},
+        {"func_name": "get_user", "params": {"id": 456}}
+    ]
+    
+    model_response_8 = [
+        {"func_name": "get_user", "params": {"id": 123}},
+        {"func_name": "get_user", "params": {"id": 789}}  # 不同的参数
+    ]
+    
+    print("ground_truth:", ground_truth_8)
+    print("model_response:", model_response_8)
+    result8 = check_execute_result(ground_truth_8, model_response_8)
+    print(f"结果: {result8}")
+    print(f"期望: valid=False, coverage=0.5")
+    
+    # 测试案例9：复杂嵌套参数
+    print(f"\n测试案例9 - 复杂嵌套参数:")
+    ground_truth_9 = [
+        {"func_name": "complex_func", "params": {"data": {"nested": {"value": 42}}, "list": [1, 2, 3]}}
+    ]
+    
+    model_response_9 = [
+        {"func_name": "other_func", "params": {}},
+        {"func_name": "complex_func", "params": {"data": {"nested": {"value": 42}}, "list": [1, 2, 3]}},
+        {"func_name": "cleanup", "params": {}}
+    ]
+    
+    print("ground_truth:", ground_truth_9)
+    print("model_response:", model_response_9)
+    result9 = check_execute_result(ground_truth_9, model_response_9)
+    print(f"结果: {result9}")
+    print(f"期望: valid=True, coverage=1.0")
+    
+    # 测试案例10：异常处理测试
+    print(f"\n测试案例10 - 异常处理测试:")
+    try:
+        # 传入无效数据类型
+        result10 = check_execute_result("invalid_input", model_response_1)
+        print(f"结果: {result10}")
+        print(f"期望: 包含error字段")
+    except Exception as e:
+        print(f"捕获异常: {e}")
+    
+    # 汇总测试结果
+    print(f"\n=== 测试汇总 ===")
+    test_results = [result1, result2, result3, result4, result5, result6, result7, result8, result9]
+    valid_count = sum(1 for r in test_results if r.get('valid', False))
+    print(f"总共测试案例: {len(test_results)}")
+    print(f"返回valid=True的案例: {valid_count}")
+    print(f"返回valid=False的案例: {len(test_results) - valid_count}")
+    
+    # 验证返回格式的一致性
+    print(f"\n=== 验证返回格式 ===")
+    required_fields = ['valid']
+    optional_fields = ['matched_count', 'total_count', 'coverage', 'matched_items', 'unmatched_items', 'reason', 'error']
+    
+    for i, result in enumerate(test_results, 1):
+        print(f"案例{i}:")
+        print(f"  包含必需字段: {all(field in result for field in required_fields)}")
+        print(f"  字段列表: {list(result.keys())}")
+        if 'coverage' in result:
+            print(f"  覆盖率: {result['coverage']:.2f}")
 
 def test_transform_func_to_json():
     """测试 transform_func_to_json 功能"""

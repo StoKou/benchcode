@@ -11,7 +11,7 @@ from executerPool import ExecuterPool
 from dataConstruct import DataConstruction
 import json
 from dotenv import load_dotenv
-from prompt import DEFAULT_SYSTEM_PROMPT_WITHOUT_FUNC_DOC, DEFAULT_SYSTEM_PROMPT
+from prompt import SINGLE_FUNCTION_SYSTEM_PROMPT_WITHOUT_FUNC_DOC, MULTI_FUNCTION_SYSTEM_PROMPT_WITHOUT_FUNC_DOC
 from constants.executer_config import EXECUTER_CONFIG_MAPPING
 from constants.category_mapping import MULTI_TURN_FUNC_DOC_FILE_MAPPING
 from utils import load_config
@@ -130,7 +130,7 @@ class Runner:
         
         self.dataConstruction = self._init_dataConstruction()
         self.modelHandler = self._init_ModelHandler()
-        self.DEFAULT_SYSTEM_PROMPT = self._init_SYSTEM_PROMPT()
+        self.SYSTEM_PROMPT_WITHOUT_FUNC_DOC = self._init_SYSTEM_PROMPT()
         self.executerProcess = self._init_executerProcess()
         self.historyManager = self._init_historyManager()
         
@@ -143,7 +143,7 @@ class Runner:
     
     def _init_SYSTEM_PROMPT(self):
         """初始化系统提示"""
-        return DEFAULT_SYSTEM_PROMPT
+        return SINGLE_FUNCTION_SYSTEM_PROMPT_WITHOUT_FUNC_DOC
     
     def _init_executerPool(self):
         """初始化执行器池"""
@@ -229,7 +229,7 @@ class Runner:
 Here is a list of functions in JSON format that you can invoke.
 """ + json.dumps(functions, ensure_ascii=False) + "\n"
         
-        CURRENT_SYSTEM_PROMPT = self.DEFAULT_SYSTEM_PROMPT + functions_text
+        CURRENT_SYSTEM_PROMPT = self.SYSTEM_PROMPT_WITHOUT_FUNC_DOC + functions_text
         
         # 添加初始记录和模型输入
         current_interaction_log.append({
